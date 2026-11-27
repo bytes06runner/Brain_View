@@ -1,0 +1,32 @@
+{
+  "task_prior": {
+    "tn": 58,
+    "fp": 10,
+    "fn": 25,
+    "tp": 53,
+    "recall0": 0.8529411764705882,
+    "recall1": 0.6794871794871795,
+    "bacc": 0.7662141779788838,
+    "error_auc": 0.595881595881596
+  },
+  "risk_coverage": [
+    {
+      "trials": 73,
+      "coverage": 0.5,
+      "errors": 12,
+      "error_fraction": 0.1643835616438356
+    },
+    {
+      "trials": 110,
+      "coverage": 0.7534246575342466,
+      "errors": 22,
+      "error_fraction": 0.2
+    },
+    {
+      "trials": 146,
+      "coverage": 1.0,
+      "errors": 40,
+      "error_fraction": 0.273972602739726
+    }
+  ]
+}

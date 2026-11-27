@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.db5dca89-621c-4a03-b5aa-719ee5d6d54c.npy",
+    "file": "_iblqc_ephysChannels.labels.db5dca89-621c-4a03-b5aa-719ee5d6d54c.npy",
+    "md5": "7c22e7563c2ffe8674630974592ccd46",
+    "bytes": 3200
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_iblqc_ephysSaturationAP.samples.0a4e76e6-6a4d-4efd-a8eb-1eb96752b15c.pqt",
+    "file": "_iblqc_ephysSaturationAP.samples.0a4e76e6-6a4d-4efd-a8eb-1eb96752b15c.pqt",
+    "md5": "ae4bd81b3ed755389b15e4f3d1eb0441",
+    "bytes": 524138
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.42a23de1-4ac4-4740-8390-c78de7564561.meta",
+    "file": "_spikeglx_ephysData_g0_t0.imec0.ap.42a23de1-4ac4-4740-8390-c78de7564561.meta",
+    "md5": "9ccf045604498f400d79cb83f644ef8d",
+    "bytes": 17863
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.9c2b4a54-75bf-44eb-a3f2-25a250bb2be2.npy",
+    "file": "_spikeglx_ephysData_g0_t0.imec0.sync.9c2b4a54-75bf-44eb-a3f2-25a250bb2be2.npy",
+    "md5": "d142f804faf1aa5420863f62be775425",
+    "bytes": 4160
+  }
+]

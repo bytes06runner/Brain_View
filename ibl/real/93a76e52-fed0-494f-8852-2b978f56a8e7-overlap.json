@@ -1,0 +1,9 @@
+{
+  "key": "brainsets/all_units/ibl_brain_wide_bench_2026/eval/8c025071-c4f3-426c-9aed-f149e8f75b7b.h5",
+  "etag": "\"d4b6f05cd4361d5404b6e54e14cdc7bd-563\"",
+  "trial_ids": {
+    "train": [],
+    "val": []
+  },
+  "all_choice_windows_in_interval": 0
+}

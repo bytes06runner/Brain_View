@@ -1,0 +1,50 @@
+{
+  "session": "f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad",
+  "subject": "NR_0024",
+  "probe": "bef05a5c-68c3-4513-87c7-b3151c88da8e",
+  "spike_count": 9493694,
+  "tested_time_pairs": 405,
+  "windows_below_20pct": 245,
+  "strongest": {
+    "start_s": 110.0,
+    "end_s": 130.0,
+    "first_site": 111,
+    "last_site": 142,
+    "median_10s_count": 205.0,
+    "recorded_counts": [
+      0,
+      0
+    ],
+    "outside_counts": [
+      7027,
+      4852
+    ],
+    "max_ratio": 0.0
+  },
+  "sources": [
+    {
+      "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-07/001/alf/probe00/pykilosort/channels.rawInd.6370599b-d3f8-499a-a102-0135fd57a822.npy",
+      "size": 3200,
+      "etag": "\"107094432e2d8a9586973b7b003483c4\"",
+      "sha256": "891dcdc2a62df368be9dcee0777340f98ce3f7d98ba2a25db334da7807c8724c"
+    },
+    {
+      "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-07/001/alf/probe00/pykilosort/clusters.channels.6eb7c640-f8a9-4cf0-afca-6dfeb3c21f3d.npy",
+      "size": 5256,
+      "etag": "\"09d59686c6c9b177d3b3364f82673e62\"",
+      "sha256": "efca19bde49d4fde0b3607d9d2ceb6b382f64ebae4ea9cd8e6be7fb171b681de"
+    },
+    {
+      "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-07/001/alf/probe00/pykilosort/spikes.times.f7f7a65d-5c0b-4fc7-940b-cb2419ba8d8d.npy",
+      "size": 75949680,
+      "etag": "\"d4c95d27f12d6cfbb8bd0d5c2615a8de-10\"",
+      "sha256": "c9e64e890d910b4c81f4e48550b6890a4862bb7a5882b23282d9982ed9f3ce6d"
+    },
+    {
+      "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-07/001/alf/probe00/pykilosort/spikes.clusters.04a42031-0dfe-4223-96d8-85ee230bb2ff.npy",
+      "size": 75949680,
+      "etag": "\"fff8a203bab8646e28f5a7f421c19cc6-10\"",
+      "sha256": "f5c3de7a48d7b921d19e67a9b49016e3fb5746fabdcf426e8035338c7dbe512f"
+    }
+  ]
+}

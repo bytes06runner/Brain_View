@@ -1,0 +1,104 @@
+[
+  {
+    "trial": 292,
+    "probe": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 1515,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.d04db482-2600-4d5d-8536-ba00cc8d23d6.cbin",
+    "etag": "\"3e0f3eefdf386033a2bd47a97fc76459-5125\"",
+    "byte_range": [
+      13272915766,
+      13281734489
+    ],
+    "sha256": "d5111235020f415037f5cceee96a9a2bec77b20e3c3b7c81ee8c9a41646a159a"
+  },
+  {
+    "trial": 376,
+    "probe": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 1927,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.d04db482-2600-4d5d-8536-ba00cc8d23d6.cbin",
+    "etag": "\"3e0f3eefdf386033a2bd47a97fc76459-5125\"",
+    "byte_range": [
+      16778199702,
+      16787043930
+    ],
+    "sha256": "4489d25b81a799f718ab0d008a2d8dd12a71652ea84b4b98313a0eb58905ded7"
+  },
+  {
+    "trial": 434,
+    "probe": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 2238,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.d04db482-2600-4d5d-8536-ba00cc8d23d6.cbin",
+    "etag": "\"3e0f3eefdf386033a2bd47a97fc76459-5125\"",
+    "byte_range": [
+      19394538748,
+      19402983011
+    ],
+    "sha256": "086e7ac3399e0bc36d7e67b1c7904d346beed98b67f07837fb43fb796b2d00b6"
+  },
+  {
+    "trial": 296,
+    "probe": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/",
+    "window_saturation": true,
+    "chunk": 1536,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.d04db482-2600-4d5d-8536-ba00cc8d23d6.cbin",
+    "etag": "\"3e0f3eefdf386033a2bd47a97fc76459-5125\"",
+    "byte_range": [
+      13451997974,
+      13460458283
+    ],
+    "sha256": "3c93b18ba4e3637148134b2ed774acb030978cb7c530d49af4b0efbd311980d1"
+  },
+  {
+    "trial": 343,
+    "probe": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/",
+    "window_saturation": true,
+    "chunk": 1758,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.d04db482-2600-4d5d-8536-ba00cc8d23d6.cbin",
+    "etag": "\"3e0f3eefdf386033a2bd47a97fc76459-5125\"",
+    "byte_range": [
+      15342169720,
+      15350592249
+    ],
+    "sha256": "5708934cc47a6b5adad9ee4e752157c239c8f40d07c02ebe02261d44b6054c8f"
+  },
+  {
+    "trial": 407,
+    "probe": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/",
+    "window_saturation": true,
+    "chunk": 2095,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.d04db482-2600-4d5d-8536-ba00cc8d23d6.cbin",
+    "etag": "\"3e0f3eefdf386033a2bd47a97fc76459-5125\"",
+    "byte_range": [
+      18199123901,
+      18207804121
+    ],
+    "sha256": "e6798b664c42492164ae517aa979738d6450be41e59382ecd003f85dac61d4ac"
+  }
+]

@@ -6,21 +6,22 @@ import subprocess
 from start import HERE,CACHE,URL,ETAG,SIZE,KEY,PIN,MODEL,json,Path
 CHUNK=8*1024**2
 
-def session_file():
-    dest=CACHE/Path(KEY).name
-    parts=CACHE/"ranges"
+def session_file(size=SIZE,key=KEY,etag=ETAG):
+    url="https://brain-wide-bench.s3.amazonaws.com/"+key
+    dest=CACHE/Path(key).name
+    parts=CACHE/"ranges"/etag.strip('"')
     parts.mkdir(parents=True,exist_ok=True)
     def part(i):
         lo=i*CHUNK
-        hi=min(SIZE,lo+CHUNK)
+        hi=min(size,lo+CHUNK)
         path=parts/str(i)
         if not path.exists() or path.stat().st_size!=hi-lo:
             tmp=path.with_suffix(".partial")
-            subprocess.run(["curl","-fsSL","--retry","4","--max-time","120","-H","If-Match: "+ETAG,"-r",f"{lo}-{hi-1}",URL,"-o",str(tmp)],check=True)
+            subprocess.run(["curl","-fsSL","--retry","4","--max-time","120","-H","If-Match: "+etag,"-r",f"{lo}-{hi-1}",url,"-o",str(tmp)],check=True)
             if tmp.stat().st_size!=hi-lo: raise IOError(f"Range length mismatch at {lo}")
             tmp.replace(path)
         return path
-    n=(SIZE+CHUNK-1)//CHUNK
+    n=(size+CHUNK-1)//CHUNK
     with ThreadPoolExecutor(10) as pool: files=list(pool.map(part,range(n)))
     md5s=[]
     tmp=dest.with_suffix(".part")
@@ -30,7 +31,7 @@ def session_file():
             md5s.append(hashlib.md5(data).digest())
             f.write(data)
     tag=f"{hashlib.md5(b''.join(md5s)).hexdigest()}-{n}"
-    if tag!=ETAG.strip('"'):raise IOError("Multipart object checksum mismatch")
+    if tag!=etag.strip('"'):raise IOError("Multipart object checksum mismatch")
     tmp.replace(dest)
     return dest
 

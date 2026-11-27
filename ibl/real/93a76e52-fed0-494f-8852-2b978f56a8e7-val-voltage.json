@@ -1,0 +1,62 @@
+{
+  "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.ed1124ee-b3bd-481f-8f68-58f16e608a46.cbin",
+  "etag": "\"03156122d472462ebfc9f84f3be827d5-7883\"",
+  "records": [
+    {
+      "when": "before",
+      "session_seconds": 1665.0,
+      "chunk": 1665,
+      "bytes": [
+        15131289461,
+        15139982313
+      ],
+      "sha256": "d13022bb8268f123ed426e28416055e1262cb645bb341d5e68204048d747c500",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 10.0,
+      "outside_median_mad_adc": 9.0
+    },
+    {
+      "when": "during1",
+      "session_seconds": 1675.0,
+      "chunk": 1675,
+      "bytes": [
+        15218388719,
+        15227161738
+      ],
+      "sha256": "64fa84861bc0c3ecc8ff62d998bca4542fa4482d1b1ecf9a98737d652fc31170",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 10.0,
+      "outside_median_mad_adc": 9.0
+    },
+    {
+      "when": "during2",
+      "session_seconds": 1685.0,
+      "chunk": 1685,
+      "bytes": [
+        15306337075,
+        15315044941
+      ],
+      "sha256": "d5d78426c52d139e922b4e230cc673adaf6392bd2adbb2711b111eb839f3fadd",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 9.5,
+      "outside_median_mad_adc": 9.0
+    },
+    {
+      "when": "after",
+      "session_seconds": 1695.0,
+      "chunk": 1695,
+      "bytes": [
+        15395797504,
+        15404541131
+      ],
+      "sha256": "2790bb43a6669cb77bf9de6196f5aecd9224aa61c8478cb0f7b44a8776ffc32f",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 10.0,
+      "outside_median_mad_adc": 9.0
+    }
+  ]
+}

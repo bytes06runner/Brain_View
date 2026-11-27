@@ -1,0 +1,65 @@
+{
+  "table_rows": 295920,
+  "sessions": 459,
+  "flagged_trials": 2513,
+  "sessions_with_flags": 258,
+  "sessions_audited": [
+    {
+      "eid": "2d9bfc10-59fb-424a-b699-7c42f86c7871",
+      "raw": [
+        {
+          "source": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/steinmetzlab/Subjects/NR_0024/2023-02-03/001/raw_ephys_data/probe00/_iblqc_ephysSaturationAP.samples.0a4e76e6-6a4d-4efd-a8eb-1eb96752b15c.pqt",
+          "intervals": 38115,
+          "within_sync": 38115,
+          "schema": [
+            "start_sample",
+            "stop_sample"
+          ]
+        }
+      ],
+      "validation": 120,
+      "aggregate_matches": 119,
+      "aggregate_flags": 0,
+      "validation_overlap": 26,
+      "errors_overlapping": 15
+    },
+    {
+      "eid": "6713a4a7-faed-4df2-acab-ee4e63326f8d",
+      "raw": [
+        {
+          "source": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/_iblqc_ephysSaturationAP.samples.529a839a-3d01-4601-aad5-b99c20c6deeb.pqt",
+          "intervals": 111,
+          "within_sync": 111,
+          "schema": [
+            "start_sample",
+            "stop_sample"
+          ]
+        }
+      ],
+      "validation": 98,
+      "aggregate_matches": 97,
+      "aggregate_flags": 0,
+      "validation_overlap": 0,
+      "errors_overlapping": 0
+    },
+    {
+      "eid": "d0c91c3c-8cbb-4929-8657-31f18bffc294",
+      "raw": [
+        {
+          "source": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysSaturationAP.samples.99cb77f4-425b-4baf-8e78-8ac8eba486d0.pqt",
+          "intervals": 114,
+          "within_sync": 114,
+          "schema": [
+            "start_sample",
+            "stop_sample"
+          ]
+        }
+      ],
+      "validation": 146,
+      "aggregate_matches": 146,
+      "aggregate_flags": 0,
+      "validation_overlap": 0,
+      "errors_overlapping": 0
+    }
+  ]
+}

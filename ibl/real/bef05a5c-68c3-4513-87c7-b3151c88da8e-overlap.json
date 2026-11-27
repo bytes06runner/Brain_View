@@ -1,0 +1,13 @@
+{
+  "key": "brainsets/all_units/ibl_brain_wide_bench_2026/eval/f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad.h5",
+  "etag": "\"21c00db86ae6d3943886437fda8c73d3-176\"",
+  "trial_ids": {
+    "train": [
+      3,
+      4,
+      6
+    ],
+    "val": []
+  },
+  "all_choice_windows_in_interval": 3
+}

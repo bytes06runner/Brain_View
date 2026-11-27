@@ -1,0 +1,53 @@
+[
+  {
+    "trial": 261,
+    "probe": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 1720,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.ac1b870b-f29f-4717-967c-fac0c06e51ef.cbin",
+    "etag": "\"9e2e73a5b265b2a6a7677355a4670abc-4627\"",
+    "byte_range": [
+      14158820208,
+      14167150883
+    ],
+    "sha256": "c6b0811793a73b5b747d5293cb8e89a55729034b310a175f99244083d0870961"
+  },
+  {
+    "trial": 316,
+    "probe": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 1935,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.ac1b870b-f29f-4717-967c-fac0c06e51ef.cbin",
+    "etag": "\"9e2e73a5b265b2a6a7677355a4670abc-4627\"",
+    "byte_range": [
+      15953577419,
+      15962055621
+    ],
+    "sha256": "5dd94a76a13cb429865561e8fdc33cc14fb2d8ad21743b6ac99a52cc857ac264"
+  },
+  {
+    "trial": 370,
+    "probe": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 2167,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.ac1b870b-f29f-4717-967c-fac0c06e51ef.cbin",
+    "etag": "\"9e2e73a5b265b2a6a7677355a4670abc-4627\"",
+    "byte_range": [
+      17891297718,
+      17899498918
+    ],
+    "sha256": "a3caddee11edd9aa65ea7dd8509ba2b257c3b3fe1a78691a88f18c7ba34639c3"
+  }
+]

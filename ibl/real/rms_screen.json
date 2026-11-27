@@ -1,0 +1,44 @@
+[
+  {
+    "subject": "NR_0024",
+    "session": "f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad",
+    "probe": "bef05a5c-68c3-4513-87c7-b3151c88da8e",
+    "band": "LF",
+    "n_windows": 1484,
+    "time_spacing_s": 3.27685546875,
+    "start_file_time_s": 4559.6669921875,
+    "next_file_time_s": 4562.94384765625,
+    "first_site": 344,
+    "group_size": 32,
+    "maximum_ratio_in_strongest_group": 0.583890677539953,
+    "qualifying_window_pairs": 0
+  },
+  {
+    "subject": "NYU-65",
+    "session": "8c025071-c4f3-426c-9aed-f149e8f75b7b",
+    "probe": "93a76e52-fed0-494f-8852-2b978f56a8e7",
+    "band": "AP",
+    "n_windows": 3456,
+    "time_spacing_s": 2.1162109375,
+    "start_file_time_s": 1670.82666015625,
+    "next_file_time_s": 1672.94287109375,
+    "first_site": 165,
+    "group_size": 32,
+    "maximum_ratio_in_strongest_group": 0.7788688507593798,
+    "qualifying_window_pairs": 0
+  },
+  {
+    "subject": "NYU-65",
+    "session": "8c025071-c4f3-426c-9aed-f149e8f75b7b",
+    "probe": "93a76e52-fed0-494f-8852-2b978f56a8e7",
+    "band": "LF",
+    "n_windows": 2233,
+    "time_spacing_s": 3.27685546875,
+    "start_file_time_s": 70.45099639892578,
+    "next_file_time_s": 73.72779846191406,
+    "first_site": 118,
+    "group_size": 32,
+    "maximum_ratio_in_strongest_group": 0.8072439875215278,
+    "qualifying_window_pairs": 0
+  }
+]

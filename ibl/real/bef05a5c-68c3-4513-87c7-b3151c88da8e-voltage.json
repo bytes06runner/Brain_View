@@ -1,0 +1,62 @@
+{
+  "key": "data/steinmetzlab/Subjects/NR_0024/2023-02-07/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.fed647c5-9343-42b0-995b-5d430181be6d.cbin",
+  "etag": "\"e689f7188dc1a064bc099cbcf75fcd42-4799\"",
+  "records": [
+    {
+      "when": "before",
+      "session_seconds": 105.0,
+      "chunk": 105,
+      "bytes": [
+        847036294,
+        855542625
+      ],
+      "sha256": "d1ff3939c88ee4826fd764894c1bc6440e653db63305577802c6168da43a7cc6",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 29.0,
+      "outside_median_mad_adc": 30.0
+    },
+    {
+      "when": "during1",
+      "session_seconds": 115.0,
+      "chunk": 115,
+      "bytes": [
+        929887048,
+        938206144
+      ],
+      "sha256": "3f2075ca2c1f7b7b148bd1542b0e47f28c37663b4c61a1314d741ce75bba4af8",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 29.0,
+      "outside_median_mad_adc": 30.0
+    },
+    {
+      "when": "during2",
+      "session_seconds": 125.0,
+      "chunk": 125,
+      "bytes": [
+        1012257837,
+        1020379581
+      ],
+      "sha256": "e0684ea5a73b843347b7e7e498bd75aa700f92c82f8d3b9ee44df5690123e17d",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 19.0,
+      "outside_median_mad_adc": 20.0
+    },
+    {
+      "when": "after",
+      "session_seconds": 135.0,
+      "chunk": 135,
+      "bytes": [
+        1094430964,
+        1102653459
+      ],
+      "sha256": "fe5c50ae7b31a91b9c226ae90ef229c995e629df708a72da0eb11ac7bdfc0da6",
+      "flat_in_group": 0,
+      "sites_in_group": 32,
+      "group_median_mad_adc": 13.0,
+      "outside_median_mad_adc": 14.0
+    }
+  ]
+}

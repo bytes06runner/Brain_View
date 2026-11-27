@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.141f2736-217a-41d5-92c3-4b690fef6db4.npy",
+    "file": "_iblqc_ephysChannels.labels.141f2736-217a-41d5-92c3-4b690fef6db4.npy",
+    "md5": "7c22e7563c2ffe8674630974592ccd46",
+    "bytes": 3200
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysSaturationAP.samples.99cb77f4-425b-4baf-8e78-8ac8eba486d0.pqt",
+    "file": "_iblqc_ephysSaturationAP.samples.99cb77f4-425b-4baf-8e78-8ac8eba486d0.pqt",
+    "md5": "0d574fe779c34aea1e329e400681b0cd",
+    "bytes": 3818
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.afa07a83-1dd2-4247-90ed-ba8cb8cd41c4.npy",
+    "file": "_iblqc_ephysTimeRmsAP.rms.afa07a83-1dd2-4247-90ed-ba8cb8cd41c4.npy",
+    "md5": "5b5ed9a7944fc4c666a4e67b1b3ce70a",
+    "bytes": 3784832
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.6da827c8-481f-4cd2-b66b-e1f000f817b7.npy",
+    "file": "_iblqc_ephysTimeRmsAP.timestamps.6da827c8-481f-4cd2-b66b-e1f000f817b7.npy",
+    "md5": "de818ea30782cc09e69ce8347d0a8f1b",
+    "bytes": 9984
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.54e7c800-75d9-4c33-a7de-b443b87e3cf9.meta",
+    "file": "_spikeglx_ephysData_g0_t0.imec0.ap.54e7c800-75d9-4c33-a7de-b443b87e3cf9.meta",
+    "md5": "96ffe07e7ab6b89748ec318c12138de5",
+    "bytes": 17758
+  },
+  {
+    "url": "https://ibl-brain-wide-map-public.s3.amazonaws.com/data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.sync.faf46d62-cd25-4d76-93ac-0066b2652695.npy",
+    "file": "_spikeglx_ephysData_g0_t0.imec0.sync.faf46d62-cd25-4d76-93ac-0066b2652695.npy",
+    "md5": "522db4cbae3eca79e4ef75e87988e51e",
+    "bytes": 4320
+  }
+]

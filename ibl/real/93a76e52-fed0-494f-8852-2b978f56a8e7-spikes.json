@@ -1,0 +1,50 @@
+{
+  "session": "8c025071-c4f3-426c-9aed-f149e8f75b7b",
+  "subject": "NYU-65",
+  "probe": "93a76e52-fed0-494f-8852-2b978f56a8e7",
+  "spike_count": 33355966,
+  "tested_time_pairs": 729,
+  "windows_below_20pct": 73,
+  "strongest": {
+    "start_s": 1660.0,
+    "end_s": 1680.0,
+    "first_site": 150,
+    "last_site": 181,
+    "median_10s_count": 7745.0,
+    "recorded_counts": [
+      533,
+      848
+    ],
+    "outside_counts": [
+      28860,
+      29497
+    ],
+    "max_ratio": 0.10948999354422208
+  },
+  "sources": [
+    {
+      "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/alf/probe01/pykilosort/channels.rawInd.14fa7349-1a0e-444d-bd3f-8fc0b2f07efb.npy",
+      "size": 3200,
+      "etag": "\"107094432e2d8a9586973b7b003483c4\"",
+      "sha256": "891dcdc2a62df368be9dcee0777340f98ce3f7d98ba2a25db334da7807c8724c"
+    },
+    {
+      "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/alf/probe01/pykilosort/clusters.channels.a8d1cd8d-452d-4a1c-b95c-16883bc43c69.npy",
+      "size": 7760,
+      "etag": "\"b0daf046b16d627f40d0113ce909d70e\"",
+      "sha256": "ea9f860fbf366b0fcfb3169fd9bb21c3d6adadc13ec8643cd60ae7772a3158b4"
+    },
+    {
+      "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/alf/probe01/pykilosort/spikes.times.186452fe-0ef3-43b1-8840-aaa528ca7db5.npy",
+      "size": 266847856,
+      "etag": "\"96595fe61b836c4dd1a5b7bd76e09578-32\"",
+      "sha256": "76e350a8dc99aa51e4a23815358c5442db31c0c2f5e4c8c8eb3cad6816b37f07"
+    },
+    {
+      "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/alf/probe01/pykilosort/spikes.clusters.e9e3fac1-003b-49a2-a2a9-88c93ff0a4a7.npy",
+      "size": 266847856,
+      "etag": "\"f3b96dd73090ececc71b6c1439623dd2-32\"",
+      "sha256": "161830293e399a4476c6a4caa5c661cc85edf49243ccee1e4943f06a3b217595"
+    }
+  ]
+}

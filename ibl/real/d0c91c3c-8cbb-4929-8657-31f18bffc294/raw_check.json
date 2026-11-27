@@ -1,0 +1,53 @@
+[
+  {
+    "trial": 345,
+    "probe": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 1664,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.ef40d93d-8f86-4df6-8b15-4a40803caf1e.cbin",
+    "etag": "\"d1b7de1002e32c8ceb57dc0e580c45bb-5322\"",
+    "byte_range": [
+      14205151840,
+      14213727255
+    ],
+    "sha256": "9870479ea9914b71aa72700f8b802c2b097fc08688aecd09e3fdde7258ab3084"
+  },
+  {
+    "trial": 422,
+    "probe": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 2015,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.ef40d93d-8f86-4df6-8b15-4a40803caf1e.cbin",
+    "etag": "\"d1b7de1002e32c8ceb57dc0e580c45bb-5322\"",
+    "byte_range": [
+      17221271456,
+      17229845833
+    ],
+    "sha256": "17d195d57a9ca58698dcb73138e27c51f387deb47626ac08e65e5421a1988e58"
+  },
+  {
+    "trial": 504,
+    "probe": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/",
+    "window_saturation": false,
+    "chunk": 2368,
+    "seconds": 1.0,
+    "sites": 384,
+    "flat_sites": [],
+    "largest_adjacent_run": 0,
+    "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.ef40d93d-8f86-4df6-8b15-4a40803caf1e.cbin",
+    "etag": "\"d1b7de1002e32c8ceb57dc0e580c45bb-5322\"",
+    "byte_range": [
+      20252244414,
+      20260763490
+    ],
+    "sha256": "bb4981c4a50dedb62128f4e475e39c85e5ada7cf8b3c645d2867584e6bc900fe"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "strongest": {
+    "start_s": 1860.0,
+    "end_s": 1880.0,
+    "first_site": 111,
+    "last_site": 142,
+    "median_10s_count": 205.0,
+    "recorded_counts": [
+      6,
+      9
+    ],
+    "max_ratio": 0.04390243902439024
+  },
+  "overlapping_validation_windows": 3
+}
