@@ -1,0 +1,26 @@
+{
+  "clean": {
+    "n": 120,
+    "errors": 50,
+    "error_prevalence": 0.4166666666666667,
+    "balanced_accuracy": 0.5773826062795221,
+    "error_auc": 0.7134285714285713,
+    "error_ap": 0.6658454795494652
+  },
+  "block": {
+    "n": 120,
+    "errors": 48,
+    "error_prevalence": 0.4,
+    "balanced_accuracy": 0.5937760489024729,
+    "error_auc": 0.6530671296296295,
+    "error_ap": 0.5419863423034135
+  },
+  "random": {
+    "n": 120,
+    "errors": 44,
+    "error_prevalence": 0.36666666666666664,
+    "balanced_accuracy": 0.6285079188663518,
+    "error_auc": 0.6372607655502391,
+    "error_ap": 0.5103938392952247
+  }
+}

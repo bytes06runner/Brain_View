@@ -1,0 +1,32 @@
+{
+  "calibration_trials": 159,
+  "coefficient": 1.4588040113449097,
+  "intercept": -0.08975742757320404,
+  "block": {
+    "n": 120,
+    "errors": 58,
+    "error_prevalence": 0.48333333333333334,
+    "balanced_accuracy": 0.5084745762711864,
+    "error_auc": 0.6768631813125695,
+    "error_ap": 0.6473230694139633,
+    "predicted_class_one": 1
+  },
+  "clean": {
+    "n": 120,
+    "errors": 58,
+    "error_prevalence": 0.48333333333333334,
+    "balanced_accuracy": 0.5084745762711864,
+    "error_auc": 0.689377085650723,
+    "error_ap": 0.6883022026464493,
+    "predicted_class_one": 1
+  },
+  "random": {
+    "n": 120,
+    "errors": 57,
+    "error_prevalence": 0.475,
+    "balanced_accuracy": 0.5169491525423728,
+    "error_auc": 0.7020328599275968,
+    "error_ap": 0.6819923704917594,
+    "predicted_class_one": 2
+  }
+}
