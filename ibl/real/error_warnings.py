@@ -17,5 +17,8 @@ def assess(folder):
     val.to_csv(folder/'warnings.csv',index=False)
     return dict(session=folder.name,subject=json.loads((folder/'results.json').read_text())['subject'],threshold=cutoff,trials=len(val),**counts)
 if __name__=='__main__':
-    records=[assess(p.parent) for p in sorted(HERE.glob('*/results.json'))]
+    from replicate import INVENTORY, Path, choose
+    # This threshold study enrolled the original three recordings and its replication.
+    sessions = sorted(Path(entry[1]).stem for entry in [*sorted(INVENTORY)[:3], choose()])
+    records = [assess(HERE / eid) for eid in sessions]
     (HERE/'warnings.json').write_text(json.dumps(records,indent=2))
