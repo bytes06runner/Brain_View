@@ -1,0 +1,42 @@
+[
+  {
+    "session": "2d9bfc10-59fb-424a-b699-7c42f86c7871",
+    "subject": "NR_0024",
+    "threshold": 0.3601752190994266,
+    "trials": 120,
+    "captured": 5,
+    "missed": 50,
+    "false_alarm": 5,
+    "correct_unflagged": 60
+  },
+  {
+    "session": "5569f363-0934-464e-9a5b-77c8e67791a1",
+    "subject": "NYU-30",
+    "threshold": 0.42127867589554935,
+    "trials": 127,
+    "captured": 10,
+    "missed": 38,
+    "false_alarm": 11,
+    "correct_unflagged": 68
+  },
+  {
+    "session": "6713a4a7-faed-4df2-acab-ee4e63326f8d",
+    "subject": "NYU-11",
+    "threshold": 0.39285506831682826,
+    "trials": 98,
+    "captured": 12,
+    "missed": 19,
+    "false_alarm": 14,
+    "correct_unflagged": 53
+  },
+  {
+    "session": "d0c91c3c-8cbb-4929-8657-31f18bffc294",
+    "subject": "ZFM-02370",
+    "threshold": 0.300637213527564,
+    "trials": 146,
+    "captured": 16,
+    "missed": 24,
+    "false_alarm": 15,
+    "correct_unflagged": 91
+  }
+]
