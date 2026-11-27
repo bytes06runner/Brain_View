@@ -1,0 +1,27 @@
+{
+  "subject": "CSHL053",
+  "session": "12dc8b34-b18e-4cdd-90a9-da134a9be79c",
+  "results": {
+    "confidence": {
+      "auc": 0.49967405475880056,
+      "flagged": 28,
+      "caught": 10,
+      "errors": 52,
+      "trials": 111
+    },
+    "prior_opposition": {
+      "auc": 0.7710234680573664,
+      "flagged": 28,
+      "caught": 22,
+      "errors": 52,
+      "trials": 111
+    },
+    "augmented": {
+      "auc": 0.7604302477183833,
+      "flagged": 28,
+      "caught": 23,
+      "errors": 52,
+      "trials": 111
+    }
+  }
+}

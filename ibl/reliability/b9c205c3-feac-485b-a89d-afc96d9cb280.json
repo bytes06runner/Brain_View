@@ -1,0 +1,27 @@
+{
+  "subject": "KS014",
+  "session": "b9c205c3-feac-485b-a89d-afc96d9cb280",
+  "results": {
+    "confidence": {
+      "auc": 0.5486111111111112,
+      "flagged": 29,
+      "caught": 3,
+      "errors": 8,
+      "trials": 116
+    },
+    "prior_opposition": {
+      "auc": 0.8078703703703703,
+      "flagged": 29,
+      "caught": 7,
+      "errors": 8,
+      "trials": 116
+    },
+    "augmented": {
+      "auc": 0.8564814814814815,
+      "flagged": 29,
+      "caught": 6,
+      "errors": 8,
+      "trials": 116
+    }
+  }
+}

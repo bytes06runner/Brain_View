@@ -1,0 +1,66 @@
+[
+  {
+    "session": "12dc8b34-b18e-4cdd-90a9-da134a9be79c",
+    "subject": "CSHL053",
+    "units": 489,
+    "train": 227,
+    "trials": 111,
+    "errors": 52,
+    "scores": {
+      "confidence": {
+        "auc": 0.4996740547588005,
+        "flagged": 28,
+        "caught": 10,
+        "precision": 0.35714285714285715
+      },
+      "prior_opposition": {
+        "auc": 0.7710234680573663,
+        "flagged": 28,
+        "caught": 22,
+        "precision": 0.7857142857142857
+      },
+      "augmented": {
+        "auc": 0.7604302477183833,
+        "flagged": 28,
+        "caught": 23,
+        "precision": 0.8214285714285714
+      }
+    },
+    "validation_block_probability_counts": {
+      "0.2": 38,
+      "0.8": 73
+    }
+  },
+  {
+    "session": "b9c205c3-feac-485b-a89d-afc96d9cb280",
+    "subject": "KS014",
+    "units": 790,
+    "train": 283,
+    "trials": 116,
+    "errors": 8,
+    "scores": {
+      "confidence": {
+        "auc": 0.5486111111111112,
+        "flagged": 29,
+        "caught": 3,
+        "precision": 0.10344827586206896
+      },
+      "prior_opposition": {
+        "auc": 0.8078703703703703,
+        "flagged": 29,
+        "caught": 7,
+        "precision": 0.2413793103448276
+      },
+      "augmented": {
+        "auc": 0.8564814814814815,
+        "flagged": 29,
+        "caught": 6,
+        "precision": 0.20689655172413793
+      }
+    },
+    "validation_block_probability_counts": {
+      "0.2": 65,
+      "0.8": 51
+    }
+  }
+]
