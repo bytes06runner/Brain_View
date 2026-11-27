@@ -1,5 +1,9 @@
 # Vision Neuro
 
+Open [the interactive recording atlas](ibl/viewer/index.html) to select a mouse, rotate the Allen reference brain, inspect a sorted unit and replay its measured spikes. Read [the current study report](ibl/real/handoff.md) for the phase status, held-out error analysis and outstanding hardware evidence.
+
+## Original Allen feasibility pilot
+
 This private local pilot replays natural-scene responses of simultaneously recorded mouse visual-cortex units. Start with research/results.md for the feasibility decision, research/pilot-cost.png for the figure, and research/decision.md for the literature comparison.
 
 ## Reproduce

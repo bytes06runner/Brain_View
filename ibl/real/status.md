@@ -1,5 +1,7 @@
 # Phase 3 milestone · 27 November 2026
 
+Historical milestone. See [the current research handoff](handoff.md) for subsequent recordings, audits and the 3D atlas.
+
 **Two phases complete; four remain including the current phase.** The clean decoder passed the development criterion on both fresh sessions. The next scientific requirement is event-level evidence that a group of recording channels actually failed during a behavioral trial. Neither inspected candidate has met that requirement.
 
 | Phase | Evidence or deliverable | Status |

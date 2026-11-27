@@ -1,19 +1,21 @@
-# Recording explorer
+# Vision Neuro recording atlas
 
-Open index.html in a browser. The page works offline and embeds its data. No account, package installation or server is required to inspect results. The trial inspector shows 32 evenly sampled units in file order, with observed spikes in the second preceding recorded movement onset. Trials, filters, session changes and CSV exports are local interactions. The incident evidence view corresponds to the validation-overlapping candidate windows in the source audit.
+Open index.html in a browser with atlas-data.js, atlas.js and atlas.css alongside it. Drag the Allen CCF brain or focus it and use the arrow keys. Click a site to inspect a unit. Clicking again cycles through units with identical coordinates. The sorted-unit menu includes every recorded unit. Changing the mouse changes the entire recording. Use Play or scrub through the second before measured movement. Colored site flashes show a spike in the preceding 35 ms. The selected unit's strip shows its individual spike timestamps. Click a raster row to select that trial. Export unit spikes writes the displayed unit's real events across all held-out trials, in microseconds relative to movement onset.
 
-The editable [Figma design](https://www.figma.com/design/DhIWKy8COiXIYmZ8nXJz1M) contains three views. The browser implementation adds keyboard controls, narrow-screen layout and reduced-motion support.
+The surface and internal reference structures are decimated Allen CCF 2017 meshes. The estimated peak recording sites use IBL bregma coordinates in millimeters. The waveform shows the shape of the stored spike-sorting template on its largest peak-to-peak channel, independently scaled to the display height. Scores refer to one animal's population decoder. Visualization of a unit on a correctly predicted trial does not establish its causal contribution. Identical site coordinates are kept intact.
 
-## Rebuild
+The study evidence link opens analysis.html, the original four-mouse warning and voltage audit. Its overview raster shows a 32-unit sample. The recording atlas includes the two subsequent reliability-study mice. Its research results table reads their prespecified, held-out comparisons.
 
-From the project root, run the following in order using the locked project Python environment. The replication command downloads and verifies the new session, then fits using official training trials only.
+[Editable Figma design](https://www.figma.com/design/DhIWKy8COiXIYmZ8nXJz1M?node-id=3-8) · [IBL coordinates](https://docs.internationalbrainlab.org/notebooks_external/atlas_working_with_ibllib_atlas.html) · [Allen reference meshes](https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/structure_meshes/) · [IBL release](https://docs.internationalbrainlab.org/notebooks_external/2025_data_release_brainwidemap.html)
 
-    OPENBLAS_NUM_THREADS=1 .venv/bin/python ibl/real/replicate.py
-    .venv/bin/python ibl/real/error_warnings.py
-    .venv/bin/python ibl/real/warning_calibration.py
-    .venv/bin/python ibl/real/controls.py
-    .venv/bin/python ibl/real/combined.py
-    .venv/bin/python ibl/real/verify.py
+## Rebuild and verify
+
+After the four original real-recording runs and ibl/reliability/run.py, run the following from the project root. The browser checks require Playwright and locally installed Chrome. Mesh source URLs and SHA-256 digests are embedded in atlas-data.js. The verification uses the independent Allen 25 µm annotation volume.
+
+    uv pip install --python .venv/bin/python --target data/ibl/atlas/deps --no-deps fast-simplification==0.2.0 pynrrd==1.1.4
     .venv/bin/python ibl/viewer/build.py
-
-For automated browser QA, install Playwright into a separate environment with Chrome available and run ibl/viewer/browser_check.py. The test exercises the file URL, session and trial selection, CSV export, warnings, incident evidence, responsive layout and reduced-motion mode. The included viewer was tested against the project machine's installed Chrome.
+    .venv/bin/python ibl/viewer/atlas_build.py
+    curl -fL https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_25.nrrd -o data/ibl/atlas/annotation_25.nrrd
+    .venv/bin/python ibl/viewer/verify_coordinates.py
+    PYTHONPATH=data/ibl/browser-tools .venv/bin/python ibl/viewer/atlas_check.py
+    PYTHONPATH=data/ibl/browser-tools .venv/bin/python ibl/viewer/browser_check.py

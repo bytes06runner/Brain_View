@@ -34,5 +34,5 @@ def build():
         incidents.append(dict(subject=probe['subject'],session=probe['session'],probe=pid,**one,voltage=voltage['records'],source=voltage['key'],etag=voltage['etag']))
     data=json.dumps(dict(sessions=sessions,incidents=incidents),separators=(',',':'),allow_nan=False).replace('<','\\u003c')
     page=(DIR/'template.html').read_text().replace('/*DATA*/null',data)
-    (DIR/'index.html').write_text(page)
+    (DIR/'analysis.html').write_text(page)
 if __name__=='__main__':build()

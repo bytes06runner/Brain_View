@@ -8,7 +8,7 @@ with sync_playwright() as engine:
     tab=browser.new_page(accept_downloads=True)
     errors=[]
     tab.on("pageerror",lambda e:errors.append(str(e)))
-    tab.goto((here/'index.html').as_uri())
+    tab.goto((here/'analysis.html').as_uri())
     tab.get_by_role('button',name='Next',exact=True).click()
     assert '2 /' in tab.locator('.range span').inner_text()
     tab.locator('#filter').select_option('warn')
