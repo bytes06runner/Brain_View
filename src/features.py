@@ -1,5 +1,6 @@
 """Spatially localized oriented-gradient energies and annular context."""
 from pathlib import Path
+from config import CFG
 import numpy as np
 from PIL import Image
 from scipy.ndimage import sobel
@@ -13,7 +14,7 @@ def prepare():
     images = np.stack([np.asarray(Image.open(p).convert("L").resize((64,48),Image.Resampling.BOX),float)/255 for p in files])
     small = images.reshape(len(images),12,4,16,4).mean((2,4)).reshape(len(images),-1)
     groups = fclusterdata(small,0.025*np.sqrt(small.shape[1]),method="single",criterion="distance")
-    seq = np.random.default_rng(237).permutation(np.unique(groups))
+    seq = np.random.default_rng(CFG["scene_seed"]).permutation(np.unique(groups))
     a,b = int(len(seq)*.60),int(len(seq)*.80)
     roles = np.select([np.isin(groups,seq[:a]),np.isin(groups,seq[a:b])],["train","pool"], default="eval")
     y,x = np.mgrid[:48,:64]

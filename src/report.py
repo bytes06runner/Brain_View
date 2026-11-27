@@ -1,4 +1,5 @@
 import json
+from config import CFG
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -8,7 +9,7 @@ from scipy.stats import t
 from remote import ROOT
 
 def report():
-    runs=sorted(p.parent for p in (ROOT/"runs").glob("*/scores.csv.gz"))
+    runs=[ROOT/"runs"/str(sid) for sid in CFG["pilot_sessions"]]
     scores=pd.concat([pd.read_csv(p/"scores.csv.gz") for p in runs])
     measurements=[]
     fig,axes=plt.subplots(1,len(runs),figsize=(4.8*len(runs),4.3),sharey=True,squeeze=False)

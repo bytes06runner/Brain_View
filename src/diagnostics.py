@@ -1,4 +1,5 @@
 """Pilot controls, including private per-unit schedules and jointly resampled scenes."""
+from config import CFG
 import numpy as np
 import pandas as pd
 from remote import ROOT
@@ -18,10 +19,10 @@ def diagnostics(sid):
     unit=np.arange(a.shape[1])
     ref=np.load(out/"reference.npz")["panel"].mean(0)[0,:2]
     rows=[]
-    for seed in range(24):
+    for seed in range(CFG["paired_seeds"]):
         first={s:np.random.default_rng([seed,int(s)]).permutation(np.flatnonzero(f==s))[0] for s in pool}
         ev=np.zeros(len(unit))
-        for t,scenes in enumerate(ranked[:10],1):
+        for t,scenes in enumerate(ranked[:CFG["max_shared_presentations"]],1):
             obs=y[[first[s] for s in scenes],unit]
             ev+=a[scenes,unit]-b[scenes,unit]+obs*np.log(b[scenes,unit]/a[scenes,unit])
             chosen=np.where(ev==0,fit["cv_loss"][1]<fit["cv_loss"][0],ev>0)
@@ -45,7 +46,7 @@ def diagnostics(sid):
     pd.DataFrame({"observed_local_skill":observed,"null":null}).to_csv(out/"shuffle.csv",index=False)
 
 def sensitivity():
-    runs=sorted(p.parent for p in (ROOT/"runs").glob("*/reference.npz"))
+    runs=[ROOT/"runs"/str(sid) for sid in CFG["pilot_sessions"]]
     rng=np.random.default_rng(114)
     loaded=[]
     for p in runs:

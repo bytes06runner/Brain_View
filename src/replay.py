@@ -2,13 +2,14 @@
 import gzip
 import csv
 import sys
+from config import CFG
 import numpy as np
 from scipy.special import expit
 from scipy.stats import poisson
 from remote import ROOT
 POLICIES=("uniform","diversity","raw","poisson","noise","pairs","adaptive","stop")
-SEEDS=24
-BUDGET=10
+SEEDS=CFG["paired_seeds"]
+BUDGET=CFG["max_shared_presentations"]
 
 class Pool:
     def __init__(self, scenes, events, columns, seed):
@@ -70,7 +71,7 @@ def run(sid):
                         p=expit(evidence)
                         utility=(norm[available]*(p*(1-p))).mean(1)/np.array([1+pool.used[s] for s in available])
                         scene=available[utility.argmax()]
-                        if policy=="stop" and expected_gain(b[scene],a[scene],p,np.abs(np.diff(fitted["cv_loss"],axis=0)[0]))<.001:
+                        if policy=="stop" and expected_gain(b[scene],a[scene],p,np.abs(np.diff(fitted["cv_loss"],axis=0)[0]))<CFG["stop_risk_gain_nats"]:
                             choices[pi,seed,t:]=choices[pi,seed,t-1]
                             costs[pi,seed,t:]=t-1
                             break

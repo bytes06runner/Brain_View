@@ -3,14 +3,16 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONPATH="$PWD/src" MPLCONFIGDIR="$PWD/data/mpl" OPENBLAS_NUM_THREADS=1
 py=.venv/bin/python
+stage() { "$py" src/stages.py "$@"; }
 case "${1:-help}" in
-  setup) uv venv -p 3.12 --allow-existing && uv pip sync requirements.lock ;;
-  download) "$py" src/download.py && "$py" src/features.py && "$py" src/ingest.py "$2" && "$py" src/partition.py "$2" ;;
-  features) "$py" src/features.py && "$py" src/benchmark.py ;;
-  fit) "$py" src/fit.py "$2" && "$py" src/benchmark.py "$2" ;;
-  replay|score|diagnostics) "$py" "src/$1.py" "$2" ;;
-  report) "$py" src/diagnostics.py && "$py" src/report.py ;;
+  setup) mkdir -p data runs audit && uv venv -p 3.12 --allow-existing && uv pip sync requirements.lock ;;
+  download) stage images && stage features && stage ingest "$2" && stage partition "$2" ;;
+  features) stage images && stage features && stage resnet ;;
+  fit) stage fit "$2" && stage benchmark "$2" ;;
+  replay|score|diagnostics|behavior) stage "$1" "$2" ;;
+  report) for sid in $("$py" -c 'from config import CFG; print(*CFG["pilot_sessions"])'); do stage report-check "$sid"; done
+    "$py" src/diagnostics.py && "$py" src/report.py ;;
   verify) "$py" src/verify.py "$2" ;;
   export) gzip -dc "runs/$2/ledger.csv.gz" ;;
-  *) echo 'Use setup, download SESSION, features, fit SESSION, replay SESSION, score SESSION, diagnostics SESSION, verify SESSION, report, or export SESSION.' ;;
+  *) echo 'Use setup, download SESSION, features, fit SESSION, replay SESSION, score SESSION, diagnostics SESSION, behavior SESSION, verify SESSION, report, or export SESSION.' ;;
 esac

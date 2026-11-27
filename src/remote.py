@@ -2,6 +2,8 @@
 from pathlib import Path
 import hashlib
 import io
+import os
+import tempfile
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -33,17 +35,21 @@ class RangeFile(io.RawIOBase):
             start = self.pos // 65536 * 65536
             stop = min(self.size, ((end+65535)//65536)*65536)
             path = self.root / f"{start}-{stop}"
-            if not path.exists():
+            stamp = path.with_suffix(".sha256")
+            data = path.read_bytes() if path.exists() and stamp.exists() else b""
+            if len(data) != stop-start or hashlib.sha256(data).hexdigest() != stamp.read_text().strip():
                 r = self.http.get(self.url, headers={"Range":f"bytes={start}-{stop-1}", "If-Match":self.etag}, timeout=90)
                 r.raise_for_status()
-                if r.status_code != 206 or len(r.content) != stop-start or r.headers.get("ETag") != self.etag:
+                expected_range = f"bytes {start}-{stop-1}/{self.size}"
+                if (r.status_code != 206 or len(r.content) != stop-start or
+                    r.headers.get("ETag") != self.etag or r.headers.get("Content-Range") != expected_range):
                     raise IOError("Range/version mismatch")
-                tmp = path.with_suffix(".part")
-                tmp.write_bytes(r.content)
-                tmp.replace(path)
-            with path.open("rb") as f:
-                f.seek(self.pos-start)
-                data = f.read(end-self.pos)
+                data = r.content
+                for target, content in [(path, data), (stamp, hashlib.sha256(data).hexdigest().encode())]:
+                    with tempfile.NamedTemporaryFile(dir=self.root, delete=False) as tmp:
+                        tmp.write(content)
+                    os.replace(tmp.name, target)
+            data = data[self.pos-start:end-start]
             dest[cursor:cursor+len(data)] = data
             self.pos += len(data)
             cursor += len(data)
@@ -51,9 +57,6 @@ class RangeFile(io.RawIOBase):
 
 def session(sid):
     key = next(k for k in objects if k.endswith(f"/session_{sid}.nwb"))
-    path = ROOT / "data" / f"{sid}.nwb"
-    if path.exists() and path.stat().st_size == int(objects[key].find("{*}Size").text):
-        return h5py.File(path)
     return h5py.File(RangeFile(key),"r")
 if __name__ == "__main__":
     with session(715093703) as f:

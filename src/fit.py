@@ -1,5 +1,6 @@
 """Fit shared-location local and context readouts. Each CV fold refits location."""
 import sys
+from config import CFG
 import numpy as np
 from scipy.optimize import brentq
 from remote import ROOT
@@ -10,7 +11,7 @@ def fit_grid(x, y, train):
     z=(x-mu)/sd
     u,s,v=np.linalg.svd(z[train],full_matrices=False)
     # Match effective degrees of freedom, even with correlated annular features.
-    penalty=brentq(lambda a:(s**2/(s**2+a)).sum()-3,1e-10,1e7)
+    penalty=brentq(lambda a:(s**2/(s**2+a)).sum()-CFG["effective_slope_df"],1e-10,1e7)
     target=np.log(y[train]+.1)
     intercept=target.mean(0)
     coef=(v.T*(s/(s*s+penalty)))@(u.T@(target-intercept))
@@ -48,7 +49,7 @@ def fit(sid):
     noise=np.maximum(np.mean(variance,axis=0)[keep],.05)
     cv=np.zeros((2,*y.shape))
     groups=np.unique(ft["groups"][train])
-    for fold in np.array_split(np.random.default_rng(547).permutation(groups),5):
+    for fold in np.array_split(np.random.default_rng(CFG["cv_seed"]).permutation(groups),5):
         test=train[np.isin(ft["groups"][train],fold)]
         tr=np.setdiff1d(train,test)
         pred,_=readouts(ft,y,tr)

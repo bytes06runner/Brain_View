@@ -1,0 +1,22 @@
+{
+  "stage": "benchmark",
+  "session": 719161530,
+  "code": {
+    "audit/bucket.xml": "741af2be7c6ddebac8a79c64edb04cd65050d00015c8a7bdec27599532c72d96",
+    "requirements.lock": "8b1b5a93e46bb5b93ab00d9dd968cfbae2cb48d38f92d6205adae048029097d3",
+    "research/config.json": "f746906abfcfac9c83c1d29c2e99eb10774c20e1de145bbd574d8025d1a2ef6a",
+    "src/benchmark.py": "49ba847882e1efdead3e75f0156721167235f4f0322dc28623bd0bd7318aa457",
+    "src/config.py": "bf47d439f6a1725801d4df8df8f810f691de8a56dbc65465510643998cc64fa8",
+    "src/download.py": "caa8435beaef87c5b2306404848decc8a7178a291372feab546f87ee1a494f79",
+    "src/fit.py": "ba0fff5067dbff48208f626cc7fe2f7e8b0353c5cd4f22a919bf912bb625bbec",
+    "src/stages.py": "ac9cf713eebcfdf3f1f5caea5a94111b409e0393dd64f6ffc5de9ef430a5e528"
+  },
+  "inputs": {
+    "data/719161530-train.npz": "88088390c89ccaa6cdaf5c324a140fc874a338f049ed7987a6c20d6bf39114bf",
+    "runs/719161530/fit.npz": "9d0d8837cf6e6585d6984c0eef7eecc2f3529f4dc56769930fc81e8961d39ee8",
+    "data/resnet.npy": "7b75b40ac62e43b3da9e5f821f59e14d5530fdf22f009c6b53882b5059a9a598"
+  },
+  "outputs": {
+    "runs/719161530/benchmark.npz": "1f78e262585535cc3bd8ea939e5a4abfebf097bb2db89dee3e49a0fa752a6c0c"
+  }
+}

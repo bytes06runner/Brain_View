@@ -1,0 +1,163 @@
+[
+  {
+    "query": "https://api.crossref.org/works?query.bibliographic=Allen+Neuropixels+natural+scenes+adaptive+stimulus+selection+model+discrimination&rows=12",
+    "results": [
+      {
+        "title": [
+          "Adaptive optimal stimulus selection in cognitive models using a model averaging approach"
+        ],
+        "doi": "10.31234/osf.io/snhkp"
+      },
+      {
+        "title": [
+          "Adaptive Modeling and Distribution of Large Natural Scenes"
+        ],
+        "doi": "10.70675/2081715azd9e8z4717z8c8dzd23a35183cd2"
+      },
+      {
+        "title": [
+          "Stimulus Selection in Animal Discrimination Behavior: Learning or Performance?"
+        ],
+        "doi": "10.1037/e666672011-059"
+      },
+      {
+        "title": [
+          "Modeling stimulus\u2010driven attentional selection in dynamic natural scenes"
+        ],
+        "doi": "10.1002/cta.469"
+      },
+      {
+        "title": [
+          "Naturalistic Stimulus Reconstruction from fMRI: A Primer in the Natural Scenes Dataset"
+        ],
+        "doi": "10.64898/2026.03.26.714100"
+      },
+      {
+        "title": [
+          "A Model of Selection between Stimulus and Place Strategy in a Hawkmoth"
+        ],
+        "doi": "10.1177/105971230401200101"
+      },
+      {
+        "title": [
+          "Terrain adaptive detector selection for visual odometry in natural scenes"
+        ],
+        "doi": "10.1080/01691864.2013.843789"
+      },
+      {
+        "title": [
+          "Adaptive stimulus selection in ERP-based brain-computer interfaces by maximizing expected discrimination gain"
+        ],
+        "doi": "10.1109/smc.2017.8122810"
+      },
+      {
+        "title": [
+          "Adaptive optimal stimulus selection in cognitive models using a model averaging approach"
+        ],
+        "doi": "10.1007/s41237-022-00189-5"
+      },
+      {
+        "title": [
+          "Stimulus-Driven Guidance of Visual Attention in Natural Scenes"
+        ],
+        "doi": "10.1016/b978-012375731-9/50043-4"
+      },
+      {
+        "title": [
+          "Naturalistic stimulus reconstruction from fMRI: A primer in the Natural Scenes Dataset"
+        ],
+        "doi": "10.52294/001c.162412"
+      },
+      {
+        "title": [
+          "A stimulus discrimination model of binary-choice behavior"
+        ],
+        "doi": "10.1037/e572342012-234"
+      }
+    ]
+  },
+  {
+    "query": "https://api.github.com/search/repositories?q=neuropixels+natural+scenes+active+selection",
+    "results": []
+  },
+  {
+    "query": "https://api.openalex.org/works?filter=cites:W3108490213&search=stimulus+discrimination&per_page=15",
+    "results": [
+      {
+        "title": "Principal distortions for discrimination of image representations",
+        "doi": "https://doi.org/10.1167/jov.25.9.2246",
+        "date": "2025-07-15"
+      },
+      {
+        "title": "A spatiotemporal style transfer algorithm for dynamic visual stimulus generation",
+        "doi": "https://doi.org/10.1038/s43588-024-00746-w",
+        "date": "2024-12-20"
+      },
+      {
+        "title": "Making models disagree to learn how brains compute",
+        "doi": "https://doi.org/10.1038/s41583-026-01070-0",
+        "date": "2026-08-28"
+      },
+      {
+        "title": "Distinguishing representational geometries with controversial stimuli: Bayesian experimental design and its application to face dissimilarity judgments",
+        "doi": "https://doi.org/10.48550/arxiv.2211.15053",
+        "date": "2022-11-28"
+      },
+      {
+        "title": "Model metamers illuminate divergences between biological and artificial neural networks",
+        "doi": "https://doi.org/10.1038/s41593-023-01442-0",
+        "date": "2022-05-20"
+      },
+      {
+        "title": "Backwards compatibility to classical experiments grounds beta responses to naturalistic speech in temporal acoustic forecasting",
+        "doi": "https://doi.org/10.64898/2026.03.18.712602",
+        "date": "2026-03-18"
+      },
+      {
+        "title": "Grounding deep neural network predictions of human categorization behavior in understandable functional features: The case of face identity",
+        "doi": "https://doi.org/10.1016/j.patter.2021.100348",
+        "date": "2021-09-10"
+      },
+      {
+        "title": "A neural network walks into a lab: towards using deep nets as models for human behavior",
+        "doi": "https://doi.org/10.48550/arxiv.2005.02181",
+        "date": "2020-05-02"
+      },
+      {
+        "title": "How well do models of visual cortex generalize to out of distribution samples?",
+        "doi": "https://doi.org/10.1371/journal.pcbi.1011145",
+        "date": "2024-05-31"
+      },
+      {
+        "title": "Perceived face similarity reflects inverse-generative and naturalistic discriminative objectives",
+        "doi": "https://doi.org/10.48550/arxiv.2605.12619",
+        "date": "2026-05-12"
+      },
+      {
+        "title": "Discriminating image representations with principal distortions",
+        "doi": null,
+        "date": "2025-05-01"
+      },
+      {
+        "title": "ViSpa (Vision Spaces): A computer-vision-based representation system for individual images and concept prototypes, with large-scale evaluation.",
+        "doi": "https://doi.org/10.1037/rev0000392",
+        "date": "2023-07-01"
+      },
+      {
+        "title": "Finding Biological Plausibility for Adversarially Robust Features via Metameric Tasks",
+        "doi": "https://doi.org/10.48550/arxiv.2202.00838",
+        "date": "2022-04-25"
+      },
+      {
+        "title": "Neural prediction decorrelation reveals that adversarial robustness substantially improves DNN prediction accuracy across the entire human auditory cortex",
+        "doi": "https://doi.org/10.64898/2026.08.05.743059",
+        "date": "2026-08-11"
+      },
+      {
+        "title": "Can You Hear Me Now? Sensitive Comparisons of Human and Machine Perception",
+        "doi": "https://doi.org/10.1111/cogs.13191",
+        "date": "2022-10-01"
+      }
+    ]
+  }
+]

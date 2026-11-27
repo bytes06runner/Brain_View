@@ -1,0 +1,22 @@
+{
+  "stage": "partition",
+  "session": 715093703,
+  "code": {
+    "audit/bucket.xml": "741af2be7c6ddebac8a79c64edb04cd65050d00015c8a7bdec27599532c72d96",
+    "requirements.lock": "8b1b5a93e46bb5b93ab00d9dd968cfbae2cb48d38f92d6205adae048029097d3",
+    "research/config.json": "f746906abfcfac9c83c1d29c2e99eb10774c20e1de145bbd574d8025d1a2ef6a",
+    "src/config.py": "bf47d439f6a1725801d4df8df8f810f691de8a56dbc65465510643998cc64fa8",
+    "src/download.py": "caa8435beaef87c5b2306404848decc8a7178a291372feab546f87ee1a494f79",
+    "src/partition.py": "395b0f7ca1fd559c64ef882fa3a846ff3e9d1baba9b59fa68089aa2071d060e5",
+    "src/stages.py": "ac9cf713eebcfdf3f1f5caea5a94111b409e0393dd64f6ffc5de9ef430a5e528"
+  },
+  "inputs": {
+    "data/features.npz": "b3ca2fcc7881fb748bd2032ff41ddd0cce2b73be1e32be39bcec53949b0afbe1",
+    "data/715093703-counts.npz": "3c9c4ec222affd98e1f0052a7e15a76e3db5bf362a8d6e7debe29c446af7fc36"
+  },
+  "outputs": {
+    "data/715093703-train.npz": "4b03315ecdbe84cfa0e71ac305ce1c127bbcdaf79bbab8a5af021f0d6c849eab",
+    "data/715093703-pool.npz": "b30a9ba7e279af8938ff6c082b9ef8116307a8f8293e73ea955ed86e1605e374",
+    "data/715093703-eval.npz": "e4b715f262bef2f9c0aec3746d4efe0ef58c88b3430d7baca48ab926a5902010"
+  }
+}

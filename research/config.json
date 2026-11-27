@@ -1,0 +1,15 @@
+{
+  "pilot_sessions": [715093703, 719161530, 721123822],
+  "window_seconds": [0.03, 0.23],
+  "min_presence_exclusive": 0.95,
+  "max_amplitude_cutoff_exclusive": 0.1,
+  "max_isi_violations_exclusive": 0.5,
+  "scene_seed": 237,
+  "cv_seed": 547,
+  "effective_slope_df": 3,
+  "max_shared_presentations": 10,
+  "paired_seeds": 24,
+  "stop_risk_gain_nats": 0.001,
+  "useful_effect_nats": 0.01,
+  "min_rank_agreement": 0.8
+}

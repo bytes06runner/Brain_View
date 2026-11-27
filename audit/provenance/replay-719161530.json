@@ -1,0 +1,22 @@
+{
+  "stage": "replay",
+  "session": 719161530,
+  "code": {
+    "audit/bucket.xml": "741af2be7c6ddebac8a79c64edb04cd65050d00015c8a7bdec27599532c72d96",
+    "requirements.lock": "8b1b5a93e46bb5b93ab00d9dd968cfbae2cb48d38f92d6205adae048029097d3",
+    "research/config.json": "f746906abfcfac9c83c1d29c2e99eb10774c20e1de145bbd574d8025d1a2ef6a",
+    "src/config.py": "bf47d439f6a1725801d4df8df8f810f691de8a56dbc65465510643998cc64fa8",
+    "src/download.py": "caa8435beaef87c5b2306404848decc8a7178a291372feab546f87ee1a494f79",
+    "src/replay.py": "960d4f5dfeb8ca5ea27d0722c5b6b404b63036ac50b9b2b0338dd9319a53bca2",
+    "src/stages.py": "ac9cf713eebcfdf3f1f5caea5a94111b409e0393dd64f6ffc5de9ef430a5e528"
+  },
+  "inputs": {
+    "data/719161530-pool.npz": "8d6efd30ec8081ee16af03dbbcf0d03b1ef410132b620bd5d0e5dc52ce39693f",
+    "data/features.npz": "b3ca2fcc7881fb748bd2032ff41ddd0cce2b73be1e32be39bcec53949b0afbe1",
+    "runs/719161530/fit.npz": "9d0d8837cf6e6585d6984c0eef7eecc2f3529f4dc56769930fc81e8961d39ee8"
+  },
+  "outputs": {
+    "runs/719161530/ledger.csv.gz": "c6991960daf4f324beebb655b6bb5680989067de6912c3ab3d99d08ac7069b90",
+    "runs/719161530/decisions.npz": "7696c216c35862724bd2080ad5ea788221832ff6a7fd41e27c35a7bb90274a76"
+  }
+}

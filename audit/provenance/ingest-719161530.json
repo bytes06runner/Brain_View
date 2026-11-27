@@ -1,0 +1,21 @@
+{
+  "stage": "ingest",
+  "session": 719161530,
+  "code": {
+    "audit/bucket.xml": "741af2be7c6ddebac8a79c64edb04cd65050d00015c8a7bdec27599532c72d96",
+    "requirements.lock": "8b1b5a93e46bb5b93ab00d9dd968cfbae2cb48d38f92d6205adae048029097d3",
+    "research/config.json": "f746906abfcfac9c83c1d29c2e99eb10774c20e1de145bbd574d8025d1a2ef6a",
+    "src/config.py": "bf47d439f6a1725801d4df8df8f810f691de8a56dbc65465510643998cc64fa8",
+    "src/download.py": "caa8435beaef87c5b2306404848decc8a7178a291372feab546f87ee1a494f79",
+    "src/ingest.py": "b539ade58ece756411fdd219428e5a1f570d55f275f5eb0ba5747b2a1459dde3",
+    "src/remote.py": "5dda3e8b3bc40f2081882f8698f81f4a2f9462e4c7a159efa6142a1027e6a97c",
+    "src/stages.py": "ac9cf713eebcfdf3f1f5caea5a94111b409e0393dd64f6ffc5de9ef430a5e528"
+  },
+  "inputs": {
+    "audit/sessions.csv": "cdd12b8becac84d284f222718a2a94f4155893fb9f26f1a9c725f541acc738f8"
+  },
+  "outputs": {
+    "data/719161530-counts.npz": "302e2c17a353c22004aba35603dcccf7fcb22cb969536582931e7164adc6ae54",
+    "runs/719161530/ingestion.json": "380864d6c044dd503cf9daa3dd082a90e62904ba7687122be04aba71ccf8d3e9"
+  }
+}

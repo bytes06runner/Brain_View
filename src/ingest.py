@@ -1,29 +1,31 @@
 """Read the selected recording intervals and ragged spike arrays from NWB."""
 import json
 import sys
+from config import CFG
 import numpy as np
 import pandas as pd
 from remote import session, ROOT
 
 def ingest(sid):
+    lo,hi=CFG["window_seconds"]
     with session(sid) as f:
         p=f["intervals/natural_scenes_presentations"]
         frame=p["frame"][:].astype(int)
         start=p["start_time"][:]
         stop=p["stop_time"][:]
-        valid=(frame>=0)&(stop-start>=.23)&np.isfinite(start)
+        valid=(frame>=0)&(stop-start>=hi)&np.isfinite(start)
         invalid=0
         if "intervals/invalid_times" in f:
             g=f["intervals/invalid_times"]
             for l,r in zip(g["start_time"][:],g["stop_time"][:]):
-                valid &= ~((start+.03 < r)&(start+.23 > l))
+                valid &= ~((start+lo < r)&(start+hi > l))
                 invalid+=1
         order=np.flatnonzero(valid)[np.argsort(start[valid])]
         e=f["general/extracellular_ephys/electrodes"]
         where=dict(zip(e["id"][:],e["location"].asstr()[:]))
         u=f["units"]
         visp=np.array([where[i]=="VISp" for i in u["peak_channel_id"][:]])
-        qc=visp&(u["quality"].asstr()[:]=="good")&(u["presence_ratio"][:]>.95)&(u["amplitude_cutoff"][:]<.1)&(u["isi_violations"][:]<.5)
+        qc=visp&(u["quality"].asstr()[:]=="good")&(u["presence_ratio"][:]>CFG["min_presence_exclusive"])&(u["amplitude_cutoff"][:]<CFG["max_amplitude_cutoff_exclusive"])&(u["isi_violations"][:]<CFG["max_isi_violations_exclusive"])
         idx=np.flatnonzero(qc)
         ends=np.r_[0,u["spike_times_index"][:]].astype(np.int64)
         ids=u["id"][:][idx]
@@ -31,10 +33,10 @@ def ingest(sid):
         for j,k in enumerate(idx):
             spikes=u["spike_times"][ends[k]:ends[k+1]]
             if np.any(np.diff(spikes)<0): raise ValueError("unsorted spike train")
-            counts.append(np.searchsorted(spikes,start[order]+.23)-np.searchsorted(spikes,start[order]+.03))
+            counts.append(np.searchsorted(spikes,start[order]+hi)-np.searchsorted(spikes,start[order]+lo))
             if j==0:
                 t=start[order[0]]
-                direct=int(np.count_nonzero((spikes>=t+.03)&(spikes<t+.23)))
+                direct=int(np.count_nonzero((spikes>=t+lo)&(spikes<t+hi)))
                 assert direct==counts[-1][0]
                 print(sid,len(idx),"eligible units; first count",direct,flush=True)
         out=ROOT/"runs"/str(sid)

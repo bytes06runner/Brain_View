@@ -1,0 +1,7 @@
+{
+  "speed_unit": "cm/s",
+  "train_trials": 3500,
+  "aligned": 3500,
+  "speed_residual_rho": 0.45836117850276703,
+  "time_residual_rho": -0.09973350657890968
+}

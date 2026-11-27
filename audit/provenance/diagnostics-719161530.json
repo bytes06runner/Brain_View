@@ -1,0 +1,24 @@
+{
+  "stage": "diagnostics",
+  "session": 719161530,
+  "code": {
+    "audit/bucket.xml": "741af2be7c6ddebac8a79c64edb04cd65050d00015c8a7bdec27599532c72d96",
+    "requirements.lock": "8b1b5a93e46bb5b93ab00d9dd968cfbae2cb48d38f92d6205adae048029097d3",
+    "research/config.json": "f746906abfcfac9c83c1d29c2e99eb10774c20e1de145bbd574d8025d1a2ef6a",
+    "src/config.py": "bf47d439f6a1725801d4df8df8f810f691de8a56dbc65465510643998cc64fa8",
+    "src/diagnostics.py": "3b3914a9a342face6bffd8d07b92f61dd1783bfd394a2475817fa18929667435",
+    "src/download.py": "caa8435beaef87c5b2306404848decc8a7178a291372feab546f87ee1a494f79",
+    "src/stages.py": "ac9cf713eebcfdf3f1f5caea5a94111b409e0393dd64f6ffc5de9ef430a5e528"
+  },
+  "inputs": {
+    "data/719161530-counts.npz": "302e2c17a353c22004aba35603dcccf7fcb22cb969536582931e7164adc6ae54",
+    "data/features.npz": "b3ca2fcc7881fb748bd2032ff41ddd0cce2b73be1e32be39bcec53949b0afbe1",
+    "runs/719161530/fit.npz": "9d0d8837cf6e6585d6984c0eef7eecc2f3529f4dc56769930fc81e8961d39ee8",
+    "runs/719161530/reference.npz": "7a592dc2b3f4e0cd168ce0b5cc17370960ea1aa7a0b9dc876ac9a9a9978c3b26"
+  },
+  "outputs": {
+    "runs/719161530/private-schedules.csv": "c62ff35a04f82befd1a010eaa1d7bfb781c17bd5df6c8e7aa0f23f19a66b6ff0",
+    "runs/719161530/shuffle.csv": "fc30a894c7abce2d29a6f60a91ea7b888271bd53a0f6247a322daad129f80894",
+    "runs/719161530/drift.csv": "0dec52e898be2f5d9ed26e59008d0af0b763fbd8d23f8ba68035d3ad6da99842"
+  }
+}

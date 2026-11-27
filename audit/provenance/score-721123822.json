@@ -1,0 +1,25 @@
+{
+  "stage": "score",
+  "session": 721123822,
+  "code": {
+    "audit/bucket.xml": "741af2be7c6ddebac8a79c64edb04cd65050d00015c8a7bdec27599532c72d96",
+    "requirements.lock": "8b1b5a93e46bb5b93ab00d9dd968cfbae2cb48d38f92d6205adae048029097d3",
+    "research/config.json": "f746906abfcfac9c83c1d29c2e99eb10774c20e1de145bbd574d8025d1a2ef6a",
+    "src/config.py": "bf47d439f6a1725801d4df8df8f810f691de8a56dbc65465510643998cc64fa8",
+    "src/download.py": "caa8435beaef87c5b2306404848decc8a7178a291372feab546f87ee1a494f79",
+    "src/score.py": "7cff12f3f63205ea6b2aaa8d94e883b193b0b5abf1ba6f325f9156dd15b6fe3f",
+    "src/stages.py": "ac9cf713eebcfdf3f1f5caea5a94111b409e0393dd64f6ffc5de9ef430a5e528"
+  },
+  "inputs": {
+    "data/721123822-eval.npz": "489d3b72b5ce5a1fd5f80766ef2b9423bca266ca3d4768ee08a29836ddb96eb3",
+    "data/features.npz": "b3ca2fcc7881fb748bd2032ff41ddd0cce2b73be1e32be39bcec53949b0afbe1",
+    "runs/721123822/fit.npz": "d2616a74a3458b4fb03f8771811c259897b6848ab767b183be36d834486c2129",
+    "runs/721123822/benchmark.npz": "1094f2ef62600d1027f79c6f8d2357bb2ed3024a1c5652b4cda57dd226447c41",
+    "runs/721123822/decisions.npz": "6bbca2d21bab3c63479b081d9548fbd2cae7e4c9dcd7a0bbf1b7d902c661b3f4"
+  },
+  "outputs": {
+    "runs/721123822/reference.npz": "b9e82903c2915e94670d235c001beece1d1e5c21300ddcecccf59ba3a4a07b39",
+    "runs/721123822/scores.csv.gz": "9a6df90226be4fc28bbc01de7d1e99f879915f61ae68b8843de968cc8dc5e612",
+    "runs/721123822/units.csv": "03996fcc7352c1e95badce2b95200a548f3dfe9b85cb2f46eb858c4282aa29c5"
+  }
+}
