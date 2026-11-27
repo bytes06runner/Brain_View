@@ -33,3 +33,11 @@ Single-run costs were ten shared acquisitions for these seven policies. Unique p
 The source-byte validation command is `python audit/verify_raw_cache.py . > audit/independent-ranges.sha256`. It requests each cached block again from the release object using a version-conditional HTTP range and compares the exact bytes. The resulting digest list records the files checked.
 
 Fresh S3 revalidation passed on all 289 cached blocks in the snapshot. This covers the byte ranges used to reconstruct the raw spike and stimulus arrays. It is a partial-object verification. Whole multi-gigabyte NWB objects were not needed.
+
+## Final implementation retest and signoff
+
+Commit **d3df4e1e9b838ab7dacf5b88b3d905117b7f24f5** passed a second detached-checkout run in data/reviewer/final with a second new environment from the lockfile. I moved all copied stage manifests aside before execution and provided only source templates, the verified range cache, and the frozen model weights as cached inputs. All three sessions completed download, feature extraction, fitting, replay, score, verify, diagnostics, and behavior. The final report command passed. The recomputed animal table and figure were byte-identical to the main checkout. The raw-event trace reconstruction and 192-schedule masking test passed again. The command transcript is retained in final-verification.log.
+
+The cache fault test was `data/reviewer/final/.venv/bin/python audit/cache_fault_check.py data/reviewer/final`. I added bytes to a fit artifact, then tried replay. The stage rejected the fit hash. I modified a scores file, then tried report. The report rejected the changed score hash. I modified src/ingest.py and tried replay. Recursive provenance checking rejected the changed ancestor recipe. Finally, I corrupted the contents of a same-length cached byte page in a scratch range store. The NWB reader detected and restored the page using the original version-pinned object. All scratch mutations were isolated or restored.
+
+Both reproducibility findings are closed for the audited implementation. The three-animal pilot and proposed pivot accurately reflect the observed limited headroom for this fitted pair and fixed image panel. These checks cover the feasibility branch only. No confirmatory inference or prospective experiment is implied.

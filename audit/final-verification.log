@@ -1,0 +1,69 @@
+Preparing worktree (detached HEAD d3df4e1)
+HEAD is now at d3df4e1 Verify source ranges, enforce provenance and document pilot pivot decision
+Using CPython 3.12.14
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 43 packages in 433ms
+Installed 43 packages in 450ms
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + attrs==26.1.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + cloudpickle==3.1.3
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + filelock==4.3.1
+ + fonttools==4.69.1
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + h5py==3.16.0
+ + idna==3.20
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + kiwisolver==1.5.1
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mpmath==1.3.0
+ + multidict==7.2.1
+ + narwhals==2.29.0
+ + networkx==3.7
+ + numpy==2.5.5
+ + packaging==26.4
+ + pandas==3.1.1
+ + pillow==13.0.0
+ + propcache==0.5.4
+ + pyparsing==3.3.3
+ + python-dateutil==4.0.0
+ + requests==2.34.2
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + setuptools==84.2.1
+ + sympy==1.14.0
+ + threadpoolctl==3.8.0
+ + torch==2.15.0
+ + torchvision==0.29.2
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + yarl==1.25.1
+715093703 60 eligible units; first count 1
+715093703 finished
+719161530 52 eligible units; first count 1
+719161530 finished
+721123822 41 eligible units; first count 0
+721123822 finished
+715093703 100800 unit rows; 1680 shared acquisitions; all ledger choices, final regrets and budgets verified
+719161530 87360 unit rows; 1680 shared acquisitions; all ledger choices, final regrets and budgets verified
+721123822 68880 unit rows; 1680 shared acquisitions; all ledger choices, final regrets and budgets verified
+Matplotlib is building the font cache; this may take a moment.
+  session     mouse  units  agreement  near_ties  zero_full  zero_odd  zero_even  uniform    noise  primary  seed_change_probability  stop_spent  stop_regret    local  context     mean   resnet
+715093703 699733573     60   0.833333   0.666667   0.004654  0.005058   0.004880 0.004708 0.004336 0.000372                 0.422585         0.0     0.004654 1.585333 1.585440 1.578300 1.588057
+719161530 703279277     52   0.692308   0.750000   0.002246  0.002553   0.002567 0.003613 0.003611 0.000002                 0.402313         0.0     0.002246 1.504883 1.503774 1.517163 1.517602
+721123822 707296975     41   0.853659   0.780488   0.005901  0.005397   0.006791 0.004630 0.004513 0.000117                 0.433457         0.0     0.005901 1.709108 1.704219 1.711216 1.716445
+paired effect and descriptive t interval 0.00016368645835586966 -0.00030670690685024476 0.0006340798235619841
+715093703 5179 60 1680 verified
+719161530 5900 52 1680 verified
+721123822 4598 41 1680 verified
+Changed candidate presentation 2724 in 11 schedules; all pre-reveal choices invariant, 11 changed after reveal. Evaluation and training files absent.
