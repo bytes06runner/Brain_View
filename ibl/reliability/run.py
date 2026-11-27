@@ -32,7 +32,10 @@ def evaluate(e):
     orient=LogisticRegression().fit(logit(prior.loc[tr.trial].to_numpy())[:,None],tr.choice).coef_.item()
     def features(df):
         pred=(df.p1>=.5).astype(int)
-        return np.column_stack([np.minimum(df.p1,1-df.p1),(1-2*pred)*np.sign(orient)*logit(prior.loc[df.trial].to_numpy())]),(pred!=df.choice).to_numpy()
+        # Complementary block probabilities have equal log-odds magnitude.
+        # Remove round-off so ties resolve by the prespecified trial ID.
+        log_odds=np.round(logit(prior.loc[df.trial].to_numpy()),12)
+        return np.column_stack([np.minimum(df.p1,1-df.p1),(1-2*pred)*np.sign(orient)*log_odds]),(pred!=df.choice).to_numpy()
     x,y=features(tr);z,err=features(v);model=make_pipeline(StandardScaler(),LogisticRegression(C=1)).fit(x,y)
     results={};v['error']=err
     for label,score in [('confidence',z[:,0]),('prior_opposition',z[:,1]),('augmented',model.predict_proba(z)[:,1])]:
