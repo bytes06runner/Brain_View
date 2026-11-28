@@ -1,0 +1,31 @@
+{
+ "rule": "Deployed decoder = triage config with highest mean H1 dev R2. Primary score = most negative pooled Spearman with the deployed decoder R2 over H1 held-in forward-chaining pairs. Triage config = highest mean H1 dev R2. Both are applied unchanged to H1 held-out and to M1 held-out.",
+ "deployed": "triage_5.0_1",
+ "dev_spearman_deployed": {
+  "kl": 0.4048387096774194,
+  "rate_shift": -0.8798387096774195,
+  "manifold_residual": 0.6294354838709677,
+  "output_power": -0.8209677419354838,
+  "ensemble_disagreement": -0.6794354838709677,
+  "renorm_discrepancy": -0.7612903225806452,
+  "renorm_ensemble_disagreement": -0.7887096774193549,
+  "days_elapsed": -0.8023879430331258
+ },
+ "primary_score": "rate_shift",
+ "triage_tau": 5.0,
+ "triage_renorm": true,
+ "h1_map": {
+  "slope": -0.051107183170222927,
+  "intercept": 0.2953978931550332
+ },
+ "h1_days_map": {
+  "slope": -0.009991176303880486,
+  "intercept": 0.2912434764866999
+ },
+ "alpha": {
+  "h1": 0.1,
+  "m1": 1.0
+ },
+ "random_draws": 200,
+ "seed": 20261128
+}

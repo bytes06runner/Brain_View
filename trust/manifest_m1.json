@@ -1,0 +1,73 @@
+{
+ "dandiset": "000941",
+ "version": "0.241029.1405",
+ "license": "CC-BY-4.0",
+ "assets": [
+  {
+   "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120924_behavior+ecephys.nwb",
+   "asset_id": "13163b3c-95b7-4b0e-8181-72d7bd658e0b",
+   "size": 73077382,
+   "sha256": "63ee25782c62ff2275dcfbdcaa56552ec4c26fcde00f5a74e5be54785b5c25eb"
+  },
+  {
+   "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120926_behavior+ecephys.nwb",
+   "asset_id": "66b503dd-c311-42ce-983f-0810ed8c01ff",
+   "size": 80268327,
+   "sha256": "9c72512308194b93cc19b51733514eb9721152ffe4dd357ee93aabd4be5caa91"
+  },
+  {
+   "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120927_behavior+ecephys.nwb",
+   "asset_id": "478c68a5-2434-428c-91f9-d678c8760dd6",
+   "size": 78481526,
+   "sha256": "2d2fdc9be5ccb7a47969894ff1da43a994da11bfff298353f94d489c4af37b3a"
+  },
+  {
+   "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120928_behavior+ecephys.nwb",
+   "asset_id": "61dbe78b-58da-4089-b308-96378c5a95b9",
+   "size": 68337100,
+   "sha256": "96e7f078c6acb89b802b6241a36b9c9e2d04df82c180a63354fd3f7e74357254"
+  },
+  {
+   "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120924_behavior+ecephys.nwb",
+   "asset_id": "ddd0a953-4515-414c-8298-8bcab813cbd0",
+   "size": 600470,
+   "sha256": "9b3c8d80c699bf123be10d9fbff6799923ee3f00e4de34a18e899d4a66ab136a"
+  },
+  {
+   "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120926_behavior+ecephys.nwb",
+   "asset_id": "63c004fa-8d41-45e9-a299-7d93430cf908",
+   "size": 584940,
+   "sha256": "6fb0cdb4397a58d5a8187000194df83c10df54ef1f0b11f656b0ad96da365494"
+  },
+  {
+   "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120927_behavior+ecephys.nwb",
+   "asset_id": "957bba0f-1554-44bd-a1f5-1871743dbeef",
+   "size": 748719,
+   "sha256": "037436d215f547228f36d9b8783c4d803169574cec61e3e315e4a3dee1799e88"
+  },
+  {
+   "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120928_behavior+ecephys.nwb",
+   "asset_id": "335c4811-f96e-4e8b-8865-40c2894ae000",
+   "size": 599583,
+   "sha256": "31b277b158f495f63f880049450c2cd7d8acdd6f0e954887058d6304333453e3"
+  },
+  {
+   "path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121004_behavior+ecephys.nwb",
+   "asset_id": "1b2e1931-9b22-42bd-b947-a14bd2f81d1b",
+   "size": 2605922,
+   "sha256": "782c1fd090facfb3c50b6a85da8209ca3aea71f66bd4edc13d61fe4a55a3429d"
+  },
+  {
+   "path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121017_behavior+ecephys.nwb",
+   "asset_id": "0b466412-4fb5-4210-96a1-5d913f8e55b4",
+   "size": 2710214,
+   "sha256": "8dd22c67500445ec1e0c11980475badbba9e960a05db16b78aaaad5502b3c652"
+  },
+  {
+   "path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121024_behavior+ecephys.nwb",
+   "asset_id": "3760e2e5-cb9f-40ae-8749-1b249d2e537d",
+   "size": 3778095,
+   "sha256": "bbeb6c7d66e2c2e9b76506021a6cf8800bc19021b6d1fd03c4eb6de71490bafb"
+  }
+ ]
+}

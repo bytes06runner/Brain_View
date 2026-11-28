@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vision Neuro · Decoder trust</title><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="trust.css">
+<header><div class="brand"><i>∿</i> Vision Neuro</div><nav><a href="index.html">Recording atlas</a><a href="cell.html">Synapse explorer</a><strong>Decoder trust</strong><a href="analysis.html">Study evidence ↗</a></nav><small>FALCON / DANDI</small></header>
+<main>
+<section class="intro"><div><div class="eyebrow">CHRONIC INTRACORTICAL ARRAYS · HUMAN &amp; MONKEY MOTOR CORTEX</div><h1>Decoder trust</h1><p>Can a decoder tell, from unlabeled neural data alone, how far to trust itself on a later day? Preregistered test on real recordings.</p></div>
+<label>RECORDING<select id="ds"><option value="h1">Human participant · H1 · 176 ch</option><option value="m1">Monkey L · M1 · 64 ch</option></select></label></section>
+
+<section class="cards" id="cards" aria-live="polite"></section>
+
+<section class="panel"><div class="phead"><div><small>HELD-OUT DAYS</small><h2>Decoding accuracy on each later recording block</h2></div><div class="key"><span><i class="k-frozen"></i>Frozen decoder</span><span><i class="k-dep"></i>Label-free deployed</span><span><i class="k-rand"></i>Random channel removal, 5–95%</span></div></div>
+<canvas id="acc" aria-label="Variance-weighted R squared per held-out block for frozen and deployed decoders"></canvas><p class="note" id="accNote"></p></section>
+
+<div class="two">
+<section class="panel"><div class="phead"><div><small>PREREGISTERED PRIMARY TEST</small><h2>Did the trust score predict accuracy?</h2></div><div class="key"><span><i class="k-dev"></i>Development pairs</span><span><i class="k-test"></i>Held-out blocks</span></div></div>
+<canvas id="scatter" aria-label="Rate-shift trust score against deployed R squared"></canvas><p class="note" id="scatterNote"></p></section>
+
+<section class="panel"><div class="phead"><div><small>CHANNEL-RESOLVED DRIFT</small><h2>Firing-rate shift per channel</h2></div><div class="key"><span><i class="k-lo"></i>Lower</span><span><i class="k-hi"></i>Higher than calibration</span></div></div>
+<canvas id="heat" tabindex="0" aria-label="Heatmap of per-channel log-rate shift in training standard deviations, channels by held-out block"></canvas><p class="note" id="heatNote">Hover a cell for channel and shift.</p></section>
+</div>
+
+<section class="panel"><div class="phead"><div><small>MEASURED BEHAVIOUR VS DECODED</small><h2>First 30 s of scored bins</h2></div>
+<div class="ctl"><label>Block<select id="block"></select></label><label>Dimension<select id="dim"></select></label></div></div>
+<div class="key"><span><i class="k-true"></i>Recorded</span><span><i class="k-frozen"></i>Frozen</span><span><i class="k-dep"></i>Deployed</span></div>
+<canvas id="trace" aria-label="Recorded and decoded behaviour trace"></canvas></section>
+
+<details class="study" open><summary>What was done and what it shows</summary><div id="method"></div></details>
+<footer><span id="prov"></span><span><a href="https://dandiarchive.org/dandiset/000954">H1 data ↗</a> · <a href="https://dandiarchive.org/dandiset/000941">M1 data ↗</a> · <a href="https://snel-repo.github.io/falcon/">FALCON benchmark ↗</a></span></footer>
+<div id="error" role="status">Loading trust-data.js…</div>
+</main><script src="trust-data.js"></script><script src="trust.js"></script></html>

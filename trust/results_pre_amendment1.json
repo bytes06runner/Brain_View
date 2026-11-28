@@ -1,0 +1,111 @@
+{
+ "frozen": {
+  "rule": "Deployed decoder = triage config with highest mean H1 dev R2. Primary score = most negative pooled Spearman with the deployed decoder R2 over H1 held-in forward-chaining pairs. Triage config = highest mean H1 dev R2. Both are applied unchanged to H1 held-out and to M1 held-out.",
+  "deployed": "triage_5.0_1",
+  "dev_spearman_deployed": {
+   "kl": 0.4048387096774194,
+   "rate_shift": -0.8798387096774195,
+   "manifold_residual": 0.6294354838709677,
+   "output_power": -0.8209677419354838,
+   "ensemble_disagreement": -0.6794354838709677,
+   "renorm_discrepancy": -0.7612903225806452,
+   "renorm_ensemble_disagreement": -0.7887096774193549,
+   "days_elapsed": -0.8023879430331258
+  },
+  "primary_score": "rate_shift",
+  "triage_tau": 5.0,
+  "triage_renorm": true,
+  "h1_map": {
+   "slope": -0.051107183170222927,
+   "intercept": 0.2953978931550332
+  },
+  "h1_days_map": {
+   "slope": -0.009991176303880486,
+   "intercept": 0.2912434764866999
+  },
+  "alpha": {
+   "h1": 0.1,
+   "m1": 1.0
+  },
+  "random_draws": 200,
+  "seed": 20261128
+ },
+ "results": {
+  "h1": {
+   "n_blocks": 14,
+   "n_days": 7,
+   "E1_spearman_block": {
+    "rho": -0.015384615384615385,
+    "p_one_sided": 0.48192590370481475
+   },
+   "E1_spearman_day_mean": {
+    "rho": 0.21428571428571433,
+    "n": 7
+   },
+   "E2_partial_spearman_given_days": 0.006583721443888087,
+   "E2_days_spearman": -0.035438495596916704,
+   "E2_mae": {
+    "rate_shift_map": 0.07720346996290954,
+    "days_map": 0.07222421157124957,
+    "constant_dev_mean": 0.06442002129786238
+   },
+   "E3_deployed_minus_frozen": {
+    "mean": 0.14370691203935218,
+    "wins": 14,
+    "p_sign": 0.0001220703125
+   },
+   "E4_triage": {
+    "mean_vs_random": 0.004164635140441235,
+    "wins_vs_random": 11,
+    "p_sign_vs_random": 0.057373046875,
+    "mean_vs_renorm_only": 0.0017983694586626645,
+    "wins_vs_renorm_only": 8,
+    "mean_channels_dropped": 4.571428571428571,
+    "median_percentile_vs_random": 77.0
+   },
+   "E6_labelled_reference": {
+    "mean_labelled": 0.15947480953184762,
+    "mean_deployed": 0.18601316584503788
+   },
+   "means": {
+    "r2_frozen": 0.03258787086419908,
+    "r2_deployed": 0.17629478290355127,
+    "r2_renorm_only": 0.1744964134448886,
+    "r2_random_mean": 0.17213014776311003
+   }
+  },
+  "m1": {
+   "n_blocks": 3,
+   "n_days": 3,
+   "E1_spearman_block": {
+    "rho": -0.5,
+    "note": "n<4, descriptive only"
+   },
+   "E2_days_spearman": -0.5,
+   "E3_deployed_minus_frozen": {
+    "mean": 6.356032313469715,
+    "wins": 3,
+    "p_sign": 0.25
+   },
+   "E4_triage": {
+    "mean_vs_random": 0.0014303151822133153,
+    "wins_vs_random": 2,
+    "p_sign_vs_random": 1.0,
+    "mean_vs_renorm_only": -0.007874215008350208,
+    "wins_vs_renorm_only": 2,
+    "mean_channels_dropped": 9.333333333333334,
+    "median_percentile_vs_random": 97.5
+   },
+   "E6_labelled_reference": {
+    "mean_labelled": -4.113491528754807,
+    "mean_deployed": 0.28878556292240254
+   },
+   "means": {
+    "r2_frozen": -6.047271730921135,
+    "r2_deployed": 0.3087605825485813,
+    "r2_renorm_only": 0.3166347975569315,
+    "r2_random_mean": 0.307330267366368
+   }
+  }
+ }
+}

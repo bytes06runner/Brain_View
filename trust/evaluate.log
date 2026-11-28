@@ -1,0 +1,95 @@
+h1 19250126 ib_ses-19250126T113454 {'r2_frozen': -0.023, 'r2_deployed': 0.253, 'r2_random_mean': 0.233, 'rate_shift': 0.833}
+h1 19250126 ib_ses-19250126T114029 {'r2_frozen': 0.105, 'r2_deployed': 0.298, 'r2_random_mean': 0.292, 'rate_shift': 0.849}
+h1 19250127 ib_ses-19250127T120333 {'r2_frozen': 0.034, 'r2_deployed': 0.117, 'r2_random_mean': 0.118, 'rate_shift': 0.901}
+h1 19250127 ib_ses-19250127T120826 {'r2_frozen': -0.002, 'r2_deployed': 0.103, 'r2_random_mean': 0.097, 'rate_shift': 0.936}
+h1 19250129 ib_ses-19250129T112555 {'r2_frozen': 0.071, 'r2_deployed': 0.156, 'r2_random_mean': 0.15, 'rate_shift': 0.667}
+h1 19250129 ib_ses-19250129T113059 {'r2_frozen': 0.002, 'r2_deployed': 0.077, 'r2_random_mean': 0.066, 'rate_shift': 0.761}
+h1 19250202 ib_ses-19250202T113958 {'r2_frozen': -0.124, 'r2_deployed': 0.181, 'r2_random_mean': 0.186, 'rate_shift': 1.124}
+h1 19250202 ib_ses-19250202T114452 {'r2_frozen': -0.08, 'r2_deployed': 0.102, 'r2_random_mean': 0.096, 'rate_shift': 1.285}
+h1 19250203 ib_ses-19250203T113515 {'r2_frozen': 0.068, 'r2_deployed': 0.23, 'r2_random_mean': 0.205, 'rate_shift': 1.093}
+h1 19250203 ib_ses-19250203T114018 {'r2_frozen': 0.138, 'r2_deployed': 0.24, 'r2_random_mean': 0.237, 'rate_shift': 1.152}
+h1 19250206 ib_ses-19250206T112219 {'r2_frozen': 0.149, 'r2_deployed': 0.18, 'r2_random_mean': 0.177, 'rate_shift': 1.05}
+h1 19250206 ib_ses-19250206T112712 {'r2_frozen': 0.126, 'r2_deployed': 0.254, 'r2_random_mean': 0.251, 'rate_shift': 1.004}
+h1 19250209 ib_ses-19250209T111826 {'r2_frozen': -0.038, 'r2_deployed': 0.141, 'r2_random_mean': 0.139, 'rate_shift': 1.024}
+h1 19250209 ib_ses-19250209T112327 {'r2_frozen': 0.031, 'r2_deployed': 0.137, 'r2_random_mean': 0.163, 'rate_shift': 1.118}
+m1 20121004 21004_behavior+ecephys {'r2_frozen': -1.273, 'r2_deployed': 0.493, 'r2_random_mean': 0.491, 'rate_shift': 1.788}
+m1 20121017 21017_behavior+ecephys {'r2_frozen': -2.675, 'r2_deployed': 0.375, 'r2_random_mean': 0.388, 'rate_shift': 2.085}
+m1 20121024 21024_behavior+ecephys {'r2_frozen': -1.483, 'r2_deployed': 0.302, 'r2_random_mean': 0.338, 'rate_shift': 1.375}
+{
+ "h1": {
+  "n_blocks": 14,
+  "n_days": 7,
+  "E1_spearman_block": {
+   "rho": -0.015384615384615385,
+   "p_one_sided": 0.48192590370481475
+  },
+  "E1_spearman_day_mean": {
+   "rho": 0.21428571428571433,
+   "n": 7
+  },
+  "E2_partial_spearman_given_days": 0.006583721443888087,
+  "E2_days_spearman": -0.035438495596916704,
+  "E2_mae": {
+   "rate_shift_map": 0.07720346996290954,
+   "days_map": 0.07222421157124957,
+   "constant_dev_mean": 0.06442002129786238
+  },
+  "E3_deployed_minus_frozen": {
+   "mean": 0.14370691203935218,
+   "wins": 14,
+   "p_sign": 0.0001220703125
+  },
+  "E4_triage": {
+   "mean_vs_random": 0.004164635140441235,
+   "wins_vs_random": 11,
+   "p_sign_vs_random": 0.057373046875,
+   "mean_vs_renorm_only": 0.0017983694586626645,
+   "wins_vs_renorm_only": 8,
+   "mean_channels_dropped": 4.571428571428571,
+   "median_percentile_vs_random": 77.0
+  },
+  "E6_labelled_reference": {
+   "mean_labelled": 0.15947480953184762,
+   "mean_deployed": 0.18601316584503788
+  },
+  "means": {
+   "r2_frozen": 0.03258787086419908,
+   "r2_deployed": 0.17629478290355127,
+   "r2_renorm_only": 0.1744964134448886,
+   "r2_random_mean": 0.17213014776311003
+  }
+ },
+ "m1": {
+  "n_blocks": 3,
+  "n_days": 3,
+  "E1_spearman_block": {
+   "rho": 0.5,
+   "note": "n<4, descriptive only"
+  },
+  "E2_days_spearman": -1.0,
+  "E3_deployed_minus_frozen": {
+   "mean": 2.199924040669291,
+   "wins": 3,
+   "p_sign": 0.25
+  },
+  "E4_triage": {
+   "mean_vs_random": -0.015703993213457074,
+   "wins_vs_random": 1,
+   "p_sign_vs_random": 1.0,
+   "mean_vs_renorm_only": -0.030545698857883736,
+   "wins_vs_renorm_only": 0,
+   "mean_channels_dropped": 10.666666666666666,
+   "median_percentile_vs_random": 22.5
+  },
+  "E6_labelled_reference": {
+   "mean_labelled": 0.4041277551797678,
+   "mean_deployed": 0.35892865082990927
+  },
+  "means": {
+   "r2_frozen": -1.8101695696269555,
+   "r2_deployed": 0.3897544710423353,
+   "r2_renorm_only": 0.42030016990021907,
+   "r2_random_mean": 0.40545846425579235
+  }
+ }
+}

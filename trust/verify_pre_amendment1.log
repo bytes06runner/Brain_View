@@ -1,0 +1,24 @@
+h1 {
+ "blocks": 14,
+ "max_abs_diff_vs_main": {
+  "rate_shift": 0.0002851861954984436,
+  "r2_frozen": 0.00043118245203885297,
+  "r2_renorm_only": 0.00014271879003613375
+ },
+ "mean_r2_frozen": 0.03250669257367757,
+ "mean_r2_renorm_only": 0.17452083890515985,
+ "renorm_wins": 14,
+ "spearman_rate_shift_vs_renorm_only": 0.0857142857142857
+}
+m1 {
+ "blocks": 3,
+ "max_abs_diff_vs_main": {
+  "rate_shift": 0.17991657435219843,
+  "r2_frozen": 11.51032680043628,
+  "r2_renorm_only": 0.1176175590728683
+ },
+ "mean_r2_frozen": -1.8168277507473676,
+ "mean_r2_renorm_only": 0.42001412811669697,
+ "renorm_wins": 3,
+ "spearman_rate_shift_vs_renorm_only": 0.5
+}

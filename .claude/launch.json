@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "viewer", "runtimeExecutable": "/Users/srijeetprasadbanerjee/Desktop/vision_neuro/.venv/bin/python", "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "/Users/srijeetprasadbanerjee/Desktop/vision_neuro/ibl/viewer"], "port": 8765}
+  ]
+}
