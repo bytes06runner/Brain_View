@@ -98,3 +98,9 @@ Self-training amplifies errors when the starting error is high (E5) but may cont
 2. If E7 recovers the gap: chained label-free tracking through all 20 months against frozen and supervised references. Derive the contraction condition (admitted-label error vs recovery).
 3. Add a word-level anchor: CMU lexicon plus a small open LLM rescorer that fits the Mac/Kaggle.
 4. True held-out test: retrain the GRU chronologically on Kaggle (the released core saw every session, so E4–E7 isolate the day map only).
+
+## 2026-11-28 (afternoon) — chronological training on Colab
+
+Kaggle was busy with other projects, so training moved to the user's Google Colab (free tier, Tesla T4, PyTorch 2.14.1, full precision because the T4 lacks bf16). Run from Claude in Chrome with the user's approval. The data was verified on Colab: the zip matched Dryad's SHA-256, and all 127 HDF5 files matched `t15_hdf5.sha256`.
+
+**Official-code bug found and fixed.** In `rnn_trainer.py` line 627 (commit 980a5b7), the `save_all_val_steps` path calls `save_model_checkpoint(path, PER)`, but the function requires `(path, PER, loss)`. The first run therefore crashed right after validation step 0 (TypeError). The fix passes `val_metrics['avg_loss']`. It is applied in the notebook as the 4th patch, alongside 3 resume edits. The official run never used this option, so the bug never surfaced. The notebook now also prints the last 60 output lines if training exits non-zero. Training restarted cleanly at 10:18 UTC. The GPU runs at 100% utilisation with 12.4 GB in use.

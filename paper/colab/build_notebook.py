@@ -41,7 +41,7 @@ os.makedirs(SAVE, exist_ok=True)
 print('outputs go to', SAVE)
 """),
     code("""
-# Official code, pinned commit, plus a 3-edit resume patch (shown below)
+# Official code, pinned commit, plus a 3-edit resume patch and 1 official-bug fix (shown below)
 COMMIT = '980a5b7e96392210edf976d76bdb5d15d2e0e62b'
 !rm -rf /content/repo && git clone -q https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text.git /content/repo && cd /content/repo && git checkout -q $COMMIT
 !pip install -q omegaconf==2.3.0
@@ -50,6 +50,8 @@ s = open(T).read()
 s = s.replace("exist_ok=False", "exist_ok=True")
 s = s.replace("n_batches = self.args['num_training_batches'],", "n_batches = self.args['num_training_batches'] - self.args.get('start_batch', 0),")
 s = s.replace("for i, batch in enumerate(self.train_loader):", "for i, batch in enumerate(self.train_loader, start=self.args.get('start_batch', 0)):")
+# official bug: save_all_val_steps calls save_model_checkpoint(path, PER) but the function needs (path, PER, loss)
+s = s.replace("checkpoint_batch_{i}', val_metrics['avg_PER'])", "checkpoint_batch_{i}', val_metrics['avg_PER'], val_metrics['avg_loss'])")
 open(T, 'w').write(s)
 !cd /content/repo && git diff --stat && git diff | head -40
 """),
@@ -108,7 +110,7 @@ print('sessions', a.dataset.sessions[0], '...', a.dataset.sessions[-1], '| batch
 # Train. Every validation step (2,000 batches) the newest checkpoint is copied to Drive and older local ones removed.
 import glob, shutil, re, threading
 proc = subprocess.Popen('cd /content/repo/model_training && python train_model.py', shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-ckdir = a.checkpoint_dir; t0 = time.time(); last_line = ''
+ckdir = a.checkpoint_dir; t0 = time.time(); tail = []
 def sync():
     cks = sorted(glob.glob(f'{ckdir}/checkpoint_batch_*'), key=lambda p: int(p.rsplit('_', 1)[1]))
     if cks:
@@ -122,6 +124,7 @@ def sync():
     lg = os.path.join(a.output_dir, 'training_log')
     if os.path.exists(lg): shutil.copy(lg, os.path.join(SAVE, f'training_log_{run_id}'))
 for line in proc.stdout:
+    tail = (tail + [line])[-60:]
     if 'Train batch' in line and int(re.search(r'Train batch (\\d+)', line).group(1)) % 1000 == 0:
         b = int(re.search(r'Train batch (\\d+)', line).group(1)); el = time.time() - t0
         done = b - start + 1
@@ -129,6 +132,8 @@ for line in proc.stdout:
     if 'Val batch' in line or 'PER' in line and 'avg' in line:
         print(line.strip()[:160], flush=True); sync()
 proc.wait(); sync()
+if proc.returncode != 0:
+    print('TRAINING FAILED, last output:'); print(''.join(tail))
 print('exit code', proc.returncode, '| total hours', round((time.time() - t0) / 3600, 2))
 """),
     code("""
