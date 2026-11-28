@@ -1,0 +1,83 @@
+# Lab notebook — calibration-free speech BCI (T15)
+
+Real data only: T15, Card et al. NEJM 2024, Dryad dncjsxm85 (CC0). All 4 files were checked against Dryad's SHA-256 (`manifest_t15.json`). 45 sessions, 2023-08-11 → 2025-04-13 (609 days between the first and last sessions with validation data). Everything below was measured on the official *val* splits; official test labels are never used. Status: **exploratory**. Nothing here is preregistered yet.
+
+## 2026-11-28
+
+**E0 · Reproduction.** The released GRU on all 1,426 val sentences gives phoneme error rate (PER) **0.1019**, against 0.1010 stored in the checkpoint. The pipeline matches. `t15.py infer` → `t15_released_val.csv`.
+
+**E1 · Signal ageing.** PER with the decoder trained on those same days: first 5 sessions 0.086, middle 0.094, last 5 sessions **0.194**. Spearman(session PER, days) = 0.29. The recording degrades about 20 months after implant, even under full supervised recalibration.
+
+**E2 · Output-side confidence works in-distribution.** Mean entropy on emitting frames flags sentences with ≥1 phoneme error at AUROC **0.826**, with Spearman 0.667 against sentence PER. Mean max-probability: 0.781. (Contrast: our FALCON input-drift score failed on later days.)
+
+**E3 · Structure of the supervised day maps** (`drift.py layers`). Across the 45 label-trained 512×512 input maps:
+
+| Measure | Value |
+|---|---|
+| Distance from identity (relative) | 0.40 median |
+| Change between consecutive sessions | 0.47 |
+| Spearman of map distance vs days apart | 0.58 |
+| Dimensions needed to explain 90% of across-day variation | 34 of 45 |
+| Effective rank of W−I | about 263 of 512 |
+| Diagonal (pure gain) share of W−I | 0.6% |
+
+So the maps differ in high-dimensional, mixing-dominated ways that drift with time. They may also absorb per-session fitting noise.
+
+**E4 · Cost of skipping recalibration** (`daylayer.py`, running; first 8 sessions). PER when decoding with:
+
+| Session | Gap | Own (supervised) | Previous map | First map | Mean of others | Re-norm | CORAL |
+|---|---|---|---|---|---|---|---|
+| 08-13 | 2 d | 0.080 | 0.209 | 0.209 | 0.228 | 0.212 | 0.235 |
+| 08-18 | 5 d | 0.063 | 0.092 | 0.207 | 0.166 | 0.093 | 0.091 |
+| 08-20 | 2 d | 0.048 | 0.075 | 0.242 | 0.194 | 0.077 | 0.074 |
+| 09-01 | 5 d | 0.037 | 0.075 | 0.211 | 0.107 | 0.075 | 0.077 |
+| 09-24 | 21 d | 0.076 | 0.234 | 0.284 | 0.138 | 0.234 | 0.223 |
+
+What this shows:
+- Skipping calibration costs 1.1–3×, more after longer gaps.
+- Months-old maps cost 3–4×.
+- Label-free statistics matching (mean/SD, full covariance) recovers nothing.
+
+Why it can't work, mathematically: second-order statistics identify a linear map only up to an orthogonal rotation. Matching covariance cannot resolve how channels mix, and mixing is what the supervised maps learned (E3).
+
+**E5 · Naive self-training fails on a large error.** Session 08-13 (stale PER 0.209): fitting the day map to its own top-50%-confident greedy outputs (3 rounds, CTC, L2-anchored) gave 0.217, worse than stale. The confirmation-bias failure reproduced.
+
+**E6 · Phoneme LM anchoring is weak.** A 4-gram phoneme LM built only from earlier sessions, with all of the test session's sentences excluded (8.9% of sentence–session pairs repeat a sentence from an earlier session):
+- Session 09-24 stale: 0.234 → 0.204 (α 1.0, β 1.5).
+- Session 08-13 stale: worse (built from one earlier session only).
+- Own maps: 0.076 → 0.067.
+
+Phonotactics alone is a thin prior; the official system relies on a word-level LM.
+
+**E7 · Short-gap self-training also hurt, but the optimiser was at fault.** Pseudo-label self-training (q = 0.5, 3 rounds, Adam lr 3e-3), stale → adapted, own map shown for reference:
+
+| Session | Stale | Self-trained | Own |
+|---|---|---|---|
+| 08-18 | 0.092 | 0.119 | 0.063 |
+| 08-20 | 0.075 | 0.089 | 0.048 |
+| 09-01 | 0.075 | 0.081 | 0.037 |
+
+**E8 · Control with true labels** (session 08-18, same update rule, 1 round × 3 epochs on 197 train sentences), stale 0.092 and own 0.063:
+
+| Learning rate | PER |
+|---|---|
+| 3e-3 | 0.103, worse even with true labels, so the E5/E7 setting was broken |
+| 3e-4 | 0.085 |
+| 3e-5 | 0.086 |
+
+Conclusion: updating only the day map of the released, jointly trained network recovers about 25% of the recalibration gap *even with labels*. This testbed caps what any label-free day-map method can show. The decisive test needs a decoder trained chronologically (early days only, Kaggle GPU), where adaptation can touch more than the input map and the evaluation is a genuine future.
+
+More E4 rows:
+- Session 11-26 (7-day gap): own 0.049, stale 0.212 (4.3×), CORAL 0.234.
+- Session 11-19: own 0.014, stale 0.034, CORAL 0.022. CORAL sometimes helps; most often it does not.
+
+## Working hypothesis
+
+Self-training amplifies errors when the starting error is high (E5) but may contract when it is low. If so, the clinical recipe is **continuous, small-step tracking**: update during every session of daily use so the decoder never drifts far, with an admission rule that bounds pseudo-label error, rather than one large jump after a gap. Test: sessions with short gaps (E7, running).
+
+## Next
+
+1. Finish E4 over all 44 sessions. Run E7, short-gap self-training.
+2. If E7 recovers the gap: chained label-free tracking through all 20 months against frozen and supervised references. Derive the contraction condition (admitted-label error vs recovery).
+3. Add a word-level anchor: CMU lexicon plus a small open LLM rescorer that fits the Mac/Kaggle.
+4. True held-out test: retrain the GRU chronologically on Kaggle (the released core saw every session, so E4–E7 isolate the day map only).

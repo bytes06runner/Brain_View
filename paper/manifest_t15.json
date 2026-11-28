@@ -1,0 +1,10 @@
+{
+ "source": "Dryad doi:10.5061/dryad.dncjsxm85 version 374060 (CC0-1.0)",
+ "fetched_via": "https://huggingface.co/datasets/yw784/brain-to-text-25-competition (byte-identical mirror)",
+ "sha256": {
+  "README.md": "3516e6c4c20cfc8c66e5b73fe70474208093ce807034f32f1500087622908e70",
+  "t15_copyTask_neuralData.zip": "fb828fa7ef937aca405d6912addc876f6747f75a8a1711f6d2052aacf34ec5b5",
+  "t15_copyTask.pkl": "7313b9a1102794cfd31455a85d3d16a1aca962aa730a7134d9346fb8f5e165e3",
+  "t15_pretrained_rnn_baseline.zip": "04ab2275eeb48abad9b4011dde6f7c9e5dd9f643b8a677c1ba5e06dc53bb4111"
+ }
+}
