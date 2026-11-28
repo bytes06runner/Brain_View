@@ -1,0 +1,303 @@
+{'start_batch': 8001, 'gpu': 'Tesla T4\nTesla T4\n'}
+checkpoint verified /kaggle/input/datasets/srijeetbanerjee/t15-chrono-resume8000/latest_checkpoint
+verified 127 files; mismatched []
+ model_training/rnn_trainer.py | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+resuming at 8001 precision fp16
+2026-11-28 15:11:50,247: Train batch 8200: loss: 0.75 grad norm: 11.56 time: 0.331
+2026-11-28 15:13:32,582: Train batch 8400: loss: 0.57 grad norm: 11.00 time: 0.299
+2026-11-28 15:15:14,968: Train batch 8600: loss: 0.92 grad norm: 13.97 time: 0.281
+2026-11-28 15:16:57,195: Train batch 8800: loss: 0.19 grad norm: 4.16 time: 0.255
+2026-11-28 15:18:39,281: Train batch 9000: loss: 0.35 grad norm: 6.98 time: 0.245
+2026-11-28 15:20:20,642: Train batch 9200: loss: 0.58 grad norm: 11.17 time: 0.285
+2026-11-28 15:22:03,818: Train batch 9400: loss: 0.40 grad norm: 7.94 time: 0.295
+2026-11-28 15:23:46,213: Train batch 9600: loss: 0.27 grad norm: 7.36 time: 0.225
+2026-11-28 15:25:29,218: Train batch 9800: loss: 0.51 grad norm: 10.37 time: 0.359
+2026-11-28 15:27:10,188: Train batch 10000: loss: 0.65 grad norm: 13.13 time: 0.215
+2026-11-28 15:27:22,010: Val batch 10000: PER (avg): 0.1183 CTC Loss (avg): 23.6970 time: 11.821
+2026-11-28 15:27:22,568: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 15:27:23,168: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_10000
+2026-11-28 15:29:08,160: Train batch 10200: loss: 0.39 grad norm: 10.68 time: 0.349
+2026-11-28 15:30:50,366: Train batch 10400: loss: 0.59 grad norm: 10.73 time: 0.279
+2026-11-28 15:32:32,838: Train batch 10600: loss: 0.32 grad norm: 6.18 time: 0.282
+2026-11-28 15:34:13,609: Train batch 10800: loss: 0.21 grad norm: 5.99 time: 0.226
+2026-11-28 15:35:54,817: Train batch 11000: loss: 0.26 grad norm: 6.07 time: 0.243
+2026-11-28 15:37:35,984: Train batch 11200: loss: 0.40 grad norm: 8.23 time: 0.272
+2026-11-28 15:39:18,783: Train batch 11400: loss: 0.20 grad norm: 6.02 time: 0.229
+2026-11-28 15:41:00,948: Train batch 11600: loss: 0.29 grad norm: 8.73 time: 0.260
+2026-11-28 15:42:42,021: Train batch 11800: loss: 0.19 grad norm: 5.98 time: 0.301
+2026-11-28 15:44:23,351: Train batch 12000: loss: 0.53 grad norm: 9.40 time: 0.261
+2026-11-28 15:44:29,644: Val batch 12000: PER (avg): 0.1198 CTC Loss (avg): 25.0215 time: 6.292
+2026-11-28 15:44:30,199: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_12000
+2026-11-28 15:46:12,228: Train batch 12200: loss: 0.53 grad norm: 17.65 time: 0.299
+2026-11-28 15:47:54,253: Train batch 12400: loss: 0.32 grad norm: 8.16 time: 0.285
+2026-11-28 15:49:35,397: Train batch 12600: loss: 0.31 grad norm: 8.81 time: 0.265
+2026-11-28 15:51:16,780: Train batch 12800: loss: 0.34 grad norm: 9.54 time: 0.356
+2026-11-28 15:52:59,829: Train batch 13000: loss: 0.12 grad norm: 4.85 time: 0.242
+2026-11-28 15:54:40,638: Train batch 13200: loss: 0.23 grad norm: 5.92 time: 0.277
+2026-11-28 15:56:22,711: Train batch 13400: loss: 0.21 grad norm: 6.15 time: 0.369
+2026-11-28 15:58:05,279: Train batch 13600: loss: 0.34 grad norm: 8.12 time: 0.298
+2026-11-28 15:59:48,248: Train batch 13800: loss: 0.22 grad norm: 8.61 time: 0.225
+2026-11-28 16:01:29,530: Train batch 14000: loss: 0.22 grad norm: 6.44 time: 0.356
+2026-11-28 16:01:35,885: Val batch 14000: PER (avg): 0.1159 CTC Loss (avg): 25.0492 time: 6.355
+2026-11-28 16:01:36,609: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 16:01:37,231: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_14000
+2026-11-28 16:03:20,847: Train batch 14200: loss: 0.27 grad norm: 7.96 time: 0.308
+2026-11-28 16:05:02,274: Train batch 14400: loss: 0.18 grad norm: 5.73 time: 0.252
+2026-11-28 16:06:44,197: Train batch 14600: loss: 0.13 grad norm: 6.12 time: 0.288
+2026-11-28 16:08:25,116: Train batch 14800: loss: 0.22 grad norm: 7.14 time: 0.236
+2026-11-28 16:10:08,595: Train batch 15000: loss: 0.22 grad norm: 7.07 time: 0.223
+2026-11-28 16:11:49,987: Train batch 15200: loss: 0.08 grad norm: 4.89 time: 0.290
+2026-11-28 16:13:30,415: Train batch 15400: loss: 0.42 grad norm: 16.57 time: 0.277
+2026-11-28 16:15:11,877: Train batch 15600: loss: 0.13 grad norm: 4.55 time: 0.332
+2026-11-28 16:16:52,484: Train batch 15800: loss: 0.10 grad norm: 2.94 time: 0.247
+2026-11-28 16:18:33,398: Train batch 16000: loss: 0.17 grad norm: 9.58 time: 0.339
+2026-11-28 16:18:39,746: Val batch 16000: PER (avg): 0.1136 CTC Loss (avg): 26.1227 time: 6.348
+2026-11-28 16:18:40,460: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 16:18:41,081: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_16000
+2026-11-28 16:20:22,871: Train batch 16200: loss: 0.07 grad norm: 2.68 time: 0.264
+2026-11-28 16:22:04,397: Train batch 16400: loss: 0.47 grad norm: 4.84 time: 0.270
+2026-11-28 16:23:46,992: Train batch 16600: loss: 0.07 grad norm: 4.57 time: 0.229
+2026-11-28 16:25:28,737: Train batch 16800: loss: 0.26 grad norm: 11.44 time: 0.258
+2026-11-28 16:27:11,094: Train batch 17000: loss: 0.09 grad norm: 3.58 time: 0.249
+2026-11-28 16:28:52,935: Train batch 17200: loss: 0.13 grad norm: 5.28 time: 0.251
+2026-11-28 16:30:32,797: Train batch 17400: loss: 0.06 grad norm: 2.05 time: 0.271
+2026-11-28 16:32:14,213: Train batch 17600: loss: 0.06 grad norm: 3.47 time: 0.278
+2026-11-28 16:33:56,323: Train batch 17800: loss: 0.08 grad norm: 3.22 time: 0.275
+2026-11-28 16:35:35,493: Train batch 18000: loss: 0.09 grad norm: 3.52 time: 0.278
+2026-11-28 16:35:41,965: Val batch 18000: PER (avg): 0.1162 CTC Loss (avg): 26.3360 time: 6.472
+2026-11-28 16:35:42,524: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_18000
+2026-11-28 16:37:24,146: Train batch 18200: loss: 0.06 grad norm: 2.98 time: 0.346
+2026-11-28 16:39:05,601: Train batch 18400: loss: 0.22 grad norm: 8.97 time: 0.253
+2026-11-28 16:40:46,883: Train batch 18600: loss: 0.05 grad norm: 1.82 time: 0.310
+2026-11-28 16:42:29,467: Train batch 18800: loss: 0.04 grad norm: 1.45 time: 0.287
+2026-11-28 16:44:10,310: Train batch 19000: loss: 0.09 grad norm: 4.98 time: 0.221
+2026-11-28 16:45:51,344: Train batch 19200: loss: 0.26 grad norm: 2.81 time: 0.229
+2026-11-28 16:47:31,698: Train batch 19400: loss: 0.03 grad norm: 2.00 time: 0.316
+2026-11-28 16:49:13,957: Train batch 19600: loss: 0.09 grad norm: 4.54 time: 0.255
+2026-11-28 16:50:56,776: Train batch 19800: loss: 0.09 grad norm: 5.59 time: 0.233
+2026-11-28 16:52:38,059: Train batch 20000: loss: 0.16 grad norm: 6.79 time: 0.346
+2026-11-28 16:52:44,517: Val batch 20000: PER (avg): 0.1116 CTC Loss (avg): 26.0172 time: 6.457
+2026-11-28 16:52:45,240: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 16:52:45,839: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_20000
+2026-11-28 16:54:27,116: Train batch 20200: loss: 0.05 grad norm: 2.52 time: 0.288
+2026-11-28 16:56:09,416: Train batch 20400: loss: 0.06 grad norm: 4.29 time: 0.227
+2026-11-28 16:57:50,196: Train batch 20600: loss: 0.05 grad norm: 2.46 time: 0.277
+2026-11-28 16:59:30,734: Train batch 20800: loss: 0.04 grad norm: 2.23 time: 0.275
+2026-11-28 17:01:12,958: Train batch 21000: loss: 0.11 grad norm: 8.48 time: 0.281
+2026-11-28 17:02:53,955: Train batch 21200: loss: 0.09 grad norm: 4.67 time: 0.302
+2026-11-28 17:04:35,869: Train batch 21400: loss: 0.05 grad norm: 2.80 time: 0.347
+2026-11-28 17:06:18,464: Train batch 21600: loss: 0.02 grad norm: 0.98 time: 0.235
+2026-11-28 17:08:00,760: Train batch 21800: loss: 0.04 grad norm: 4.07 time: 0.218
+2026-11-28 17:09:42,482: Train batch 22000: loss: 0.03 grad norm: 1.42 time: 0.247
+2026-11-28 17:09:49,001: Val batch 22000: PER (avg): 0.1111 CTC Loss (avg): 26.1521 time: 6.518
+2026-11-28 17:09:49,728: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 17:09:50,328: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_22000
+2026-11-28 17:11:32,486: Train batch 22200: loss: 0.12 grad norm: 5.61 time: 0.341
+2026-11-28 17:13:14,142: Train batch 22400: loss: 0.05 grad norm: 3.65 time: 0.259
+2026-11-28 17:14:55,122: Train batch 22600: loss: 0.05 grad norm: 4.12 time: 0.308
+2026-11-28 17:16:37,898: Train batch 22800: loss: 0.03 grad norm: 2.16 time: 0.274
+2026-11-28 17:18:17,452: Train batch 23000: loss: 0.04 grad norm: 1.87 time: 0.269
+2026-11-28 17:19:58,546: Train batch 23200: loss: 0.20 grad norm: 2.48 time: 0.248
+2026-11-28 17:21:40,206: Train batch 23400: loss: 0.04 grad norm: 2.16 time: 0.241
+2026-11-28 17:23:23,730: Train batch 23600: loss: 0.04 grad norm: 1.93 time: 0.253
+2026-11-28 17:25:04,781: Train batch 23800: loss: 0.11 grad norm: 6.45 time: 0.247
+2026-11-28 17:26:47,874: Train batch 24000: loss: 0.13 grad norm: 6.57 time: 0.282
+2026-11-28 17:26:54,349: Val batch 24000: PER (avg): 0.1096 CTC Loss (avg): 25.9597 time: 6.475
+2026-11-28 17:26:55,059: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 17:26:55,668: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_24000
+2026-11-28 17:28:35,933: Train batch 24200: loss: 0.11 grad norm: 5.70 time: 0.285
+2026-11-28 17:30:17,948: Train batch 24400: loss: 0.05 grad norm: 3.27 time: 0.275
+2026-11-28 17:31:59,951: Train batch 24600: loss: 0.01 grad norm: 0.55 time: 0.317
+2026-11-28 17:33:40,713: Train batch 24800: loss: 0.02 grad norm: 0.80 time: 0.354
+2026-11-28 17:35:22,773: Train batch 25000: loss: 0.02 grad norm: 1.24 time: 0.320
+2026-11-28 17:37:03,976: Train batch 25200: loss: 0.04 grad norm: 2.21 time: 0.317
+2026-11-28 17:38:46,706: Train batch 25400: loss: 0.03 grad norm: 1.22 time: 0.232
+2026-11-28 17:40:27,868: Train batch 25600: loss: 0.02 grad norm: 0.71 time: 0.372
+2026-11-28 17:42:08,275: Train batch 25800: loss: 0.04 grad norm: 2.71 time: 0.270
+2026-11-28 17:43:50,181: Train batch 26000: loss: 0.02 grad norm: 3.13 time: 0.232
+2026-11-28 17:43:56,596: Val batch 26000: PER (avg): 0.1118 CTC Loss (avg): 26.8983 time: 6.413
+2026-11-28 17:43:57,168: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_26000
+2026-11-28 17:45:39,217: Train batch 26200: loss: 0.10 grad norm: 3.84 time: 0.232
+2026-11-28 17:47:22,225: Train batch 26400: loss: 0.07 grad norm: 3.57 time: 0.240
+2026-11-28 17:49:03,115: Train batch 26600: loss: 0.12 grad norm: 5.85 time: 0.275
+2026-11-28 17:50:45,229: Train batch 26800: loss: 0.06 grad norm: 3.32 time: 0.255
+2026-11-28 17:52:27,058: Train batch 27000: loss: 0.03 grad norm: 1.54 time: 0.232
+2026-11-28 17:54:08,201: Train batch 27200: loss: 0.11 grad norm: 7.73 time: 0.260
+2026-11-28 17:55:49,568: Train batch 27400: loss: 0.01 grad norm: 0.63 time: 0.252
+2026-11-28 17:57:30,229: Train batch 27600: loss: 0.10 grad norm: 3.91 time: 0.308
+2026-11-28 17:59:12,059: Train batch 27800: loss: 0.03 grad norm: 3.46 time: 0.344
+2026-11-28 18:00:52,822: Train batch 28000: loss: 0.05 grad norm: 8.36 time: 0.258
+2026-11-28 18:00:59,341: Val batch 28000: PER (avg): 0.1094 CTC Loss (avg): 27.1823 time: 6.519
+2026-11-28 18:01:00,060: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 18:01:00,707: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_28000
+2026-11-28 18:02:42,921: Train batch 28200: loss: 0.01 grad norm: 0.55 time: 0.247
+2026-11-28 18:04:25,483: Train batch 28400: loss: 0.02 grad norm: 0.89 time: 0.259
+2026-11-28 18:06:06,322: Train batch 28600: loss: 0.01 grad norm: 0.35 time: 0.287
+2026-11-28 18:07:47,155: Train batch 28800: loss: 0.03 grad norm: 1.53 time: 0.230
+2026-11-28 18:09:27,693: Train batch 29000: loss: 0.06 grad norm: 5.27 time: 0.247
+2026-11-28 18:11:09,576: Train batch 29200: loss: 0.01 grad norm: 0.68 time: 0.292
+2026-11-28 18:12:51,305: Train batch 29400: loss: 0.04 grad norm: 2.20 time: 0.264
+2026-11-28 18:14:33,083: Train batch 29600: loss: 0.02 grad norm: 1.41 time: 0.253
+2026-11-28 18:16:14,216: Train batch 29800: loss: 0.02 grad norm: 0.57 time: 0.265
+2026-11-28 18:17:55,173: Train batch 30000: loss: 0.02 grad norm: 0.60 time: 0.297
+2026-11-28 18:18:01,608: Val batch 30000: PER (avg): 0.1107 CTC Loss (avg): 27.1272 time: 6.435
+2026-11-28 18:18:02,174: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_30000
+2026-11-28 18:19:44,522: Train batch 30200: loss: 0.02 grad norm: 0.99 time: 0.254
+2026-11-28 18:21:24,710: Train batch 30400: loss: 0.06 grad norm: 5.05 time: 0.259
+2026-11-28 18:23:06,324: Train batch 30600: loss: 0.01 grad norm: 0.87 time: 0.279
+2026-11-28 18:24:48,622: Train batch 30800: loss: 0.15 grad norm: 8.42 time: 0.203
+2026-11-28 18:26:29,778: Train batch 31000: loss: 0.10 grad norm: 3.51 time: 0.215
+2026-11-28 18:28:11,190: Train batch 31200: loss: 0.01 grad norm: 0.57 time: 0.278
+2026-11-28 18:29:52,502: Train batch 31400: loss: 0.01 grad norm: 0.64 time: 0.278
+2026-11-28 18:31:33,427: Train batch 31600: loss: 0.05 grad norm: 5.96 time: 0.245
+2026-11-28 18:33:14,908: Train batch 31800: loss: 0.02 grad norm: 2.22 time: 0.237
+2026-11-28 18:34:55,415: Train batch 32000: loss: 0.02 grad norm: 1.50 time: 0.326
+2026-11-28 18:35:01,829: Val batch 32000: PER (avg): 0.1090 CTC Loss (avg): 26.5118 time: 6.413
+2026-11-28 18:35:02,533: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 18:35:03,183: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_32000
+2026-11-28 18:36:44,912: Train batch 32200: loss: 0.01 grad norm: 0.25 time: 0.261
+2026-11-28 18:38:25,424: Train batch 32400: loss: 0.02 grad norm: 1.69 time: 0.239
+2026-11-28 18:40:07,513: Train batch 32600: loss: 0.02 grad norm: 1.10 time: 0.234
+2026-11-28 18:41:48,482: Train batch 32800: loss: 0.01 grad norm: 1.02 time: 0.264
+2026-11-28 18:43:31,018: Train batch 33000: loss: 0.02 grad norm: 1.61 time: 0.239
+2026-11-28 18:45:12,402: Train batch 33200: loss: 0.04 grad norm: 4.06 time: 0.289
+2026-11-28 18:46:53,439: Train batch 33400: loss: 0.01 grad norm: 0.64 time: 0.258
+2026-11-28 18:48:35,126: Train batch 33600: loss: 0.03 grad norm: 3.42 time: 0.279
+2026-11-28 18:50:16,636: Train batch 33800: loss: 0.01 grad norm: 0.47 time: 0.264
+2026-11-28 18:51:59,110: Train batch 34000: loss: 0.06 grad norm: 3.89 time: 0.261
+2026-11-28 18:52:05,586: Val batch 34000: PER (avg): 0.1084 CTC Loss (avg): 26.4866 time: 6.476
+2026-11-28 18:52:06,315: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 18:52:06,991: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_34000
+2026-11-28 18:53:50,128: Train batch 34200: loss: 0.09 grad norm: 7.98 time: 0.318
+2026-11-28 18:55:31,546: Train batch 34400: loss: 0.03 grad norm: 3.15 time: 0.268
+2026-11-28 18:57:12,583: Train batch 34600: loss: 0.02 grad norm: 3.04 time: 0.347
+2026-11-28 18:58:53,093: Train batch 34800: loss: 0.01 grad norm: 0.92 time: 0.245
+2026-11-28 19:00:33,682: Train batch 35000: loss: 0.05 grad norm: 1.33 time: 0.355
+2026-11-28 19:02:13,937: Train batch 35200: loss: 0.05 grad norm: 3.79 time: 0.270
+2026-11-28 19:03:55,501: Train batch 35400: loss: 0.00 grad norm: 0.24 time: 0.219
+2026-11-28 19:05:37,378: Train batch 35600: loss: 0.01 grad norm: 0.32 time: 0.248
+2026-11-28 19:07:18,242: Train batch 35800: loss: 0.02 grad norm: 1.41 time: 0.252
+2026-11-28 19:09:00,201: Train batch 36000: loss: 0.03 grad norm: 1.82 time: 0.233
+2026-11-28 19:09:06,663: Val batch 36000: PER (avg): 0.1091 CTC Loss (avg): 26.9116 time: 6.462
+2026-11-28 19:09:07,249: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_36000
+2026-11-28 19:10:48,371: Train batch 36200: loss: 0.01 grad norm: 0.43 time: 0.341
+2026-11-28 19:12:30,257: Train batch 36400: loss: 0.06 grad norm: 4.88 time: 0.309
+2026-11-28 19:14:11,356: Train batch 36600: loss: 0.02 grad norm: 0.90 time: 0.233
+2026-11-28 19:15:53,054: Train batch 36800: loss: 0.02 grad norm: 0.71 time: 0.246
+2026-11-28 19:17:34,781: Train batch 37000: loss: 0.01 grad norm: 0.46 time: 0.213
+2026-11-28 19:19:16,138: Train batch 37200: loss: 0.04 grad norm: 2.78 time: 0.268
+2026-11-28 19:20:58,433: Train batch 37400: loss: 0.03 grad norm: 1.34 time: 0.221
+2026-11-28 19:22:40,364: Train batch 37600: loss: 0.01 grad norm: 0.78 time: 0.218
+2026-11-28 19:24:22,159: Train batch 37800: loss: 0.01 grad norm: 0.86 time: 0.334
+2026-11-28 19:26:05,020: Train batch 38000: loss: 0.01 grad norm: 0.49 time: 0.346
+2026-11-28 19:26:11,483: Val batch 38000: PER (avg): 0.1092 CTC Loss (avg): 26.8496 time: 6.462
+2026-11-28 19:26:12,036: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_38000
+2026-11-28 19:27:54,627: Train batch 38200: loss: 0.02 grad norm: 2.04 time: 0.308
+2026-11-28 19:29:36,335: Train batch 38400: loss: 0.00 grad norm: 0.24 time: 0.247
+2026-11-28 19:31:17,760: Train batch 38600: loss: 0.10 grad norm: 6.58 time: 0.257
+2026-11-28 19:32:58,086: Train batch 38800: loss: 0.01 grad norm: 0.29 time: 0.255
+2026-11-28 19:34:40,493: Train batch 39000: loss: 0.01 grad norm: 0.51 time: 0.268
+2026-11-28 19:36:21,398: Train batch 39200: loss: 0.01 grad norm: 0.69 time: 0.320
+2026-11-28 19:38:04,077: Train batch 39400: loss: 0.02 grad norm: 1.09 time: 0.229
+2026-11-28 19:39:45,843: Train batch 39600: loss: 0.01 grad norm: 0.40 time: 0.338
+2026-11-28 19:41:28,936: Train batch 39800: loss: 0.02 grad norm: 1.40 time: 0.295
+2026-11-28 19:43:09,793: Train batch 40000: loss: 0.01 grad norm: 1.14 time: 0.274
+2026-11-28 19:43:16,395: Val batch 40000: PER (avg): 0.1076 CTC Loss (avg): 26.6932 time: 6.602
+2026-11-28 19:43:17,131: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 19:43:17,741: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_40000
+2026-11-28 19:44:59,940: Train batch 40200: loss: 0.01 grad norm: 0.34 time: 0.280
+2026-11-28 19:46:41,483: Train batch 40400: loss: 0.01 grad norm: 0.66 time: 0.229
+2026-11-28 19:48:22,819: Train batch 40600: loss: 0.01 grad norm: 1.37 time: 0.386
+2026-11-28 19:50:02,766: Train batch 40800: loss: 0.02 grad norm: 1.87 time: 0.246
+2026-11-28 19:51:44,782: Train batch 41000: loss: 0.10 grad norm: 6.57 time: 0.282
+2026-11-28 19:53:24,878: Train batch 41200: loss: 0.00 grad norm: 0.15 time: 0.269
+2026-11-28 19:55:05,769: Train batch 41400: loss: 0.01 grad norm: 0.44 time: 0.260
+2026-11-28 19:56:47,720: Train batch 41600: loss: 0.02 grad norm: 2.10 time: 0.244
+2026-11-28 19:58:30,322: Train batch 41800: loss: 0.01 grad norm: 0.56 time: 0.281
+2026-11-28 20:00:12,606: Train batch 42000: loss: 0.02 grad norm: 1.81 time: 0.294
+2026-11-28 20:00:19,071: Val batch 42000: PER (avg): 0.1070 CTC Loss (avg): 26.7628 time: 6.465
+2026-11-28 20:00:19,793: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 20:00:20,413: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_42000
+2026-11-28 20:02:02,165: Train batch 42200: loss: 0.02 grad norm: 1.34 time: 0.297
+2026-11-28 20:03:43,875: Train batch 42400: loss: 0.01 grad norm: 0.27 time: 0.296
+2026-11-28 20:05:25,120: Train batch 42600: loss: 0.01 grad norm: 0.40 time: 0.248
+2026-11-28 20:07:07,045: Train batch 42800: loss: 0.01 grad norm: 0.64 time: 0.264
+2026-11-28 20:08:49,262: Train batch 43000: loss: 0.02 grad norm: 1.80 time: 0.308
+2026-11-28 20:10:30,924: Train batch 43200: loss: 0.01 grad norm: 0.45 time: 0.412
+2026-11-28 20:12:13,084: Train batch 43400: loss: 0.01 grad norm: 0.84 time: 0.271
+2026-11-28 20:13:52,358: Train batch 43600: loss: 0.01 grad norm: 0.53 time: 0.296
+2026-11-28 20:15:32,493: Train batch 43800: loss: 0.04 grad norm: 3.79 time: 0.236
+2026-11-28 20:17:12,530: Train batch 44000: loss: 0.01 grad norm: 1.13 time: 0.203
+2026-11-28 20:17:19,024: Val batch 44000: PER (avg): 0.1076 CTC Loss (avg): 26.6747 time: 6.493
+2026-11-28 20:17:19,587: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_44000
+2026-11-28 20:19:01,751: Train batch 44200: loss: 0.04 grad norm: 3.00 time: 0.225
+2026-11-28 20:20:44,478: Train batch 44400: loss: 0.04 grad norm: 2.63 time: 0.268
+2026-11-28 20:22:27,021: Train batch 44600: loss: 0.01 grad norm: 0.47 time: 0.344
+2026-11-28 20:24:10,699: Train batch 44800: loss: 0.01 grad norm: 0.30 time: 0.244
+2026-11-28 20:25:53,361: Train batch 45000: loss: 0.03 grad norm: 3.85 time: 0.222
+2026-11-28 20:27:35,270: Train batch 45200: loss: 0.01 grad norm: 0.29 time: 0.247
+2026-11-28 20:29:16,563: Train batch 45400: loss: 0.05 grad norm: 3.15 time: 0.216
+2026-11-28 20:30:58,345: Train batch 45600: loss: 0.02 grad norm: 0.89 time: 0.281
+2026-11-28 20:32:40,224: Train batch 45800: loss: 0.00 grad norm: 0.17 time: 0.254
+2026-11-28 20:34:20,845: Train batch 46000: loss: 0.01 grad norm: 0.20 time: 0.303
+2026-11-28 20:34:27,414: Val batch 46000: PER (avg): 0.1072 CTC Loss (avg): 26.7151 time: 6.569
+2026-11-28 20:34:27,972: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_46000
+2026-11-28 20:36:09,635: Train batch 46200: loss: 0.01 grad norm: 0.34 time: 0.311
+2026-11-28 20:37:50,501: Train batch 46400: loss: 0.06 grad norm: 2.81 time: 0.372
+2026-11-28 20:39:32,200: Train batch 46600: loss: 0.01 grad norm: 0.24 time: 0.314
+2026-11-28 20:41:14,090: Train batch 46800: loss: 0.03 grad norm: 4.13 time: 0.366
+2026-11-28 20:42:54,801: Train batch 47000: loss: 0.01 grad norm: 0.84 time: 0.237
+2026-11-28 20:44:36,514: Train batch 47200: loss: 0.01 grad norm: 0.54 time: 0.308
+2026-11-28 20:46:18,422: Train batch 47400: loss: 0.01 grad norm: 0.76 time: 0.315
+2026-11-28 20:48:00,889: Train batch 47600: loss: 0.02 grad norm: 1.78 time: 0.323
+2026-11-28 20:49:40,672: Train batch 47800: loss: 0.02 grad norm: 0.68 time: 0.259
+2026-11-28 20:51:23,823: Train batch 48000: loss: 0.02 grad norm: 1.78 time: 0.289
+2026-11-28 20:51:30,424: Val batch 48000: PER (avg): 0.1070 CTC Loss (avg): 26.6646 time: 6.601
+2026-11-28 20:51:31,147: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 20:51:31,791: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_48000
+2026-11-28 20:53:14,196: Train batch 48200: loss: 0.02 grad norm: 2.06 time: 0.251
+2026-11-28 20:54:54,137: Train batch 48400: loss: 0.01 grad norm: 0.41 time: 0.220
+2026-11-28 20:56:36,711: Train batch 48600: loss: 0.01 grad norm: 0.49 time: 0.291
+2026-11-28 20:58:17,534: Train batch 48800: loss: 0.01 grad norm: 0.58 time: 0.286
+2026-11-28 20:59:58,399: Train batch 49000: loss: 0.01 grad norm: 0.17 time: 0.282
+2026-11-28 21:01:40,955: Train batch 49200: loss: 0.00 grad norm: 0.21 time: 0.296
+2026-11-28 21:03:22,550: Train batch 49400: loss: 0.04 grad norm: 1.38 time: 0.237
+2026-11-28 21:05:02,874: Train batch 49600: loss: 0.01 grad norm: 0.65 time: 0.296
+2026-11-28 21:06:44,882: Train batch 49800: loss: 0.01 grad norm: 1.05 time: 0.292
+2026-11-28 21:08:25,428: Train batch 50000: loss: 0.01 grad norm: 0.57 time: 0.287
+2026-11-28 21:08:31,994: Val batch 50000: PER (avg): 0.1070 CTC Loss (avg): 26.6566 time: 6.566
+2026-11-28 21:08:32,721: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/best_checkpoint
+2026-11-28 21:08:33,370: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_50000
+2026-11-28 21:10:15,101: Train batch 50200: loss: 0.02 grad norm: 1.18 time: 0.236
+2026-11-28 21:11:55,575: Train batch 50400: loss: 0.00 grad norm: 0.13 time: 0.310
+2026-11-28 21:13:37,060: Train batch 50600: loss: 0.07 grad norm: 2.27 time: 0.249
+2026-11-28 21:15:17,787: Train batch 50800: loss: 0.01 grad norm: 0.27 time: 0.303
+2026-11-28 21:17:04,591: Val batch 50999: PER (avg): 0.1075 CTC Loss (avg): 26.6905 time: 6.419
+2026-11-28 21:17:05,163: Saved model to checkpoint: /kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_50999
+{
+ "start_batch": 8001,
+ "gpu": "Tesla T4\nTesla T4\n",
+ "files_verified": 127,
+ "mismatched": [],
+ "torch": "2.11.0+cu130",
+ "capability": [
+  7,
+  5
+ ],
+ "amp_dtype": "fp16",
+ "commit": "980a5b7e96392210edf976d76bdb5d15d2e0e62b",
+ "batches": 51000,
+ "exit_code": 0,
+ "stopped_by_guard": false,
+ "last_checkpoint": "/kaggle/working/out/run_from_8001/checkpoint/checkpoint_batch_50999",
+ "hours": 6.170931580464045,
+ "finished": "2026-11-28T21:17:12Z"
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 320045 bytes to __results__.html

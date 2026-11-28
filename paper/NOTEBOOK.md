@@ -120,3 +120,18 @@ Steady speed is **0.716 s per batch**, about 10 h for the full run. A checkpoint
 - **Moved to Kaggle (15:05 UTC).** The Colab checkpoint was actually at **batch 8,000** (val PER 0.1233; Colab's page had frozen at 7,400). It was downloaded from Drive (SHA-256 a839870f…) and uploaded as a private Kaggle dataset.
 - Resume job `t15-chrono-resume-8001` (Kaggle T4 ×2, uses one, fp16): checkpoint hash verified; all 127 HDF5 files verified against the manifest on the Kaggle mirror; same patch (13+/10−).
 - Loss continues smoothly (batch 8,200: 0.75; 8,400: 0.57) at 0.51 s/batch, so about 6 h remain. An 11.2 h wall-clock guard protects outputs.
+
+## 2026-11-29 — chronological base model trained
+
+The Kaggle resume job finished 21:17 UTC 28 Nov: exit 0, 6.17 h, no time-guard stop, torch 2.11 + cu130 on T4, fp16. Val PER (calibration-period sessions 1–14):
+
+| Batch | Val PER |
+|---|---|
+| 16k | 0.114 |
+| 20k | 0.112 |
+| 46k | 0.1072 |
+| 48k | 0.1070 |
+| 50k | 0.1070 |
+| final | 0.1075 |
+
+For comparison, the released all-session model has val PER 0.101 across all 45 sessions. The full log is in `paper/kaggle/train_resume8001.log`. The deployment experiments job (`t15-chrono-experiments`) was launched automatically at 21:27 UTC.
