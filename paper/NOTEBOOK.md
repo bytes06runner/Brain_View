@@ -40,6 +40,23 @@ What this shows:
 
 Why it can't work, mathematically: second-order statistics identify a linear map only up to an orthogonal rotation. Matching covariance cannot resolve how channels mix, and mixing is what the supervised maps learned (E3).
 
+**E4 final (all 41 sessions with val, 1,426 sentences per condition).**
+
+| Condition | Overall PER |
+|---|---|
+| Own | 0.102 |
+| Previous map | 0.171 |
+| First map | 0.418 |
+| Mean of others | 0.242 |
+| Re-norm | 0.170 |
+| CORAL | 0.176 |
+
+- Median per-session error ratio, stale/own: **1.61** (IQR 1.19–2.31).
+- The ratio grows with days since the previous session: Spearman 0.38.
+- Median share of the gap recovered: re-norm 0.00, CORAL −0.05, mean map −1.18.
+
+`daylayer.csv` holds every sentence × condition.
+
 **E5 · Naive self-training fails on a large error.** Session 08-13 (stale PER 0.209): fitting the day map to its own top-50%-confident greedy outputs (3 rounds, CTC, L2-anchored) gave 0.217, worse than stale. The confirmation-bias failure reproduced.
 
 **E6 · Phoneme LM anchoring is weak.** A 4-gram phoneme LM built only from earlier sessions, with all of the test session's sentences excluded (8.9% of sentence–session pairs repeat a sentence from an earlier session):

@@ -19,3 +19,24 @@
 19 t15.2023.11.17 25 own=0.014 stale_prev=0.054 stale_first=0.201 mean_other=0.073 renorm_prev=0.053 coral_prev=0.047
 20 t15.2023.11.19 20 own=0.014 stale_prev=0.034 stale_first=0.182 mean_other=0.058 renorm_prev=0.034 coral_prev=0.022
 21 t15.2023.11.26 44 own=0.049 stale_prev=0.212 stale_first=0.398 mean_other=0.191 renorm_prev=0.208 coral_prev=0.234
+22 t15.2023.12.03 34 own=0.048 stale_prev=0.088 stale_first=0.372 mean_other=0.144 renorm_prev=0.089 coral_prev=0.084
+23 t15.2023.12.08 50 own=0.035 stale_prev=0.077 stale_first=0.374 mean_other=0.127 renorm_prev=0.075 coral_prev=0.068
+24 t15.2023.12.10 25 own=0.029 stale_prev=0.033 stale_first=0.330 mean_other=0.080 renorm_prev=0.032 coral_prev=0.035
+25 t15.2023.12.17 30 own=0.086 stale_prev=0.257 stale_first=0.488 mean_other=0.273 renorm_prev=0.251 coral_prev=0.240
+26 t15.2023.12.29 50 own=0.062 stale_prev=0.130 stale_first=0.469 mean_other=0.221 renorm_prev=0.131 coral_prev=0.133
+27 t15.2024.02.25 23 own=0.066 stale_prev=0.208 stale_first=0.434 mean_other=0.180 renorm_prev=0.204 coral_prev=0.222
+29 t15.2024.03.08 24 own=0.182 stale_prev=0.293 stale_first=0.542 mean_other=0.344 renorm_prev=0.294 coral_prev=0.323
+30 t15.2024.03.15 48 own=0.153 stale_prev=0.168 stale_first=0.496 mean_other=0.272 renorm_prev=0.168 coral_prev=0.172
+31 t15.2024.03.17 48 own=0.073 stale_prev=0.119 stale_first=0.475 mean_other=0.231 renorm_prev=0.117 coral_prev=0.115
+34 t15.2024.05.10 25 own=0.100 stale_prev=0.281 stale_first=0.527 mean_other=0.288 renorm_prev=0.275 coral_prev=0.294
+35 t15.2024.06.14 25 own=0.107 stale_prev=0.202 stale_first=0.543 mean_other=0.281 renorm_prev=0.205 coral_prev=0.202
+36 t15.2024.07.19 48 own=0.147 stale_prev=0.340 stale_first=0.637 mean_other=0.476 renorm_prev=0.340 coral_prev=0.354
+37 t15.2024.07.21 46 own=0.048 stale_prev=0.117 stale_first=0.552 mean_other=0.270 renorm_prev=0.119 coral_prev=0.153
+38 t15.2024.07.28 48 own=0.090 stale_prev=0.099 stale_first=0.590 mean_other=0.293 renorm_prev=0.097 coral_prev=0.093
+39 t15.2025.01.10 23 own=0.242 stale_prev=0.581 stale_first=0.654 mean_other=0.544 renorm_prev=0.579 coral_prev=0.613
+40 t15.2025.01.12 47 own=0.092 stale_prev=0.186 stale_first=0.651 mean_other=0.416 renorm_prev=0.186 coral_prev=0.206
+41 t15.2025.03.14 24 own=0.308 stale_prev=0.460 stale_first=0.678 mean_other=0.528 renorm_prev=0.456 coral_prev=0.469
+42 t15.2025.03.16 24 own=0.140 stale_prev=0.293 stale_first=0.657 mean_other=0.445 renorm_prev=0.285 coral_prev=0.329
+43 t15.2025.03.30 30 own=0.216 stale_prev=0.377 stale_first=0.676 mean_other=0.544 renorm_prev=0.376 coral_prev=0.382
+44 t15.2025.04.13 25 own=0.214 stale_prev=0.224 stale_first=0.631 mean_other=0.476 renorm_prev=0.220 coral_prev=0.238
+OVERALL PER {'own': 0.1019, 'stale_prev': 0.1706, 'stale_first': 0.4179, 'mean_other': 0.2418, 'renorm_prev': 0.1699, 'coral_prev': 0.176}

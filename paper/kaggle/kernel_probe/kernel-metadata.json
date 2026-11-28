@@ -1,0 +1,15 @@
+{
+ "id": "srijeetbanerjee/t15-chrono-gru-probe",
+ "title": "t15-chrono-gru-probe",
+ "code_file": "t15_chrono.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "paulnkamau/brain-to-text-25-data"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
