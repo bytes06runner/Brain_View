@@ -110,3 +110,7 @@ Kaggle was busy with other projects, so training moved to the user's Google Cola
 - batch 400: loss 51.26, grad norm 35.5
 
 Steady speed is **0.716 s per batch**, about 10 h for the full run. A checkpoint is synced to Drive every 2,000 batches.
+- **Batch 2,000 (11:22 UTC):** val PER **0.161** (the official full run ends at 0.101 after 120k batches); training loss 8.8.
+- The validation-step checkpoint saved without error, so the bug fix works.
+- Drive holds `latest_checkpoint`, `latest_batch.txt`, `best_checkpoint`, `args.yaml` and the log, so resume is ready.
+- Remaining ETA about 10.3 h.
