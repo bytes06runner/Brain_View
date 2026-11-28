@@ -12,8 +12,9 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'data/t15'
-REPO = ROOT / 'data/nejm-brain-to-text'
+import os
+DATA = Path(os.environ.get('T15_DATA', ROOT / 'data/t15'))            # contains hdf5_data_final/
+REPO = Path(os.environ.get('NEJM_REPO', ROOT / 'data/nejm-brain-to-text'))
 OUT = ROOT / 'data/t15_logits'
 # Published by Dryad for doi:10.5061/dryad.dncjsxm85, version 374060 (api/v2/versions/374060/files)
 DRYAD_SHA256 = {

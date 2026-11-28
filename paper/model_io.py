@@ -5,11 +5,13 @@ import numpy as np
 import torch, torch.nn.functional as F, yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'data/nejm-brain-to-text/model_training'))
+import os
+sys.path.insert(0, str(Path(os.environ.get('NEJM_REPO', ROOT / 'data/nejm-brain-to-text')) / 'model_training'))
 from rnn_model import GRUDecoder
 from data_augmentations import gauss_smooth
 
-SAFE = [(np._core.multiarray.scalar, 'numpy.core.multiarray.scalar'), np.dtype, type(np.dtype('float64'))]
+SAFE = [np._core.multiarray.scalar, (np._core.multiarray.scalar, 'numpy.core.multiarray.scalar'), np.dtype,
+        type(np.dtype('float64')), type(np.dtype('float32'))]
 
 
 class Decoder:
