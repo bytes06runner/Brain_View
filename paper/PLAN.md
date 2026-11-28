@@ -1,54 +1,52 @@
-# Paper plan — knowing when a speech BCI is wrong, on later days
+# Paper plan — a speech BCI that keeps itself calibrated
 
-**Working title.** *Calibrated abstention for intracortical speech decoding across 20 months: static confidence fails, online risk control holds.*
+**Working title.** *Calibration-free maintenance of an intracortical speech neuroprosthesis over 20 months.*
 
-**Target.** NeurIPS 2027 main track (deadline about mid-May 2027), or ICML 2027 if results land earlier. Fallbacks: the NeurIPS "Data-centric / Neuro-AI" workshops, or a Datasets & Benchmarks submission for the monitor study (Direction 2). Evidence for this choice: [reports/Human iBCI paper directions.md](../reports/Human%20iBCI%20paper%20directions.md).
+**Target.** NeurIPS 2027 main track (deadline about mid-May 2027), with ICML 2027 if results land earlier. Fallback: a NeurIPS workshop on neural data and BCIs. Evidence for the choice: [the research report](../reports/Human%20iBCI%20paper%20directions.md) and [the invention landscape](landscape.md). Running record of results: [NOTEBOOK.md](NOTEBOOK.md).
 
-## The gap
+## Patient problem
 
-Speech BCIs now reach about 1.5–2% word error on the best-studied participant (Brain-to-Text '25), yet no benchmark scores whether a decoder knows *which* sentences are wrong. The closest work (Huang, Mishne, Gilja, bioRxiv 2026) shows that CTC brain-to-text decoders are overconfident, but it is offline. It has no abstention policy, no coverage guarantee, and no evaluation on genuinely later days. Conformal gating exists only for EEG. Our own preregistered FALCON study showed that input-drift statistics can look excellent in development (ρ = −0.88) and fail on later days (ρ = −0.015). So the method must rest on **output-side evidence plus delayed user feedback**, and the validation must be **chronological, with the training set held fixed**.
+Speech BCIs stay accurate only because the participant keeps reading prompted sentences to recalibrate. On T15's 20 months of data, skipping one recalibration makes the median session decode **1.61× worse** (IQR 1.19–2.31). Using a months-old input map makes it **4.1× worse** overall. Label-free statistics matching (mean/SD, covariance) recovers **0%** of that loss (NOTEBOOK E4). Every calibration minute is time an ALS patient isn't talking to their family.
 
-## Central claims to test (preregistered before any later-day label is scored)
+## Why existing fixes fall short
 
-1. **Static confidence breaks under drift.** A sentence-level abstention threshold calibrated on the decoder's own training days, whether by max-probability, entropy, temperature scaling or split conformal risk control, lets accepted-sentence error rise above its target on later days. It does so increasingly with days since calibration. *Measurement:* realised risk and coverage per later day across 45 T15 sessions over 20 months.
-2. **Online risk control with delayed feedback holds the target.** Adaptive conformal risk control, updated after each sentence from the user's confirm/correct feedback, keeps long-run accepted-sentence error within ε of the target on every participant. It does this without retraining the decoder, and the guarantee holds under arbitrary drift (Gibbs & Candès 2021; Angelopoulos et al. conformal risk control). *Neural-specific contributions:*
-   - day-hierarchical warm starts;
-   - a score that fuses CTC confidence, ensemble disagreement and phoneme-to-lexicon consistency;
-   - a cost-aware objective: correct words per minute including retries.
-3. **Which signals survive drift.** Per-day error-detection AUROC for every candidate signal: CTC posterior, entropy, ensemble disagreement, MC-dropout, language-model surprise, and input-drift KL (MINDFUL-style). The preregistered prediction from our null result is that input drift adds nothing beyond output signals.
+- **Alignment methods.** NoMAD/CycleGAN underperform a frozen decoder on human FALCON data. Distribution matching compounds errors over years.
+- **Self-training on own outputs.** CORP/ALIGN have no bound on how many wrong labels get in. We reproduced the failure: self-training hurt on T15 (E5).
+- **Task-structure inference.** The HMM method (patent PCT/US2023/070758) needs on-screen targets, which speech doesn't have.
+- **Bigger models.** NDT3's authors state scale won't fix sensor variability.
+- **Second-order statistics.** They cannot identify mixing between channels, which is what drifts (E3).
 
-## Data (all real, open, verified by digest)
+## Claims to test (chronological protocol, hash-locked 2026-11-28T09:37:07Z)
 
-| Participant | Task | Sessions / span | Source | Status |
-|---|---|---|---|---|
-| T15 (ALS, 256 electrodes) | Attempted speech, 125k vocabulary | 45 sessions, 20 months, 10,948 sentences | Dryad dncjsxm85 (CC0), fetched from a Hugging Face mirror and checked against Dryad SHA-256 | Downloading |
-| T12 (ALS) | Attempted speech | 24 sessions | Brain-to-Text '24 competitionData, Dryad x69p8czpq (CC0) | Mirror to find; Dryad blocks scripted downloads |
-| T5 | Attempted handwriting, characters | 26 days over 509 | FALCON H2, DANDI 000950 (CC-BY-4.0) / Willett 2021 | DANDI is scriptable; check terms first |
+1. **Cost of no recalibration on genuinely unseen days.** Decoder trained on days 0–65 only, frozen through day 611.
+2. **Label-free maintenance.** Using only the participant's everyday attempts, a method recovers a stated share of the gap to supervised recalibration and is **never worse than frozen**, on every session and the worst session. Candidate ingredients, each justified by our measurements:
+   - output-side confidence, which works in-distribution (AUROC 0.83, E2);
+   - admission of self-generated labels only under a bounded error rate;
+   - small frequent updates rather than large jumps;
+   - a language prior;
+   - a rollback rule.
+3. **Mechanism.** What drifts, and how fast: day-map structure, the effect of the gap since last use, and signal ageing (E1, E3).
 
-No test labels are needed. Every claim uses chronological splits of labelled train/val trials. The official hidden test sets stay sealed.
+## Compute
 
-## Method and compute
-
-- **Decoder.** The official T15 GRU recipe (5 × 768 GRU, day-specific input layers, CTC over 40 phonemes), trained on the **first N sessions only**, then frozen and deployed on all later sessions. Unseen-day input layers fall back to the last trained day plus label-free feature re-normalisation, our robust FALCON result. Five seeds give the ensemble. Training runs on Kaggle T4/P100 at an estimated ~6–10 GPU-h per model, to be measured on the first run.
-- **The released pretrained RNN** (trained on every session's train split) gives an immediate, in-distribution reference arm with no training.
-- **Language model.** Phoneme-level evaluation first (PER, sentence-level exact phoneme match), so conclusions don't depend on a 60–300 GB n-gram. Word-level arm: the bundled 1-gram, then a small open LLM rescorer (≤1.5B, fp16, fits Kaggle).
-- **Everything after logits runs on the MacBook CPU:** conformal layers, AUROC, risk-coverage curves.
+The base model trains on Google Colab (Tesla T4, fp16 mixed precision, about 10 h, checkpointed to Drive). Evaluation and analysis run on the Mac CPU/MPS. Adaptation experiments run on Colab.
 
 ## Milestones
 
-| # | Deliverable | Evidence to advance |
+| # | Deliverable | Status |
 |---|---|---|
-| 1 | T15 data verified, loader, session timeline, released-model logits on every val split | SHA-256 matches Dryad; PER close to the published baseline |
-| 2 | In-distribution selective prediction with the released model | Risk-coverage and calibration per session; signals ranked |
-| 3 | Preregistration: chronological split, endpoints, thresholds, hash lock | Committed before any later-day scoring |
-| 4 | Chronological GRU ensemble trained on Kaggle | Logits for all later sessions, hashes recorded |
-| 5 | Claims 1–3 scored, plus independent re-implementation | Second implementation reproduces headline numbers |
-| 6 | Replicate on T12 and T5 handwriting | Same frozen pipeline |
-| 7 | Paper draft, figures from code, viewer page | Claims-to-evidence table |
+| 1 | T15 verified; released decoder reproduced (PER 0.1019 vs 0.1010) | Done |
+| 2 | Drift measurements: day maps, stale-map cost, failed simple fixes | Done (E1–E8) |
+| 3 | Chronological protocol hash-locked | Done |
+| 4 | Chronological base model trained | **Running** on Colab |
+| 5 | Frozen deployment curve over 546 days (`chrono_eval.py`) | Script ready |
+| 6 | Label-free maintenance method, chained across 30 sessions, against frozen and supervised | Next |
+| 7 | Independent re-implementation of headline numbers | — |
+| 8 | Replication on T5 handwriting (FALCON H2, 26 days over 509, downloaded) | — |
+| 9 | Paper draft, figures from code, viewer page | — |
 
 ## Risks
 
-- **Competition.** UCSD (Mishne/Gilja) could publish a conformal follow-up first. Speed on milestones 1–5 matters.
-- **Weak absolute WER** without the big language models. Mitigation: report relative gains and the phoneme level, where the guarantee does not depend on the language model.
-- **Offline replay**, not closed loop. Mitigation: simulate the retry loop from recorded data, and state the limit plainly.
-- **Few participants** (three). Mitigation: all three public, and many sessions each.
+- A single speech participant. Mitigation: replicate on T5 handwriting, and add T12 if its data can be downloaded.
+- Offline replay. Mitigation: chained session-by-session simulation using only past information.
+- The label-free method may not close much of the gap. That is still a publishable, well-measured negative, but the main-track pitch needs a positive method.
