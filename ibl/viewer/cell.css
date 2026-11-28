@@ -1,3 +1,5 @@
 .cellstage{min-height:560px}#cell{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#cell:active{cursor:grabbing}#identity,dd{font:12px ui-monospace,monospace;overflow-wrap:anywhere}aside p{font-size:13px;line-height:1.5}#counts{padding-top:6px}.toggle{display:flex;align-items:center;gap:8px;padding:4px 0}.toggle i{width:7px;height:7px;border-radius:50%}.input{background:#60c9c3}.output{background:#eaa46e}dt{font-size:11px;color:#617269}dd{margin:3px 0 9px}#focus{font-size:12px}
 
 #junction{width:100%;height:92px;background:#142b2d;border-radius:4px;display:block}#junction[hidden]{display:none}#junctionNote{font-size:11px;margin:4px 0 8px}
+
+.partner{background:#bc8cbb}#partnerInfo{font-size:11px;line-height:1.45;color:#55685d}

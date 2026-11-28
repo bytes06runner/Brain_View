@@ -2,8 +2,9 @@
 const byId=id=>document.getElementById(id);
 const canvas=byId('cell'), context=canvas.getContext('2d');
 const colors={input:'#66d5ca',output:'#ffac70'};
-const bounds=[0,1,2].map(axis=>[Math.min(...CELL.vertices.map(v=>v[axis])),Math.max(...CELL.vertices.map(v=>v[axis]))]);
-const midpoint=bounds.map(([a,b])=>(a+b)/2);
+function limits(points){return [0,1,2].map(axis=>[Math.min(...points.map(v=>v[axis])),Math.max(...points.map(v=>v[axis]))])}
+const singleBounds=limits(CELL.vertices),pairBounds=limits([...CELL.vertices,...CELL.partner.vertices]);
+let bounds=pairBounds,midpoint=bounds.map(([a,b])=>(a+b)/2);
 let origin=midpoint, yaw=.45, pitch=.12, zoom=1, selected=null, visible=[], points=[], drag=null;
 function project(point){
     const [x,y,z]=point.map((v,i)=>v-origin[i]);
@@ -16,6 +17,12 @@ function draw(){
     const span=Math.max(...bounds.map(([a,b])=>b-a));
     const scale=Math.min(w*.79,h*.77)/span*zoom;
     const pixel=p=>{const [x,y,z]=project(p);return [w*.5+x*scale,h*.49+y*scale,z]};
+    if(byId('pair').checked){
+        const partner=CELL.partner.vertices.map(pixel);
+        context.lineWidth=.85;context.strokeStyle='#b385ae';context.beginPath();
+        for(const [a,b] of CELL.partner.edges){context.moveTo(partner[a][0],partner[a][1]);context.lineTo(partner[b][0],partner[b][1])}
+        context.stroke();
+    }
     const vertices=CELL.vertices.map(pixel);
     context.lineCap='round'; context.strokeStyle='#c7d7c7';
     context.lineWidth=Math.max(.85,Math.min(2,zoom));
@@ -25,7 +32,7 @@ function draw(){
     points=visible.map(i=>({i,p:pixel(CELL.contacts[i][3])})).sort((a,b)=>a.p[2]-b.p[2]);
     for(const {i,p} of points){
         context.fillStyle=colors[CELL.contacts[i][1]];
-        context.globalAlpha=.68;context.beginPath();context.arc(p[0],p[1],Math.min(3,.95+.28*zoom),0,2*Math.PI);context.fill();
+        context.globalAlpha=.68;context.beginPath();context.arc(p[0],p[1],(byId('pair').checked?3.6:Math.min(3,.95+.28*zoom)),0,2*Math.PI);context.fill();
     }
     context.globalAlpha=1;
     const soma=pixel(CELL.soma);context.fillStyle='#faf4d2';context.beginPath();context.arc(soma[0],soma[1],4,0,2*Math.PI);context.fill();
@@ -70,12 +77,18 @@ function junction(i){
     note.textContent='Annotated points · pre-to-post distance '+Math.round(length)+' nm. Distances are between annotation points, not a measurement of cleft width.';
 }
 function layers(){
-    visible=CELL.contacts.map((_,i)=>i).filter(i=>byId(CELL.contacts[i][1]).checked);
+    const pair=byId('pair').checked;
+    const rows=CELL.contacts.filter(r=>!pair||r[2]===CELL.partner.cell);
+    for(const [kind,key] of [['input','inCount'],['output','outCount']]){
+        byId(key).textContent=rows.filter(r=>r[1]===kind).length.toLocaleString()+(kind==='input'?' inputs to focal cell':' outputs from focal cell');
+    }
+    byId('partnerInfo').textContent=pair?'Mauve branches · partner '+CELL.partner.cell+' · '+CELL.partner.shared.length+' synapses matched in both source files.':'Showing the focal cell and its contacts with all partners.';
+    visible=CELL.contacts.map((_,i)=>i).filter(i=>(!pair||CELL.contacts[i][2]===CELL.partner.cell)&&byId(CELL.contacts[i][1]).checked);
     const select=byId('contact');
     select.replaceChildren(new Option(visible.length?'Choose a synapse':'Both contact layers are hidden',''),...visible.map(i=>new Option(CELL.contacts[i][1]+' · '+CELL.contacts[i][0],i)));
     inspect(visible.includes(selected)?selected:null);
 }
-function fit(){origin=midpoint;yaw=.45;pitch=.12;zoom=1;draw()}
+function fit(){bounds=byId('pair').checked?pairBounds:singleBounds;midpoint=bounds.map(([a,b])=>(a+b)/2);origin=midpoint;yaw=.45;pitch=.12;zoom=1;draw()}
 function magnify(f){zoom=Math.min(16,Math.max(.6,zoom*f));draw()}
 byId('identity').textContent='Root '+CELL.cell;
 byId('counts').textContent=CELL.vertices.length.toLocaleString()+' skeleton points · '+CELL.edges.length.toLocaleString()+' traced segments';
@@ -84,7 +97,7 @@ for(const [kind,k] of [['input','inCount'],['output','outCount']]){
 }
 byId('contact').onchange=e=>inspect(e.target.value===''?null:Number(e.target.value));
 byId('focus').onclick=()=>{if(selected!==null){origin=CELL.contacts[selected][3];zoom=Math.max(zoom,5);draw()}};
-byId('reset').onclick=fit;byId('plus').onclick=()=>magnify(1.4);byId('minus').onclick=()=>magnify(1/1.4);
+byId('pair').onchange=()=>{layers();fit();inspect(visible[0]??null)};byId('reset').onclick=fit;byId('plus').onclick=()=>magnify(1.4);byId('minus').onclick=()=>magnify(1/1.4);
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:yaw,b:pitch,moved:false}};
 canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>3)drag.moved=true;
     if(drag.moved){yaw=drag.a+dx*.009;pitch=drag.b+dy*.009;draw()}};

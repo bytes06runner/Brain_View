@@ -23,12 +23,28 @@ with h5py.File(source) as f:
             for j, point in enumerate(['ctr','pre','post'],3):
                 np.testing.assert_array_equal(r[j],np.array(raw[point+'_pt_position'][index])*f.attrs['voxel_resolution'].ravel())
     assert expected==len(contacts)==len(cell['contacts'])
+partner=cell['partner']
+with h5py.File(source.parent/partner['source'].rsplit('/',1)[1]) as f:
+    np.testing.assert_array_equal(f['skeleton/vertices'][:],partner['vertices'])
+    np.testing.assert_array_equal(f['skeleton/edges'][:],partner['edges'])
+    matching=set()
+    for side,other,kind in [('pre','post','input'),('post','pre','output')]:
+        table=json.loads(f['annotations/'+side+'_syn/data'][()])
+        for i,rid in table[other+'_pt_root_id'].items():
+            if str(rid)==cell['cell']:
+                ident=str(table['id'][i])
+                assert contacts[kind,ident][2]==partner['cell']
+                matching.add(ident)
+    assert matching==set(partner['shared'])
 with sync_playwright() as api:
     browser=api.chromium.launch(channel='chrome',headless=True)
     tab=browser.new_page(viewport={'width':1330,'height':880})
     errors=[]
     tab.on('pageerror',lambda e:errors.append(str(e)))
     tab.goto((here/'cell.html').as_uri())
+    assert tab.locator('#contact option').count()==len(cell['partner']['shared'])+1
+    tab.screenshot(path=str(here/'pair-preview.png'),full_page=True)
+    tab.uncheck('#pair')
     tab.select_option('#contact',index=1)
     assert cell['contacts'][0][0] in tab.locator('#contactInfo').inner_text()
     tab.click('#focus');tab.click('#reset')
