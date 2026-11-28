@@ -16,10 +16,17 @@ for r in csv.DictReader((T / 'blocks.csv').open()):
 devpts = [dict(k=r['k'], rate_shift=num(r['rate_shift']), r2=num(r[F['deployed']])) for r in dev['h1']['dev_rows']]
 prereg = [(T / 'preregistration.sha256').read_text().split('\n')[0] + ', amendment 1 ' +
           (T / 'preregistration_amendment1.sha256').read_text().split('\n')[0]]
+# FALCON H1's DANDI data-use agreement prohibits redistribution of the data in any manner. Sample-level H1
+# signals (recorded/decoded traces, per-channel shifts) therefore go only into a git-ignored local file.
+# M1 (CC-BY-4.0, no DUA) and aggregate results (R2, trust scores) are public.
+RESTRICTED = {'h1'}
+local = dict(traces={ds: viz[ds]['traces'] for ds in RESTRICTED}, channel_z={ds: viz[ds]['channel_z'] for ds in RESTRICTED})
+(ROOT / 'ibl/viewer/trust-local.js').write_text('window.TRUST_LOCAL=' + json.dumps(local, separators=(',', ':')) + ';\n')
 data = dict(results=res['results'], frozen=dict(primary=F['primary_score'], tau=F['triage_tau'], alpha=F['alpha'],
                                                 map=F['h1_map'], dev_rho=F['dev_spearman_deployed']),
-            blocks=blocks, dev=devpts, traces={ds: viz[ds]['traces'] for ds in viz},
-            channel_z={ds: viz[ds]['channel_z'] for ds in viz}, prereg_time=prereg[0],
+            blocks=blocks, dev=devpts, traces={ds: viz[ds]['traces'] for ds in viz if ds not in RESTRICTED},
+            channel_z={ds: viz[ds]['channel_z'] for ds in viz if ds not in RESTRICTED}, prereg_time=prereg[0],
+            restricted=sorted(RESTRICTED),
             sources=dict(h1=json.loads((T / 'manifest_h1.json').read_text())['dandiset'],
                          m1=json.loads((T / 'manifest_m1.json').read_text())['dandiset']))
 (ROOT / 'ibl/viewer/trust-data.js').write_text('window.TRUST=' + json.dumps(data, separators=(',', ':')) + ';\n')

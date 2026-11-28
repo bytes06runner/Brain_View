@@ -205,7 +205,7 @@ Then, for each session ID `715093703`, `719161530` and `721123822`, run `./pilot
 
 | Source | Used for | Terms |
 |---|---|---|
-| [FALCON H1, DANDI 000954](https://dandiarchive.org/dandiset/000954) · University of Pittsburgh RNEL | Human intracortical recordings | CC-BY-4.0 |
+| [FALCON H1, DANDI 000954](https://dandiarchive.org/dandiset/000954) · University of Pittsburgh RNEL | Human intracortical recordings | CC-BY-4.0 tag **plus a data-use agreement on the DANDI page that prohibits redistribution and re-identification**. This repo therefore publishes only aggregate H1 results; sample-level H1 signals stay in git-ignored local files. |
 | [FALCON M1, DANDI 000941](https://dandiarchive.org/dandiset/000941) | Monkey M1 + EMG | CC-BY-4.0 |
 | [IBL BrainWideBench](https://registry.opendata.aws/ibl-brain-wide-bench/) / [Brain-Wide Map](https://docs.internationalbrainlab.org/notebooks_external/2025_data_release_brainwidemap.html) | Mouse Neuropixels, behaviour, raw AP | IBL open data terms |
 | [Allen Brain Observatory Visual Coding Neuropixels](https://allensdk.readthedocs.io/en/v2.16.2/_static/examples/nb/ecephys_data_access.html), [Allen CCF 2017 meshes](https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/) | Allen pilot; atlas meshes | Allen Institute terms of use |

@@ -2,6 +2,9 @@
   const T = window.TRUST, err = document.getElementById('error');
   if (!T) { err.textContent = 'trust-data.js is missing. Run .venv/bin/python trust/viewer_build.py.'; return; }
   err.textContent = '';
+  if (window.TRUST_LOCAL) for (const k of ['traces', 'channel_z']) Object.assign(T[k], window.TRUST_LOCAL[k]);
+  const hasSignals = ds => !!T.traces[ds];
+  const DUA = 'FALCON H1 is shared under a data-use agreement that prohibits redistribution, so its sample-level signals are not in the public files. Fetch H1 from DANDI and run trust/evaluate.py and trust/viewer_build.py to view them locally.';
   const $ = id => document.getElementById(id);
   const f3 = v => (v >= 0 ? '' : '−') + Math.abs(v).toFixed(3);
   const C = { frozen: '#9aa8a2', dep: '#26745d', rand: '#cfe3d8', dev: '#b9c4bf', test: '#e08a4c', ink: '#192b29', grid: '#dfe6e0', txt: '#5c6d66' };
@@ -86,6 +89,7 @@
 
   let heatState = null;
   function heat() {
+    if (!hasSignals(ds)) { canvas('heat'); heatState = null; $('heatNote').textContent = DUA; return; }
     const [g, w, h] = canvas('heat'), rs = rows(), Z = rs.map(b => T.channel_z[ds][b.block]);
     const nc = Z[0].length, m = { l: 40, r: 10, t: 8, b: 30 };
     const cw = (w - m.l - m.r) / rs.length, ch = (h - m.t - m.b) / nc;
@@ -111,11 +115,14 @@
   });
 
   function fillSelectors() {
+    if (!hasSignals(ds)) { $('block').innerHTML = ''; $('dim').innerHTML = ''; return; }
     $('block').innerHTML = rows().map(b => `<option value="${b.block}">+${b.days_elapsed} d · ${b.block.match(/ses-([0-9T]+)/)[1]} · R² ${b.r2_deployed.toFixed(2)}</option>`).join('');
     const nd = T.traces[ds][rows()[0].block].true[0].length;
     $('dim').innerHTML = Array.from({ length: nd }, (_, i) => `<option value="${i}">${ds === 'h1' ? 'Velocity ' + NAMES.h1[i] : 'EMG muscle ' + (i + 1)}</option>`).join('');
   }
   function trace() {
+    if (!hasSignals(ds)) { const [g, w, h] = canvas('trace'); g.fillStyle = C.txt; g.textAlign = 'center';
+      g.fillText('Sample-level H1 signals are kept local (data-use agreement).', w / 2, h / 2); return; }
     const [g, w, h] = canvas('trace'), tr = T.traces[ds][$('block').value], d = +$('dim').value, m = { l: 58, r: 10, t: 10, b: 26 };
     const get = k => tr[k].map(r => r[d]), all = [...get('true'), ...get('deployed')];
     const sd = Math.sqrt(all.reduce((s, v) => s + v * v, 0) / all.length) || 1;
