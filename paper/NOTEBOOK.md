@@ -117,3 +117,6 @@ Steady speed is **0.716 s per batch**, about 10 h for the full run. A checkpoint
 - **Batch 6,000:** val PER **0.1256**; checkpoint synced to Drive.
 - **12:28 UTC (batch 7,400):** Colab disconnected the runtime. Re-allocating a T4 then hung with no active sessions, most likely because the free-tier daily GPU allowance was used up (about 3 GPU-h today).
 - Resume will start at batch 6,001 from the Drive checkpoint; about 45,000 batches (≈8.4 GPU-h) remain.
+- **Moved to Kaggle (15:05 UTC).** The Colab checkpoint was actually at **batch 8,000** (val PER 0.1233; Colab's page had frozen at 7,400). It was downloaded from Drive (SHA-256 a839870f…) and uploaded as a private Kaggle dataset.
+- Resume job `t15-chrono-resume-8001` (Kaggle T4 ×2, uses one, fp16): checkpoint hash verified; all 127 HDF5 files verified against the manifest on the Kaggle mirror; same patch (13+/10−).
+- Loss continues smoothly (batch 8,200: 0.75; 8,400: 0.57) at 0.51 s/batch, so about 6 h remain. An 11.2 h wall-clock guard protects outputs.
