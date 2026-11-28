@@ -114,3 +114,6 @@ Steady speed is **0.716 s per batch**, about 10 h for the full run. A checkpoint
 - The validation-step checkpoint saved without error, so the bug fix works.
 - Drive holds `latest_checkpoint`, `latest_batch.txt`, `best_checkpoint`, `args.yaml` and the log, so resume is ready.
 - Remaining ETA about 10.3 h.
+- **Batch 6,000:** val PER **0.1256**; checkpoint synced to Drive.
+- **12:28 UTC (batch 7,400):** Colab disconnected the runtime. Re-allocating a T4 then hung with no active sessions, most likely because the free-tier daily GPU allowance was used up (about 3 GPU-h today).
+- Resume will start at batch 6,001 from the Drive checkpoint; about 45,000 batches (≈8.4 GPU-h) remain.
