@@ -36,8 +36,9 @@ print("verified", len(MANIFEST.splitlines()) - len(bad), "files; mismatched", ba
 assert not bad
 info["files_verified"] = len(MANIFEST.splitlines())
 
-ck = [os.path.dirname(p) for p in glob.glob("/kaggle/input/**/checkpoint/best_checkpoint", recursive=True)]
-assert ck, "trained checkpoint not found in kernel source"
+# the data mirror also contains the official all-session model; select OUR chronological run explicitly
+ck = [os.path.dirname(p) for p in glob.glob("/kaggle/input/**/run_from_8001/checkpoint/best_checkpoint", recursive=True)]
+assert len(ck) == 1, f"expected exactly one chronological checkpoint, found {ck}"
 ck = ck[0]
 h = hashlib.sha256()
 with open(os.path.join(ck, "best_checkpoint"), "rb") as f:
