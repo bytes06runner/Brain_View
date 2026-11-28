@@ -1,0 +1,90 @@
+[
+  {
+    "subject": "CSHL053",
+    "trials": 111,
+    "errors": 52,
+    "training_threshold": {
+      "confidence": {
+        "cutoff": 0.4466600022671338,
+        "flagged": 21,
+        "caught": 10,
+        "false_alarms": 11,
+        "missed": 42
+      },
+      "prior_opposition": {
+        "cutoff": 1.38629436112,
+        "flagged": 47,
+        "caught": 37,
+        "false_alarms": 10,
+        "missed": 15
+      },
+      "augmented": {
+        "cutoff": 0.6442459578356381,
+        "flagged": 29,
+        "caught": 24,
+        "false_alarms": 5,
+        "missed": 28
+      }
+    },
+    "quarter_budget_shared_catches": 13,
+    "only_disagreement": [
+      401,
+      424,
+      439,
+      443,
+      445,
+      454,
+      455,
+      459,
+      488
+    ],
+    "only_combined": [
+      494,
+      498,
+      500,
+      504,
+      510,
+      521,
+      522,
+      544,
+      550,
+      566
+    ]
+  },
+  {
+    "subject": "KS014",
+    "trials": 116,
+    "errors": 8,
+    "training_threshold": {
+      "confidence": {
+        "cutoff": 0.3516742028191415,
+        "flagged": 12,
+        "caught": 3,
+        "false_alarms": 9,
+        "missed": 5
+      },
+      "prior_opposition": {
+        "cutoff": 0.0,
+        "flagged": 35,
+        "caught": 7,
+        "false_alarms": 28,
+        "missed": 1
+      },
+      "augmented": {
+        "cutoff": 0.07318467652119491,
+        "flagged": 15,
+        "caught": 4,
+        "false_alarms": 11,
+        "missed": 4
+      }
+    },
+    "quarter_budget_shared_catches": 5,
+    "only_disagreement": [
+      336,
+      382
+    ],
+    "only_combined": [
+      345
+    ]
+  }
+]

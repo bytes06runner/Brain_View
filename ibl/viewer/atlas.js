@@ -21,21 +21,40 @@ function geometry(){
     }
     base.width=brain.width;base.height=brain.height;
     const g=base.getContext('2d');g.scale(brain.width/w,brain.height/h);
-    // Orthographic, depth-sorted CCF reference surfaces. Transparent anatomy exposes sites.
-    for(const m of ATLAS.mesh){
-        const v=m.v.map(project),faces=m.f.map(f=>[f,v[f[0]][2]+v[f[1]][2]+v[f[2]][2]]).sort((a,b)=>b[1]-a[1]);
-        for(const [f] of faces){
-            const [a,b,c]=f.map(i=>v[i]);
+    // Draw the translucent CCF outer surface first, then depth-sort visible regional faces.
+    const palette={'root':[103,141,150],'cerebellum':[189,143,100],'hippocampal formation':[180,130,174],
+        'visual areas':[121,170,198],'somatosensory areas':[109,173,156],'main olfactory bulb':[171,157,196]};
+    const colored=$('regions').getAttribute('aria-pressed')==='true';
+    const shell=[], regions=[];
+    for(const mesh of ATLAS.mesh){
+        const outer=mesh.name==='root';
+        if(!outer&&!colored)continue;
+        const verts=mesh.v.map(project), rgb=palette[mesh.name];
+        for(const face of mesh.f){
+            const [a,b,c]=face.map(i=>verts[i]);
             const dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],nz=dx*ey-dy*ex;
-            if(nz<0)continue;
-            const dz=(b[2]-a[2])*scale,ez=(c[2]-a[2])*scale;
-            const nx=dy*ez-dz*ey,ny=dz*ex-dx*ez;
-            const light=(.9+(-nx*.38-ny*.81+nz*.40)/Math.hypot(nx,ny,nz))*.5;
-            const shell=m.name==='root',color=shell?[72,111,120]:[83,125,132],t=light*(shell?100:65);
-            g.fillStyle='rgba('+color.map(k=>Math.round(k+t)).join(',')+','+(shell?.79:.27)+')';
-            g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.fill();
+            if(nz<=0)continue;
+            const dz=(b[2]-a[2])*scale,ez=(c[2]-a[2])*scale,nx=dy*ez-dz*ey,ny=dz*ex-dx*ez;
+            const norm=Math.hypot(nx,ny,nz);
+            const light=.68+.37*(-nx*.4-ny*.72+nz*.56)/norm;
+            const rim=16*(1-nz/norm)**2;
+            const ink='rgba('+rgb.map(k=>Math.round(k*light+rim)).join(',')+','+(outer&&colored?.65:.97)+')';
+            (outer?shell:regions).push({a,b,c,ink,z:a[2]+b[2]+c[2]});
         }
     }
+    for(const layer of [shell,regions]){
+        layer.sort((a,b)=>b.z-a.z);
+        for(const {a,b,c,ink} of layer){
+            g.fillStyle=ink;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.fill();
+        }
+    }
+    if(!$('areas').childElementCount){
+        for(const mesh of ATLAS.mesh.filter(m=>m.name!=='root')){
+            const label=document.createElement('span');label.style.setProperty('--area','rgb('+palette[mesh.name].join(',')+')');
+            label.textContent=mesh.name;$('areas').append(label);
+        }
+    }
+    $('areas').hidden=!colored;
     projected=sites.map(s=>({...s,p:project(s.xyz)}));
     const o=project([0,-1.2,-3.5]);
     for(const [v,label] of [[[1,-1.2,-3.5],'R'],[[0,-.2,-3.5],'A'],[[0,-1.2,-2.5],'D']]){
@@ -48,7 +67,7 @@ function paint(){
     const ctx=brain.getContext('2d'),w=brain.clientWidth,h=brain.clientHeight;
     ctx.clearRect(0,0,w,h);ctx.drawImage(base,0,0,w,h);
     const ms=+$('seek').value,trial=trials[ti],active=new Set();
-    if(ms<1000){for(let i=0;i<trial.t.length;i++)if(trial.t[i]<=ms*1000 && trial.t[i]>(ms-35)*1000)active.add(trial.u[i]);}
+    {for(let i=0;i<trial.t.length;i++)if(trial.t[i]<=ms*1000 && trial.t[i]>(ms-35)*1000)active.add(trial.u[i]);}
     for(const s of projected){
         const [x,y]=s.p,hot=s.units.some(i=>active.has(i));ctx.fillStyle=hot?'#d9fff4':'#4fdbba';ctx.beginPath();ctx.arc(x,y,hot?3.5:2,0,7);ctx.fill();
     }
@@ -90,6 +109,7 @@ function load(){
     options($('unit'),S.ids.map((id,i)=>i+' · '+S.region[i]+' · '+id));options($('trial'),trials.map(r=>'Trial '+r.id));
     $('seek').value=1000;geometry();inspect();seek();
 }
+$('regions').onclick=()=>{const b=$('regions');b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));geometry()};
 options($('session'),ATLAS.sessions.map(s=>s.subject+' · '+s.ids.length+' units'));
 $('session').onchange=load;$('unit').onchange=()=>{unit=+$('unit').value;inspect()};$('trial').onchange=()=>{stop();ti=+$('trial').value;inspect()};
 $('seek').oninput=()=>{stop();seek()};$('play').onclick=()=>{if(frame){stop();return}if(+$('seek').value>=1000)$('seek').value=0;

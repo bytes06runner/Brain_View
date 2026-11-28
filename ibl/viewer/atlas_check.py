@@ -39,13 +39,13 @@ with sync_playwright() as api:
         rows=list(csv.DictReader(exported))
     assert len(rows)==tab.evaluate('trials.reduce((n,t)=>n+t.u.reduce((m,i)=>m+(i===unit),0),0)')
     assert all(r['unit_id']==tab.evaluate('S.ids[unit]') for r in rows[:1])
-    tab.locator('summary').click()
+    tab.locator('summary').first.click()
     assert tab.locator('#findings tbody tr').count()==3
-    tab.locator('summary').click()
+    tab.locator('summary').first.click()
     tab.screenshot(path=str(here/'atlas-preview.png'),full_page=True)
     tab.set_viewport_size({'width':390,'height':844})
     assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    tab.click('nav a')
+    tab.click('a[href="analysis.html"] >> nth=0')
     assert 'Warning performance' in tab.locator('body').inner_text()
     assert not errors,errors
     print('All atlas recordings matched raw spikes. Site picking, rotation, replay, mobile layout and evidence navigation passed.')

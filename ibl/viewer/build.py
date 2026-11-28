@@ -35,4 +35,9 @@ def build():
     data=json.dumps(dict(sessions=sessions,incidents=incidents),separators=(',',':'),allow_nan=False).replace('<','\\u003c')
     page=(DIR/'template.html').read_text().replace('/*DATA*/null',data)
     (DIR/'analysis.html').write_text(page)
+    probes=json.loads((REAL/'trial_voltage.json').read_text())
+    traces=[dict(subject=p['subject'],session=p['session'],probe=p['probe'],rate=p['sample_rate_hz'],
+                 trial=t['trial'],movement=t['movement_onset_s'],**t['trace'])
+            for p in probes for t in p['trials']]
+    (DIR/'voltage-data.js').write_text('const VOLTAGE='+json.dumps(traces,separators=(',',':'))+';')
 if __name__=='__main__':build()

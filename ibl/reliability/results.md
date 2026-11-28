@@ -30,3 +30,9 @@ From the project root, run the following commands with the locked environment. T
     OPENBLAS_NUM_THREADS=1 .venv/bin/python ibl/reliability/verify.py
 
 The session CSV files contain trial-level scores. The matching JSON files contain aggregate results. verification.json records the independent replay.
+
+## Operating thresholds and disagreement about individual mistakes
+
+The two methods caught equal totals at the quarter-panel budget, but only 18 mistakes were common to both selections. Each method uniquely identified another 11. The simple disagreement score ties many trials within a block, so its equal-budget result depends on the prespecified trial-ID tie break.
+
+As a post hoc sensitivity check, we set a cutoff for each method at the 75th percentile of that animal's training scores, retained ties, and applied the cutoff unchanged to validation. Confidence flagged 33 trials (13 errors, 20 false alarms). The combined rule flagged 44 (28 errors, 16 false alarms). Disagreement alone flagged 82 (44 errors, 38 false alarms). These operating points have different review burdens. The validation trials had already been analyzed when this check was designed. None of these counts measures a hardware alarm. Run `.venv/bin/python ibl/reliability/operating_point.py` for the per-mouse results, thresholds and discordant trial IDs. [Threshold audit](operating_point.json)

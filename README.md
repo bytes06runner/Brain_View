@@ -1,6 +1,6 @@
 # Vision Neuro
 
-Open [the interactive recording atlas](ibl/viewer/index.html) to select a mouse, rotate the Allen reference brain, inspect a sorted unit and replay its measured spikes. Read [the current study report](ibl/real/handoff.md) for the phase status, held-out error analysis and outstanding hardware evidence.
+Open [the interactive recording atlas](ibl/viewer/index.html) to select a mouse, rotate the Allen reference brain, inspect a sorted unit and replay its measured spikes. Open the [synapse explorer](ibl/viewer/cell.html) to inspect a separate MICrONS neuron and its EM-detected contacts. Read [the current study report](ibl/real/handoff.md) for the phase status, held-out error analysis and outstanding hardware evidence.
 
 ## Original Allen feasibility pilot
 

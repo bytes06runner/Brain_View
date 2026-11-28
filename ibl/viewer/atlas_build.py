@@ -16,6 +16,9 @@ def encode(a, dtype):
     return base64.b64encode(np.asarray(a, dtype=dtype).tobytes()).decode()
 
 MESH_DIGESTS = {
+    507: 'f64ca8f119a5c7e69f8b324b8686ddfd12229760b458a3c22c3880ef182ee8ea',
+    669: '7877d28ecd0db9888f9f3b70cfc7537becffb86bafe6f52dd65dd5a9effb6c69',
+    453: '1067f02d47c0f4fb6b7e4e21656dc2bdc7601048d152d08c0370f741bbfe3c14',
     997: '400100fd2e162f864b928a01fbcfbdcf34aa1a47bdde11f042be2442c77951eb',
     512: '9ae2c78e7c9746ac8116dac82f41ac2d74bb70d71b0c46445094020064f5a77f',
     1089: '2168fbfc561777e49aad6cac04e8c9b0ad155465b2026315c26b490f2e6c47ef'
@@ -23,7 +26,7 @@ MESH_DIGESTS = {
 
 def meshes():
     result = []
-    for name, atlas_id, count in [('root',997,7500), ('cerebellum',512,1200), ('hippocampal formation',1089,850)]:
+    for name, atlas_id, count in [('root',997,7500), ('cerebellum',512,3200), ('hippocampal formation',1089,1300), ('main olfactory bulb',507,1200), ('visual areas',669,1900), ('somatosensory areas',453,1700)]:
         path = ATLAS / (name + '.obj')
         url = f'https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/structure_meshes/{atlas_id}.obj'
         if not path.exists():

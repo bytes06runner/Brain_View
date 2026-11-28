@@ -19,3 +19,11 @@ After the four original real-recording runs and ibl/reliability/run.py, run the 
     .venv/bin/python ibl/viewer/verify_coordinates.py
     PYTHONPATH=data/ibl/browser-tools .venv/bin/python ibl/viewer/atlas_check.py
     PYTHONPATH=data/ibl/browser-tools .venv/bin/python ibl/viewer/browser_check.py
+
+## Measured anatomy and raw signals
+
+The region-color control overlays five named Allen reference structures on the mouse-brain shell. Recording sites remain visible throughout the volume. The flash window includes the last 35 ms at the movement boundary. The raw electrode signal panel offers unfiltered 30 kHz voltage clips in ADC counts from two separately identified hardware-audit sessions. Each clip shows the measured samples at native spacing.
+
+Open [Synapse explorer](cell.html) for one real MICrONS visual-cortex cell. Branches are the released version-661 skeleton edges. Input/output dots use annotated contact-center voxel coordinates multiplied by the resolution in the HDF5 release. The inset projects the three annotation points onto their plane, preserving their pairwise distances. Segment identifiers are strings to avoid JavaScript integer precision loss. The interface never assigns a spike or a behavioral trial to this cell. The selected reference file was the first in a lexicographic listing of the v661 meshworks (first 1,000 objects) with a size between 2 and 8 MB. This is a visualization example and carries no representative-cell claim.
+
+Run `.venv/bin/python ibl/viewer/microns_build.py` to retrieve the pinned HDF5 file and regenerate the offline data. Run `PYTHONPATH=data/ibl/browser-tools .venv/bin/python ibl/viewer/contact_check.py` to check every exported skeleton edge, coordinate, contact identity, partner and annotation position, plus the raw-clip selector and responsive layout. [MICrONS skeleton and synapse documentation](https://tutorial.microns-explorer.org/examples/skeleton_load_and_generate.html)
