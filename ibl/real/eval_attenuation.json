@@ -1,0 +1,954 @@
+[
+  {
+    "probe": "56f2a378-78d2-4132-b3c8-8c1ba82be598",
+    "session": "6713a4a7-faed-4df2-acab-ee4e63326f8d",
+    "subject": "NYU-11",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.ed5e868a-432b-4e02-8224-f758cf771e41.npy",
+        "etag": "\"ad4378174194d73759dc14b7edecabfb\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.817e96af-5ace-4057-96b9-4814366ce3f6.npy",
+        "etag": "\"a4e2ed4603a0fe63a139420a1101d949\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-18/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.1e805a37-7f86-4287-aafe-2c5c20e3d9b5.npy",
+        "etag": "\"8171b0aead282fc80e9657050ef28b62\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2216,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 781895,
+    "best": 0.756936252117157,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "47be9ae4-290f-46ab-b047-952bc3a1a509",
+    "session": "56956777-dca5-468c-87cb-78150432cc57",
+    "subject": "NYU-11",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.21788fb3-8ae3-43fa-b132-121bac0c86c2.npy",
+        "etag": "\"9afea368e983944290f1884b39a7ceed\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.373ff631-27d6-4c67-9307-66d20ae2c958.npy",
+        "etag": "\"9020fe96c850f96ea4228a331a7e11ee\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.fcc51409-b0cb-4ba1-b718-5356026d2871.meta",
+        "etag": "\"5316fc183a62feb1c7cd934029d838a4\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1782,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 628693,
+    "best": 0.8646280765533447,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "6be21156-33b0-4f70-9a0f-65b3e3cd6d4a",
+    "session": "56956777-dca5-468c-87cb-78150432cc57",
+    "subject": "NYU-11",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.3ff8fdf9-9e59-4a73-a594-83df8cfab325.npy",
+        "etag": "\"fddb6bf052c10f8d0067040615209cee\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.e3963a51-3550-4669-bc92-5f8ffb5c9145.npy",
+        "etag": "\"125cccc5cdbe3db9b88ddddfc5596a1a\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-11/2020-02-21/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.f6265a98-594b-4e8c-9080-6572af8ecbc2.meta",
+        "etag": "\"d0e55e6ecb9ec847ff32f7098d8fbbdc\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1782,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 628693,
+    "best": 0.8989773392677307,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "7b05cccc-44f6-4491-a0ea-e38d6e95513d",
+    "session": "77e6dc6a-66ed-433c-b1a2-778c914f523c",
+    "subject": "NYU-30",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-20/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.1fefc97e-e41d-41b0-86ea-fc3a69fcf68f.npy",
+        "etag": "\"d36c9ccf2e3b7b32b199172bb6f33436\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-20/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.d30d5cc0-6121-4c50-b99d-1bb8336e6370.npy",
+        "etag": "\"773045ea97863c5841b553fd92e8e23e\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-20/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.e06ae1bb-d9bb-4554-92e4-f1a423700913.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2437,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 859908,
+    "best": 0.9499866962432861,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "99993a2b-588e-4c0c-bfec-e3dfb4f61534",
+    "session": "5569f363-0934-464e-9a5b-77c8e67791a1",
+    "subject": "NYU-30",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-21/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.1aa5f921-916a-4efb-91a6-d9c41570df04.npy",
+        "etag": "\"41562141b43fa0303c24085d1d611683\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-21/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.38af0500-a814-4c45-9aaf-e63de50b0476.npy",
+        "etag": "\"5fbfc1395c5191a3df310cb3c2e1bdb6\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-21/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.d543da02-d4b9-425b-87d4-d54248ced7c8.npy",
+        "etag": "\"e545085cada78065d4e339c2a069ee9c\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2455,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 866262,
+    "best": 0.8852811455726624,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "43d4f889-4b05-44df-8306-ea10f854776f",
+    "session": "12dc8b34-b18e-4cdd-90a9-da134a9be79c",
+    "subject": "CSHL053",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-01-29/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.8ada5f2d-4934-4cc0-8dfc-d0d5d38d2ff6.npy",
+        "etag": "\"427368d90d0f99ec6377ba542c83e402\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-01-29/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.b91d11dd-9a06-48ab-b90c-ccf9e0dcafc4.npy",
+        "etag": "\"c03dbe65bcb100a9c6a719d70498b9bf\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-01-29/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.e610aa55-2c62-4544-b8f1-6d5d07deb996.npy",
+        "etag": "\"371f54e826d070b4268101ebcdc1f327\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2940,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 1037467,
+    "best": 0.9239999651908875,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "04db6b9e-a80c-4507-a98e-ad76294ac444",
+    "session": "810b1e07-009e-4ebe-930a-915e4cd8ece4",
+    "subject": "CSHL053",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-02-02/002/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.7278fe4e-9775-47ef-9675-b06fdc300fd9.npy",
+        "etag": "\"5b8ac2eee9eaaf9b1700cb2381933587\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-02-02/002/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.27467dd2-a3db-4e61-82ff-abb520e44a9a.npy",
+        "etag": "\"dfbf45114f1199d1a27d7e71e7026804\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-02-02/002/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.6077fa32-af8c-4240-ac63-59e36215f8cc.npy",
+        "etag": "\"0d504ff29b6f794fb1c8db68024c66ea\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 914,
+    "median_spacing_s": 4.36907958984375,
+    "n_unusable_baselines": 3,
+    "admissible_site_time_pairs": 295812,
+    "best": 0.7898495197296143,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "0eb65305-bb95-4bf1-a154-1b810c0cff25",
+    "session": "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3",
+    "subject": "CSHL055",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/churchlandlab/Subjects/CSHL055/2020-02-17/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.c4876a08-ff7e-40a1-a621-5aa22cfab870.npy",
+        "etag": "\"3b26087acf0cdef4c3cb384bd6e80160\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL055/2020-02-17/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.a95397fd-5daa-43c7-8aa1-08b2a8e5afbc.npy",
+        "etag": "\"d5604051f6037c2b40a5a13a37390d7e\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL055/2020-02-17/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.24ff97af-3068-42ef-9524-6a62b6ad0c24.npy",
+        "etag": "\"b08d6f907f92eecbb2f49f6b06319ec0\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1283,
+    "median_spacing_s": 4.369140625,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 452546,
+    "best": 0.8139137029647827,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "f9656eee-141c-453d-a016-4aba68f674dc",
+    "session": "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3",
+    "subject": "CSHL055",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/churchlandlab/Subjects/CSHL055/2020-02-17/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.8e13db99-a41c-43cc-95bc-dae2b6cbb9b2.npy",
+        "etag": "\"9fa4287cc5b55a72e2303817ab10b21b\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL055/2020-02-17/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.fd761fa3-972e-4959-b0af-8b330501adc3.npy",
+        "etag": "\"ecf3eeafcaa0766fa3d4674f6188a198\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL055/2020-02-17/001/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.ef8cdec6-c5e4-48ef-9375-1ee930455673.npy",
+        "etag": "\"c1abafd6cda1e6140a2e3b37599b3cfa\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2650,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 935097,
+    "best": 0.9823533296585083,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "f967a527-257f-404a-871d-b91575dca3b4",
+    "session": "19e66dc9-bf9f-430b-9d6a-acfa85de6fb7",
+    "subject": "UCLA006",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/churchlandlab_ucla/Subjects/UCLA006/2021-12-08/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.85c80f32-69f6-4163-82c3-4658d1e6fc0f.npy",
+        "etag": "\"1e8677998372b9d4ee9cd4f72c4235b2\""
+      },
+      {
+        "key": "data/churchlandlab_ucla/Subjects/UCLA006/2021-12-08/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.6e363402-5940-48e1-9ed8-5ac474d68131.npy",
+        "etag": "\"b04b943f78fb44df1b1683aba8d3b05f\""
+      },
+      {
+        "key": "data/churchlandlab_ucla/Subjects/UCLA006/2021-12-08/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.168d4885-a43f-40e6-b203-5b6d089d1d7b.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2391,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 843670,
+    "best": 0.6373338103294373,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "53ecbf4f-e0d8-4fe6-a852-8b934a37a1c2",
+    "session": "16693458-0801-4d35-a3f1-9115c7e5acfd",
+    "subject": "KS014",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-03/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.7f7c7ff1-e952-4db0-97c8-a116c3408ad1.npy",
+        "etag": "\"96f0e9560157c98eb0a96dd33ed55321\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-03/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.8e25ac60-f0d3-4dd2-9079-2b37e15a2e1d.npy",
+        "etag": "\"cb5e81336259030b418943a4d64ef362\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-03/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.f37821bf-1f1e-4222-be86-719b62ca8bc1.npy",
+        "etag": "\"0b4051ebfd6f5c9900212de01b5975dc\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1383,
+    "median_spacing_s": 2.1162681579589844,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 487846,
+    "best": 0.9097610116004944,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "b543e81e-4c8f-415e-82ec-631b177d19d2",
+    "session": "16693458-0801-4d35-a3f1-9115c7e5acfd",
+    "subject": "KS014",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-03/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.0670bfb2-2a37-4028-954c-e58676667b77.npy",
+        "etag": "\"c972fd895b7f7b8be90333a41e7661bf\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-03/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.abacdd11-2ca6-4ea8-aaa0-100af05fcccf.npy",
+        "etag": "\"a602bb52e41a4760698fba8bdab19f31\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-03/001/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.f085e46d-5325-48a9-b697-e096d6ab10e8.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1383,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 487846,
+    "best": 0.9599769115447998,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "9150758e-1390-41d1-b426-96675e60dbea",
+    "session": "e1931de1-cf7b-49af-af33-2ade15e8abe7",
+    "subject": "KS014",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-05/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.17ffc6e9-0b77-4338-a724-e99e7406469c.npy",
+        "etag": "\"2012e7851846ed3cd6384f473989da80\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-05/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.49272d22-304e-41ee-8dfb-b3a9048bbc6f.npy",
+        "etag": "\"c0e218ac18d49c6ff7871972c62623a3\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-05/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.ae9982cc-b7c4-40c9-9b07-b91465cfa82a.npy",
+        "etag": "\"0b4051ebfd6f5c9900212de01b5975dc\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1732,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 611043,
+    "best": 0.9478471279144287,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "fe2d6fc9-b0c4-4256-b427-9c06950da925",
+    "session": "e1931de1-cf7b-49af-af33-2ade15e8abe7",
+    "subject": "KS014",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-05/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.4b13cb57-6201-406b-bf37-d668256448a9.npy",
+        "etag": "\"c6189e2edf029283cdc57f5e16623204\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-05/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.049c78a4-9630-413b-96d8-e7dead8e1fa2.npy",
+        "etag": "\"942459d2a72508a0c4403740740385c8\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-05/001/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.47d59a5d-a11f-4027-94fc-fe5b82a49db5.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1732,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 611043,
+    "best": 0.8917563557624817,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "ea931b15-6214-4b80-8d88-7acbbe071bc0",
+    "session": "b9c205c3-feac-485b-a89d-afc96d9cb280",
+    "subject": "KS014",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-07/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.2045819c-9e90-40f4-8ac7-0f95964eaf18.npy",
+        "etag": "\"3577664f4c376a17983c9786984b5631\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-07/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.7aa8f512-0f8c-4dee-98ff-f89909336553.npy",
+        "etag": "\"52b71cac35604d9cc4198393d2d85ead\""
+      },
+      {
+        "key": "data/cortexlab/Subjects/KS014/2019-12-07/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.22a0298d-b7b8-45ad-8ff8-69abafa18d3e.npy",
+        "etag": "\"0b4051ebfd6f5c9900212de01b5975dc\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1696,
+    "median_spacing_s": 2.116241455078125,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 598335,
+    "best": 0.8615223169326782,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "664de6d9-bba2-424b-b76c-bb61900c015f",
+    "session": "d0c91c3c-8cbb-4929-8657-31f18bffc294",
+    "subject": "ZFM-02370",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.afa07a83-1dd2-4247-90ed-ba8cb8cd41c4.npy",
+        "etag": "\"5b5ed9a7944fc4c666a4e67b1b3ce70a\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.6da827c8-481f-4cd2-b66b-e1f000f817b7.npy",
+        "etag": "\"de818ea30782cc09e69ce8347d0a8f1b\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-27/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.141f2736-217a-41d5-92c3-4b690fef6db4.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2464,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 869439,
+    "best": 0.8535763621330261,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "adcd791c-ead3-4572-a9cb-028bbee1d2e4",
+    "session": "6f6d2c8e-28be-49f4-ae4d-06be2d3148c1",
+    "subject": "ZFM-02370",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-28/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.76d87384-0804-4150-9960-2d1fc3421881.npy",
+        "etag": "\"0e489f8cdeb08e7d69231619acc94b02\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-28/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.00f05250-ae12-454d-ba68-d69cd8146d92.npy",
+        "etag": "\"288e0c3f6761e83f11258514b2328577\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02370/2021-04-28/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.931ecbac-58d9-47ae-a9ac-e83c5e51a87e.npy",
+        "etag": "\"86044e7cb85a412c9a67aeb111bd5e3f\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1993,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 703176,
+    "best": 0.891790509223938,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "3eb6e6e0-8a57-49d6-b7c9-f39d5834e682",
+    "session": "0802ced5-33a3-405e-8336-b65ebc5cb07c",
+    "subject": "ZFM-02373",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.0ef437f9-9123-40cc-8834-8e7357be600d.npy",
+        "etag": "\"3b82315b36fb3e34c1383e25135e0716\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.ba7d51ec-49b2-4350-9388-987f6641701f.npy",
+        "etag": "\"81403db1845970d9a3a63fe0ccf9a09a\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/raw_ephys_data/probe01/_spikeglx_ephysData_g0_t0.imec1.ap.e0fcd9d7-d0c0-4d06-ba77-95cc1d598475.meta",
+        "etag": "\"31caea515cc44d71c429ffb987ce608f\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1842,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 649873,
+    "best": 0.7583357095718384,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "7d999a68-0215-4e45-8e6c-879c6ca2b771",
+    "session": "0802ced5-33a3-405e-8336-b65ebc5cb07c",
+    "subject": "ZFM-02373",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.72ab0a11-8090-4c5d-8870-e923c6b26736.npy",
+        "etag": "\"6ad50c99bdce72d09681c353dd1678ad\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.fa0a9e28-a0ee-4e7b-8b59-d4c4cc9a4a70.npy",
+        "etag": "\"a240f5e44a18d865daafe73d7eb91fec\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZFM-02373/2021-06-23/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec0.ap.92f27803-7510-4cca-a6d3-78756e5ec28a.meta",
+        "etag": "\"05d1518225d0c19c20b3a779fc67ffe7\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1842,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 649873,
+    "best": 0.8308322429656982,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "af1e9dee-8c26-4b2b-ac43-358221048797",
+    "session": "934dd7a4-fbdc-459c-8830-04fe9033bc28",
+    "subject": "ZM_3003",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-27/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.6ab97bda-f356-4d1a-b101-eb2933008b98.npy",
+        "etag": "\"7a5affc2dc98b30869b48c9fb9751413\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-27/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.162ef981-1c8f-4af8-93a6-c16218181e7c.npy",
+        "etag": "\"418905d8931f010c322c067ac1680c64\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-27/001/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.dfe35348-0d4a-4213-94a6-dee3c512c758.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2145,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 756832,
+    "best": 0.9617000222206116,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "7d1a2cb6-f482-4059-b596-53087caac8ec",
+    "session": "fe1fd79f-b051-411f-a0a9-2530a02cc78d",
+    "subject": "ZM_3003",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-28/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.eec9871e-320f-406c-b29b-c9dab4cc9d7d.npy",
+        "etag": "\"ede164fc5ab7db97547cb9a0a3b718bd\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-28/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.01263f5c-84d8-4b60-b0f6-569f8f4395ed.npy",
+        "etag": "\"187d422d8caf95686094b4f6d39f2707\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-28/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.d5995b65-94b9-4976-aecf-330b47dc5eee.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1966,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 693645,
+    "best": 0.9100745320320129,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "bf99284f-dc34-4652-baf1-ffaa1cc7fb05",
+    "session": "fe1fd79f-b051-411f-a0a9-2530a02cc78d",
+    "subject": "ZM_3003",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-28/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.68aeb978-efd4-486f-9972-c0340f5ce507.npy",
+        "etag": "\"8d6a700c395eb537f697638a90c77bc9\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-28/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.a7d5da98-1ab4-4669-b34e-6e0a0ffb2d3c.npy",
+        "etag": "\"fc8473d181ff75df116d3c775139569f\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-28/001/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.bfd95402-fcb1-430a-90d7-945f181341bf.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 1966,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 693645,
+    "best": 0.983666181564331,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "0fcb5f66-4d56-4247-8413-aef51e484e67",
+    "session": "09394481-8dd2-4d5c-9327-f2753ede92d7",
+    "subject": "ibl_witten_26",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-30/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.e2a9e908-f260-420e-9b9c-007a248e3e8f.npy",
+        "etag": "\"a7dc18d8cf71ebb2b32a420d125cdf01\""
+      },
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-30/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.f4115111-442b-4911-b83e-10a418b56ba3.npy",
+        "etag": "\"b067a8964b0753d367d1ab88bcc8561b\""
+      },
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-30/001/raw_ephys_data/probe00/_spikeglx_ephysData_g1_t0.imec.ap.e777f5b3-b02e-4353-a851-8f96807813d9.meta",
+        "etag": "\"15c96be2140151c2d5131e745fa709c7\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2668,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 941451,
+    "best": 0.9005352854728699,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "da57bb3a-b0f2-465d-a5fc-cc84341450b0",
+    "session": "09394481-8dd2-4d5c-9327-f2753ede92d7",
+    "subject": "ibl_witten_26",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-30/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.45507c39-e261-4501-9e67-623f858407bb.npy",
+        "etag": "\"6630f606418b19cccfb75a82d1d60c8a\""
+      },
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-30/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.ab1520b2-d526-4f6f-b3a3-b2959f41314d.npy",
+        "etag": "\"1e02c5e821153818105412e4d0e981e5\""
+      },
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-30/001/raw_ephys_data/probe01/_spikeglx_ephysData_g1_t0.imec.ap.2313c619-e0d9-466a-b9a1-3f10c8bc2d99.meta",
+        "etag": "\"eb34274ab9c5c32fc1eb3db49260e700\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2665,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 940392,
+    "best": 0.8178884983062744,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "176b4fe3-f570-4d9f-9e25-a5d218f75c8b",
+    "session": "dc21e80d-97d7-44ca-a729-a8e3f9b14305",
+    "subject": "ibl_witten_26",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-31/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.03aabc79-7f4b-4500-9785-adf31ba1c6f5.npy",
+        "etag": "\"490049f965ea10306ac34339be4e6444\""
+      },
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-31/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.9e3bc6ed-3a22-4b05-9831-2ad721d75976.npy",
+        "etag": "\"af609cb980cb5087b8853f25886a3c14\""
+      },
+      {
+        "key": "data/wittenlab/Subjects/ibl_witten_26/2021-01-31/001/raw_ephys_data/probe00/_spikeglx_ephysData_g0_t0.imec.ap.51551883-4067-4721-92d9-718a692b6200.meta",
+        "etag": "\"0a30372a6e05cd926f0afb2f89684c43\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 3066,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 1081945,
+    "best": 0.8619946837425232,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "697d9e03-edc6-430a-ae76-94628c510161",
+    "session": "28338153-4113-485b-835b-91cb96d984f2",
+    "subject": "NR_0028",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "bef05a5c-68c3-4513-87c7-b3151c88da8e",
+    "session": "f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad",
+    "subject": "NR_0024",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "81ef1ec7-dbcc-410f-9bff-b21a62a909fd",
+    "session": "29a6def1-fc5c-4eea-ac48-47e9b053dcb5",
+    "subject": "NR_0028",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "81f35c52-f7bb-4342-8f91-1837a068c045",
+    "session": "8c025071-c4f3-426c-9aed-f149e8f75b7b",
+    "subject": "NYU-65",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.16f7b270-9b92-4f08-9cbb-39589cba7f2e.npy",
+        "etag": "\"7e2b0d730056c09f662f90ab2e32faf0\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.be0fa6d0-358e-43c5-8327-43b15ceb09c8.npy",
+        "etag": "\"d8e108ac7aff7f7cccde2b33209b5a18\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.ba36afe1-997c-4bd0-b968-0427ec6de509.npy",
+        "etag": "\"1cab8c290af14dab95c6017db08596e6\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 3456,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 1219615,
+    "best": 0.8546690940856934,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "93a76e52-fed0-494f-8852-2b978f56a8e7",
+    "session": "8c025071-c4f3-426c-9aed-f149e8f75b7b",
+    "subject": "NYU-65",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.306017b0-5f16-4fd5-af6e-f667672f39cc.npy",
+        "etag": "\"da78e971dd783c02934170f493310c88\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.57c19f1f-27d2-4be2-b2a5-3ba74d23631a.npy",
+        "etag": "\"66c0f2ceb8590ae38ce833cc36812a44\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-65/2022-09-15/001/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.9364e2ba-365a-4850-b123-05eabc0ca1e0.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 3456,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 1219615,
+    "best": 0.7788688540458679,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "0b877123-0902-4432-b789-c4c6cc681df4",
+    "session": "934dd7a4-fbdc-459c-8830-04fe9033bc28",
+    "subject": "ZM_3003",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-27/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.1cbd56ef-0eb8-4dc8-a782-79f2d1b7d9b6.npy",
+        "etag": "\"e94f0ca97f70dc4f52f3ecdba521bdd4\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-27/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.031f9228-8d70-49b8-ab28-693ee41a8538.npy",
+        "etag": "\"74f6f2baa8ab804a15977b6cd7c98ffc\""
+      },
+      {
+        "key": "data/mainenlab/Subjects/ZM_3003/2020-07-27/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.7e697fe6-526a-4b9f-9fbb-802121bc6dd1.npy",
+        "etag": "\"7c22e7563c2ffe8674630974592ccd46\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2145,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 756832,
+    "best": 0.9371097087860107,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "00c425fd-ec3e-4cd2-b8af-c0bc0c4bdd44",
+    "session": "2d9bfc10-59fb-424a-b699-7c42f86c7871",
+    "subject": "NR_0024",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "298e2a70-9801-45f0-b91c-d6bb9718427e",
+    "session": "5ec72172-3901-4771-8777-6e9490ca51fc",
+    "subject": "NYU-30",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-22/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.eece0dc3-9142-4373-b6cc-63768f4800d2.npy",
+        "etag": "\"ac0c2eb5936e696890a4f40dd324a48c\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-22/001/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.c1dea2d2-58b7-44f2-8302-8c6db058122e.npy",
+        "etag": "\"c80be4e6d2f71e062fa3110f60e3b6fd\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-22/001/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.e3ad57db-85b6-4ccc-8534-3f7e6bab7c12.npy",
+        "etag": "\"e5efbabd1a8b79b32d511c44b3bc1ff1\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2852,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 1006403,
+    "best": 0.7955595850944519,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "cc72fdb7-92e8-47e6-9cea-94f27c0da2d8",
+    "session": "c958919c-2e75-435d-845d-5b62190b520e",
+    "subject": "NR_0028",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "27109779-1b15-4d74-893f-08216d231307",
+    "session": "7cc74598-9c1b-436b-84fa-0bf89f31adf6",
+    "subject": "NR_0024",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "9dff5593-e781-41a3-a6f9-20d06085e4f8",
+    "session": "5ec72172-3901-4771-8777-6e9490ca51fc",
+    "subject": "NYU-30",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-22/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.rms.772ee522-d354-41ad-924e-226e33291da1.npy",
+        "etag": "\"5bb9c9281f37ae0f76d0ac5673e7cd6d\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-22/001/raw_ephys_data/probe01/_iblqc_ephysTimeRmsAP.timestamps.bcb5b4a2-0af1-407d-9027-c3c1b5fc4d75.npy",
+        "etag": "\"01f63761f4496f81b31c21f8bf150487\""
+      },
+      {
+        "key": "data/angelakilab/Subjects/NYU-30/2020-10-22/001/raw_ephys_data/probe01/_iblqc_ephysChannels.labels.3c9fd35d-7e85-4635-ad96-8f976dcad5e2.npy",
+        "etag": "\"aaea0e7ca8ef111b41b3de46dd489a2c\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 2852,
+    "median_spacing_s": 2.1162109375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 1006403,
+    "best": 0.8771944046020508,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "cc701ed3-84b6-4b8e-8390-2e3f54414b19",
+    "session": "3bcb81b4-d9ca-4fc9-a1cd-353a966239ca",
+    "subject": "NR_0024",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "d004f105-9886-4b83-a59a-f9173131a383",
+    "session": "3bcb81b4-d9ca-4fc9-a1cd-353a966239ca",
+    "subject": "NR_0024",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "478de1ce-d7e7-4221-9365-2abdc6e88fb6",
+    "session": "5c0c560e-9e1f-45e9-b66e-e4ee7855be84",
+    "subject": "NR_0028",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "c5fd185f-1c5a-4aad-9795-43c4ccf8ea94",
+    "session": "810b1e07-009e-4ebe-930a-915e4cd8ece4",
+    "subject": "CSHL053",
+    "status": "screened",
+    "sources": [
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-02-02/002/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.rms.bc7568f4-a740-430a-995f-5e1afd382540.npy",
+        "etag": "\"0ba6d51193f08fd811cc8d671759bb09\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-02-02/002/raw_ephys_data/probe00/_iblqc_ephysTimeRmsAP.timestamps.5f42d573-b85a-41d6-9cb8-83ae42805860.npy",
+        "etag": "\"ba7c73d2e4c4cedff919bf84daa71078\""
+      },
+      {
+        "key": "data/churchlandlab/Subjects/CSHL053/2020-02-02/002/raw_ephys_data/probe00/_iblqc_ephysChannels.labels.cae7c43e-9e4c-455e-993a-0a660d81c681.npy",
+        "etag": "\"902cac2454f0937bd13a4e4a0609244e\""
+      }
+    ],
+    "n_sites": 384,
+    "n_windows": 914,
+    "median_spacing_s": 4.36907958984375,
+    "n_unusable_baselines": 0,
+    "admissible_site_time_pairs": 322289,
+    "best": 0.788974404335022,
+    "candidates": [],
+    "clock_available": true
+  },
+  {
+    "probe": "f0c390da-d8e3-4b5f-8df7-bd2f153ed01b",
+    "session": "f56194bc-8215-4ae8-bc6a-89781ad8e050",
+    "subject": "NR_0028",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "e5bd461c-a713-4b3c-b165-a132a711e59d",
+    "session": "f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad",
+    "subject": "NR_0024",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "18d316bf-d322-4c5c-814e-a58147f7bf5f",
+    "session": "f56194bc-8215-4ae8-bc6a-89781ad8e050",
+    "subject": "NR_0028",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "bf827e50-eed3-4984-908e-c48ffbeae7b5",
+    "session": "7cc74598-9c1b-436b-84fa-0bf89f31adf6",
+    "subject": "NR_0024",
+    "status": "missing AP RMS"
+  },
+  {
+    "probe": "d5e5311c-8beb-4f8f-b798-3e9bfa6bcdd8",
+    "session": "5c0c560e-9e1f-45e9-b66e-e4ee7855be84",
+    "subject": "NR_0028",
+    "status": "missing AP RMS"
+  }
+]
