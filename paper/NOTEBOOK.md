@@ -152,6 +152,13 @@ For comparison, the released all-session model has val PER 0.101 across all 45 s
 - Session PER rises with days since calibration (Spearman 0.91, p = 6e-11).
 - The jump between day 100 (0.29) and day 107 (0.53) happens across a one-week gap.
 - **Independent reproduction:** the same checkpoint run locally on CPU (`lexcheck.py`) gives identical edit counts on all 1,426 sentences.
+- **Independent re-implementation** (`verify_frozen.py`):
+  - the official `GRUDecoder.forward(x, day_idx)`, not `model_io`'s re-implementation;
+  - raw h5py reads;
+  - `torch.unique_consecutive` greedy decoding;
+  - a separately written Levenshtein distance.
+
+  It gives calibration PER 0.1077 and deployment PER 0.5748, identical edits on **1,426/1,426** sentences. This also validates `model_io.forward`, which every adaptation arm uses.
 
 **E10 · Confidence-based risk control breaks under drift.** tau is set from calibration-period val so that admitted sentences have PER ≤ 0.10. That admits 94% of calibration val at PER 0.099. On deployment it admits 32% at PER **0.410**. By period:
 

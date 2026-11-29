@@ -1,6 +1,33 @@
 # Vision Neuro — continuation handoff
 
-## Latest update · Claude session, 28 November 2026
+## Latest update · 29 November 2026: human speech BCI paper (`paper/`)
+
+**Read first:** [plan](paper/PLAN.md), [lab notebook](paper/NOTEBOOK.md) (E0–E13), [T15 protocol](paper/chrono_protocol.md) with [amendments](paper/chrono_amendments.md), [H2 protocol](paper/h2_protocol.md), [prior art and patents](paper/landscape.md).
+
+**Question.** Can an intracortical speech BCI keep itself calibrated from the patient's everyday attempts, with a guarantee it does no harm, and ask for a short recalibration only when it must?
+
+**Data.** T15 (Card et al. NEJM 2024, Dryad CC0): 45 sessions over 611 days. Every file is SHA-verified (`paper/t15_hdf5.sha256`).
+
+**Done:**
+- **Chronological decoder.** The official GRU was trained on sessions 0–14 only (days 0–65), on Colab and then Kaggle. Val PER 0.107; checkpoint sha ffb61f3b, local copy at `data/t15_chrono/model/`.
+- **Frozen through day 611.** PER rises from 0.108 to **0.575**.
+  - Reproduced sentence-for-sentence locally.
+  - Confirmed by an independent re-implementation (`paper/verify_frozen.py`, 1,426/1,426).
+- **Confidence under drift.** The calibration-tuned confidence threshold admits 41% error against a 10% target.
+- **Other label-free signals.** No per-sentence signal (entropy, CMU lexicality, emission rate) finds clean pseudo-labels after about 50% error.
+- **Session monitor.** Session-level entropy flags 22 of 24 bad sessions with no false alarms.
+
+**Pending on Kaggle.** Kaggle is shared with the user's other projects; run one job at a time and push with a retry loop.
+1. **`srijeetbanerjee/t15-chrono-experiments`.** Arms naive, selfcal, selflex (exploratory, A1), supervised and sup20, run concurrently on 2×T4.
+   - Outputs: `selfcal_<arm>.csv`, one row per session (frozen, before, after, admitted pseudo-label error, gate stats).
+   - The first try crashed: cuDNN needs train mode for RNN backward. That is fixed and verified.
+2. **`srijeetbanerjee/h2-chrono-replication`** (`paper/kaggle/kernel_h2`), the confirmatory replication on T5 handwriting.
+   - It downloads and hash-checks DANDI 000950, trains 2 capacities, selects on calibration val only, then runs frozen plus 4 arms.
+   - Smoke-tested locally on CPU.
+
+**Rules kept.** Real data only. Protocols are hash-locked before each confirmatory run, with deviations recorded as amendments. Official test splits are unused. Nothing is pushed to the public GitHub without the user's OK.
+
+## Earlier update · Claude session, 28 November 2026
 
 **Read first:** [project review and rating](research/claude-review.md) · [decoder-trust results](trust/results.md) · [protocol](trust/protocol.md) · [amendment](trust/amendments.md) · [prior work and datasets](trust/prior-work.md) · viewer page `ibl/viewer/trust.html`.
 
