@@ -31,3 +31,13 @@
 **Before any result.** This amendment and the code (`selfcal.py`, `kaggle/build_experiments.py`) are hashed below before the job is pushed.
 
 **A2 deviation, found after the results (E15).** `ask20` was specified as selflex plus asking. In the code the lexicon filter tested `method == 'selflex'` only, so ask20 ran as **selfcal plus asking**. It is reported as run. The code is fixed for future runs. ask20 asked on 21 of 24 headline sessions, so the label-free part affected only 3 of them.
+
+## A3 — 2026-11-29: label-budget study (exploratory, declared before running)
+
+**What was seen.** E15: labelled updates work and build on each other; label-free maintenance does not. The open clinical question is how many labelled sentences are needed, and how often.
+
+**Design.** Arms `budK_everyM`, with K ∈ {5, 10, 20, 40} true labels on every M-th deployment session, M ∈ {1, 2, 4}, counting from session 15. On the other sessions there is no update and the decoder carries forward unchanged. All arms, plus `supervised`, use the A2 recipe unchanged (lr_map 1e-3, 10 epochs, lr_gru 1e-5); there is no further tuning. Headline: sessions 18–44, as in A2.
+
+**Reported.** For each arm: pooled PER, gap recovered relative to supervised, sessions harmed, and labels used. The result is a PER-versus-label-budget curve. `bud20_every1` is the same procedure as `sup20` and must reproduce E15's sup20 (0.459) up to GPU nondeterminism; that is a built-in replication check.
+
+**Status.** Exploratory: the grid was chosen after E15. It will run only after the H2 job finishes (one Kaggle slot at a time).

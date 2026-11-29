@@ -22,7 +22,10 @@ sessions: PER ~ mean emitted entropy, as in monitor.py) it requests 20 labelled 
 Environment overrides (amendment A2): SELFCAL_CFG (JSON dict merged into CFG), SELFCAL_MAXSESS (score only the first
 N deployment sessions, for recipe tuning), SELFCAL_TAG (suffix for the output file).
 
-Usage: python -I paper/selfcal.py <checkpoint_dir> <method: selfcal|selflex|naive|supervised|sup20|ask20> [device] [alpha]
+Label-budget arms (amendment A3, exploratory): 'budK_everyM' uses K true labels on every M-th deployment session
+(counting from the first) and makes no update on the others, so the decoder carries forward unchanged.
+
+Usage: python -I paper/selfcal.py <checkpoint_dir> <method: selfcal|selflex|naive|supervised|sup20|ask20|budK_everyM> [device] [alpha]
 Writes paper/selfcal_<method>.csv with one row per deployment session.
 """
 import copy, csv, sys, time
@@ -157,7 +160,11 @@ if __name__ == '__main__':
             hyp, ent = decode(dec, xu, W, b)
             pred = float(mon_a * ent.mean() + mon_b)                        # label-free monitor (current model)
             asked = int(method == 'ask20' and pred > ASK_PER)
-            if method in ('supervised', 'sup20') or asked:                                  # reference arms: true labels
+            if method.startswith('bud'):                                    # label budget: K labels every M sessions
+                K, M = (int(v) for v in method[3:].split('_every'))
+                asked = int((j - N_CAL) % M == 0)
+                adm = np.flatnonzero(half)[:K] if asked else np.array([], int); targets = [t['phonemes'] for t in unl]
+            elif method in ('supervised', 'sup20') or asked:                                # reference arms: true labels
                 adm = np.flatnonzero(half)[:N_SUP_FEW if method in ('sup20', 'ask20') else None]; targets = [t['phonemes'] for t in unl]
             else:
                 ok = np.ones(len(xu), bool) if method == 'naive' else ent <= tau

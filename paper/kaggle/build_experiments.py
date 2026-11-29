@@ -14,7 +14,9 @@ PAPER = HERE.parent
 train_kernel = sys.argv[1]
 ARMS = sys.argv[2].split(',') if len(sys.argv) > 2 else ['frozen', 'naive', 'selfcal', 'selflex', 'supervised', 'sup20']
 # amendment A2 grid; pass 'notune' as the third argument to use selfcal.py's built-in CFG
-TUNE = None if len(sys.argv) > 3 and sys.argv[3] == 'notune' else dict(
+# or a JSON recipe (e.g. '{"lr_map":1e-3,"epochs":10,"lr_gru":1e-5}') to apply that recipe without tuning
+FIXED = json.loads(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].startswith('{') else {}
+TUNE = None if len(sys.argv) > 3 and (sys.argv[3] == 'notune' or FIXED) else dict(
     lr_map=[3e-4, 1e-3, 3e-3], epochs=[3, 10, 30], lr_gru=[1e-5, 1e-4], sessions=3)
 FILES = ['t15.py', 'model_io.py', 'chrono_eval.py', 'selfcal.py', 'lexcheck.py']
 blobs = {f: base64.b64encode((PAPER / f).read_bytes()).decode() for f in FILES}
@@ -95,7 +97,7 @@ def run_queue(jobs):
     return done
 
 
-cfg = {}
+cfg = __FIXED__
 TUNE = __TUNE__
 if TUNE:                    # amendment A2: choose the update recipe with supervised labels on sessions 15-17 only
     grid = [dict(lr_map=a, epochs=e, lr_gru=g) for a in TUNE["lr_map"] for e in TUNE["epochs"] for g in TUNE["lr_gru"]]
@@ -122,7 +124,7 @@ info["hours"] = (time.time() - t0) / 3600
 json.dump(info, open("/kaggle/working/vn/paper/experiments_run_info.json", "w"), indent=1)
 print(json.dumps(info, indent=1))
 '''
-script = script.replace('__TUNE__', json.dumps(TUNE)).replace('__ARMS__', json.dumps(ARMS)).replace('__BLOBS__', json.dumps(blobs)).replace('__MANIFEST__', MANIFEST).replace('__CMUURL__', CMU_URL).replace('__CMUSHA__', CMU_SHA)
+script = script.replace('__FIXED__', json.dumps(FIXED)).replace('__TUNE__', json.dumps(TUNE)).replace('__ARMS__', json.dumps(ARMS)).replace('__BLOBS__', json.dumps(blobs)).replace('__MANIFEST__', MANIFEST).replace('__CMUURL__', CMU_URL).replace('__CMUSHA__', CMU_SHA)
 out = HERE / 'kernel_experiments'
 out.mkdir(exist_ok=True)
 (out / 't15_experiments.py').write_text(script)

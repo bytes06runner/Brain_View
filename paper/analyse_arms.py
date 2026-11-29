@@ -20,6 +20,8 @@ FROZEN = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().pa
 PREFIX = sys.argv[3] if len(sys.argv) > 3 else ''
 TAG = sys.argv[4] if len(sys.argv) > 4 else ''
 ARMS = ['naive', 'selfcal', 'selflex', 'ask20', 'sup20', 'supervised']
+ARMS += sorted({p.stem[len(PREFIX) + 8:-len(TAG) or None] for p in D.glob(f'{PREFIX}selfcal_bud*{TAG}.csv')},
+               key=lambda a: tuple(int(v) for v in a[3:].split('_every')))       # label-budget arms (A3)
 import os
 SKIP = int(os.environ.get('SKIP', 0))
 HARM = 0.02
