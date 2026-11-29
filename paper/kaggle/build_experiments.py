@@ -2,8 +2,9 @@
 
 Inputs: the training job's output (kernel source) and the T15 data mirror. Runs, in order:
   chrono_eval.py (frozen decoder over sessions 15-44), then selfcal.py arms: naive, selfcal, supervised.
-Usage: python build_experiments.py <training_kernel_slug> [comma-separated arms: frozen,naive,selfcal,selflex,supervised,sup20]
-Arms run concurrently, spread over the visible GPUs; each writes log_<arm>.txt as it goes.
+Usage: python build_experiments.py <training_kernel_slug> [comma-separated arms: frozen,naive,selfcal,selflex,supervised,sup20,ask20] [notune]
+With tuning (default, amendment A2) the update recipe is first chosen on deployment sessions 15-17 with supervised labels.
+Jobs run at most two per GPU; each writes log_<name>.txt as it goes.
 """
 import base64, json, sys
 from pathlib import Path
@@ -12,6 +13,9 @@ HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
 train_kernel = sys.argv[1]
 ARMS = sys.argv[2].split(',') if len(sys.argv) > 2 else ['frozen', 'naive', 'selfcal', 'selflex', 'supervised', 'sup20']
+# amendment A2 grid; pass 'notune' as the third argument to use selfcal.py's built-in CFG
+TUNE = None if len(sys.argv) > 3 and sys.argv[3] == 'notune' else dict(
+    lr_map=[3e-4, 1e-3, 3e-3], epochs=[3, 10, 30], lr_gru=[1e-5, 1e-4], sessions=3)
 FILES = ['t15.py', 'model_io.py', 'chrono_eval.py', 'selfcal.py', 'lexcheck.py']
 blobs = {f: base64.b64encode((PAPER / f).read_bytes()).decode() for f in FILES}
 MANIFEST = (PAPER / 't15_hdf5.sha256').read_text().strip()
@@ -65,28 +69,60 @@ assert hashlib.sha256(cmu).hexdigest() == CMU_SHA, "CMU dictionary hash mismatch
 open("/kaggle/temp/cmudict.dict", "wb").write(cmu)
 env = dict(os.environ, T15_DATA=os.path.dirname(root), NEJM_REPO="/kaggle/temp/repo", OMP_NUM_THREADS="1",
            CMUDICT="/kaggle/temp/cmudict.dict")
-torch_gpus = len([g for g in info["gpu"].splitlines() if g.strip()])
+torch_gpus = max(1, len([g for g in info["gpu"].splitlines() if g.strip()]))
+P = "/kaggle/working/vn/paper"
+PER_GPU = 2                                         # three concurrent arms on one T4 ran out of memory (E14)
+
+
+def run_queue(jobs):
+    """jobs: list of (name, argv, extra_env). Runs at most PER_GPU per GPU; returns {name: exit code}."""
+    pending, running, done = list(jobs), {}, {}
+    while pending or running:
+        for slot in range(torch_gpus * PER_GPU):
+            if slot not in running and pending:
+                name, argv, extra = pending.pop(0)
+                dev = "cuda:%d" % (slot % torch_gpus)
+                log = open(f"{P}/log_{name}.txt", "w")
+                running[slot] = (name, subprocess.Popen([sys.executable, "-I", "-W", "ignore"] + argv + [dev],
+                                 env=dict(env, **extra), stdout=log, stderr=subprocess.STDOUT, text=True), time.time())
+                print("started", name, "on", dev, flush=True)
+        time.sleep(10)
+        for slot, (name, p, t) in list(running.items()):
+            if p.poll() is not None:
+                done[name] = p.returncode; del running[slot]
+                print(name, "exit", p.returncode, f"{(time.time()-t)/60:.1f} min", flush=True)
+                if p.returncode: print(open(f"{P}/log_{name}.txt").read()[-3000:], flush=True)
+    return done
+
+
+cfg = {}
+TUNE = __TUNE__
+if TUNE:                    # amendment A2: choose the update recipe with supervised labels on sessions 15-17 only
+    grid = [dict(lr_map=a, epochs=e, lr_gru=g) for a in TUNE["lr_map"] for e in TUNE["epochs"] for g in TUNE["lr_gru"]]
+    jobs = [(f"tune{i}", [f"{P}/selfcal.py", ck, "supervised"],
+             dict(SELFCAL_CFG=json.dumps(c), SELFCAL_MAXSESS=str(TUNE["sessions"]), SELFCAL_TAG=f"_tune{i}")) for i, c in enumerate(grid)]
+    info["tune_exit"] = run_queue(jobs)
+    import csv
+    scores = []
+    for i, c in enumerate(grid):
+        f = f"{P}/selfcal_supervised_tune{i}.csv"
+        rows = list(csv.DictReader(open(f))) if os.path.exists(f) else []
+        if len(rows) == TUNE["sessions"]:
+            scores.append((sum(float(r["per_after"]) for r in rows) / len(rows), c["epochs"], c["lr_map"], c["lr_gru"], i))
+    scores.sort()
+    info["tune"] = [dict(mean_per=m, **grid[i]) for m, _, _, _, i in scores]
+    cfg = grid[scores[0][-1]]
+    print("tuning (mean supervised val PER, sessions 15-17):", info["tune"][:6], "-> chosen", cfg, flush=True)
+info["cfg"] = cfg
 ARMS = __ARMS__
-devs = ["cuda:%d" % (i % max(1, torch_gpus)) for i in range(len(ARMS))]
-procs = []
-for arm, dev in zip(ARMS, devs):
-    r = ["chrono_eval.py", ck, dev] if arm == "frozen" else ["selfcal.py", ck, arm, dev]
-    log = open(f"/kaggle/working/vn/paper/log_{arm}.txt", "w")
-    p = subprocess.Popen([sys.executable, "-I", "-W", "ignore", f"/kaggle/working/vn/paper/{r[0]}"] + r[1:], env=env,
-                         stdout=log, stderr=subprocess.STDOUT, text=True)
-    procs.append((arm, dev, p, time.time()))
-    print("started", arm, "on", dev, flush=True)
-info["runs"] = []
-for arm, dev, p, t in procs:
-    p.wait()
-    print(arm, dev, "exit", p.returncode, f"{(time.time()-t)/60:.1f} min", flush=True)
-    print(open(f"/kaggle/working/vn/paper/log_{arm}.txt").read()[-6000:], flush=True)
-    info["runs"].append(dict(arm=arm, device=dev, exit=p.returncode, minutes=(time.time() - t) / 60))
+jobs = [(arm, [f"{P}/chrono_eval.py", ck] if arm == "frozen" else [f"{P}/selfcal.py", ck, arm], dict(SELFCAL_CFG=json.dumps(cfg)))
+        for arm in ARMS]
+info["arms_exit"] = run_queue(jobs)
 info["hours"] = (time.time() - t0) / 3600
 json.dump(info, open("/kaggle/working/vn/paper/experiments_run_info.json", "w"), indent=1)
 print(json.dumps(info, indent=1))
 '''
-script = script.replace('__ARMS__', json.dumps(ARMS)).replace('__BLOBS__', json.dumps(blobs)).replace('__MANIFEST__', MANIFEST).replace('__CMUURL__', CMU_URL).replace('__CMUSHA__', CMU_SHA)
+script = script.replace('__TUNE__', json.dumps(TUNE)).replace('__ARMS__', json.dumps(ARMS)).replace('__BLOBS__', json.dumps(blobs)).replace('__MANIFEST__', MANIFEST).replace('__CMUURL__', CMU_URL).replace('__CMUSHA__', CMU_SHA)
 out = HERE / 'kernel_experiments'
 out.mkdir(exist_ok=True)
 (out / 't15_experiments.py').write_text(script)

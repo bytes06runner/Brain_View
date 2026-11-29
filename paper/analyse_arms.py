@@ -5,7 +5,8 @@ session's reference length so session PERs can be pooled by phonemes. Reports, p
 fraction of the frozen->supervised gap recovered, sessions where the arm is worse than frozen by > HARM (the
 protocol's do-no-harm margin), the worst such session, gate acceptance and the true PER of admitted pseudo-labels.
 Also checks that every arm's per_frozen column reproduces the frozen file (same model, same sessions).
-Usage: .venv/bin/python -I paper/analyse_arms.py <dir> [frozen_csv] [prefix]
+Usage: .venv/bin/python -I paper/analyse_arms.py <dir> [frozen_csv] [prefix] [tag]
+Set SKIP=3 to drop the first three deployment sessions (amendment A2: they were used to tune the update recipe).
 Writes <dir>/arms_summary.csv.
 """
 import csv, sys
@@ -17,19 +18,22 @@ import numpy as np
 D = Path(sys.argv[1])
 FROZEN = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent / 'chrono_frozen.csv'
 PREFIX = sys.argv[3] if len(sys.argv) > 3 else ''
-ARMS = ['naive', 'selfcal', 'selflex', 'sup20', 'supervised']
+TAG = sys.argv[4] if len(sys.argv) > 4 else ''
+ARMS = ['naive', 'selfcal', 'selflex', 'ask20', 'sup20', 'supervised']
+import os
+SKIP = int(os.environ.get('SKIP', 0))
 HARM = 0.02
 BANDS = [(0, 100), (100, 200), (200, 400), (400, 10_000)]
 
 edits, nref, day = defaultdict(int), defaultdict(int), {}
 for r in csv.DictReader(open(FROZEN)):
-    if r['period'] == 'deployment':
+    if r['period'] == 'deployment' and int(r['idx']) >= 15 + SKIP:
         edits[r['session']] += int(r['edits']); nref[r['session']] += int(r['n_ref']); day[r['session']] = int(r['day'])
 frozen = {s: edits[s] / nref[s] for s in nref}
 
 runs = {}
 for arm in ARMS:
-    p = D / f'{PREFIX}selfcal_{arm}.csv'
+    p = D / f'{PREFIX}selfcal_{arm}{TAG}.csv'
     if p.exists() and p.stat().st_size:
         rows = list(csv.DictReader(open(p)))
         if rows:
@@ -58,7 +62,8 @@ for arm, R in runs.items():
     adm = [float(R[s]['admitted_true_per']) for s in ss if R[s]['admitted_true_per'] not in ('', 'nan')]
     row = dict(arm=arm, sessions=len(ss), frozen_check_maxdiff=round(mism, 4), per_frozen=round(f_p, 4), per_arm=round(a_p, 4),
                gap_recovered=round(gap, 3), harmed=len(harmed), worst_session=worst, worst_delta=round(delta[worst], 4),
-               accepted=sum(int(R[s]['accepted']) for s in ss), admitted_pl_per=round(float(np.mean(adm)), 4) if adm else '')
+               accepted=sum(int(R[s]['accepted']) for s in ss), asked=sum(int(R[s].get('asked') or 0) for s in ss),
+               admitted_pl_per=round(float(np.mean(adm)), 4) if adm else '')
     for lo, hi in BANDS:
         b = [s for s in ss if lo <= day[s] < hi]
         row[f'per_d{lo}_{hi}'] = round(pooled({s: after[s] for s in b}), 4) if b else ''

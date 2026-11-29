@@ -15,9 +15,14 @@ For each deployment session j, in date order, using only information available a
 Reference arms: 'frozen' (no updates), 'supervised' (same update with the session's true train labels) and
 'sup20' (only 20 labelled sentences per session: a brief clinical recalibration). 'naive' admits every
 pseudo-label with no gate. 'selflex' additionally requires every decoded word to be a real pronunciation in the
-CMU dictionary (decoder-independent evidence; see lexcheck.py).
+CMU dictionary (decoder-independent evidence; see lexcheck.py). 'ask20' (exploratory, amendment A2) runs selflex,
+but when the label-free session monitor fires (predicted PER > ASK_PER from a line fitted on calibration-period
+sessions: PER ~ mean emitted entropy, as in monitor.py) it requests 20 labelled sentences for that session instead.
 
-Usage: python -I paper/selfcal.py <checkpoint_dir> <method: selfcal|selflex|naive|supervised|sup20> [device] [alpha]
+Environment overrides (amendment A2): SELFCAL_CFG (JSON dict merged into CFG), SELFCAL_MAXSESS (score only the first
+N deployment sessions, for recipe tuning), SELFCAL_TAG (suffix for the output file).
+
+Usage: python -I paper/selfcal.py <checkpoint_dir> <method: selfcal|selflex|naive|supervised|sup20|ask20> [device] [alpha]
 Writes paper/selfcal_<method>.csv with one row per deployment session.
 """
 import copy, csv, sys, time
@@ -33,8 +38,11 @@ import os
 TASK = os.environ.get('TASK', 't15')
 N_CAL = int(os.environ.get('N_CAL', 15))
 N_SUP_FEW = 20
-GATED = ('selfcal', 'selflex')
+GATED = ('selfcal', 'selflex', 'ask20')
+ASK_PER = 0.2
 CFG = dict(alpha=0.10, lr_map=3e-4, lr_gru=1e-5, epochs=3, anchor=1.0, bs=16, kappa=0.85, update_gru=True)
+import json
+CFG.update(json.loads(os.environ.get('SELFCAL_CFG', '{}')))
 
 
 def decode(dec, xs, W, b):
@@ -48,16 +56,18 @@ def per(hyps, refs):
 
 def calibrate_tau(dec, alpha):
     """Largest entropy threshold whose admitted calibration-period val sentences have PER <= alpha."""
-    ents, errs, lens = [], [], []
+    ents, errs, lens, sess = [], [], [], []
     for i, s in enumerate(dec.sessions):
         val = [t for t in t15.load(s, 'val') if 'phonemes' in t]
         if not val:
             continue
         h, e = decode(dec, [dec.smooth(t['x']) for t in val], dec.W[i], dec.B[i])
-        ents += list(e); errs += [t15.edit_distance(a, t['phonemes']) for a, t in zip(h, val)]; lens += [len(t['phonemes']) for t in val]
+        ee = [t15.edit_distance(a, t['phonemes']) for a, t in zip(h, val)]; ll = [len(t['phonemes']) for t in val]
+        ents += list(e); errs += ee; lens += ll; sess.append((float(np.mean(e)), sum(ee) / sum(ll)))
     order = np.argsort(ents); ents, errs, lens = np.array(ents)[order], np.array(errs)[order], np.array(lens)[order]
     cum = np.cumsum(errs) / np.cumsum(lens)
     ok = np.flatnonzero(cum <= alpha)
+    calibrate_tau.monitor = np.polyfit([m for m, _ in sess], [p for _, p in sess], 1)   # PER ~ a * entropy + b
     return float(ents[ok[-1]]) if len(ok) else float(ents[0]), float(len(ok) / len(ents))
 
 
@@ -120,16 +130,20 @@ if __name__ == '__main__':
         dec.sessions = dec.sessions[:2]; ALL = ALL[:N_CAL + 2]
     else:
         assert dec.sessions == ALL[:N_CAL], 'checkpoint must be the chronological (calibration-period) model'
-    prons = lexcheck.lexicon() if method == 'selflex' else None
+    prons = lexcheck.lexicon() if method in ('selflex', 'ask20') else None
     tau, coverage = calibrate_tau(dec, cfg['alpha'])
-    print(f'tau={tau:.4f} (admits {coverage:.0%} of calibration-period val at PER<={cfg["alpha"]})', flush=True)
+    print(f'tau={tau:.4f} (admits {coverage:.0%} of calibration-period val at PER<={cfg["alpha"]}); cfg={cfg}', flush=True)
+    mon_a, mon_b = calibrate_tau.monitor
+    MAXS = int(os.environ.get('SELFCAL_MAXSESS', 10 ** 6))
+    TAG = os.environ.get('SELFCAL_TAG', '')
     W, b = dec.W[N_CAL - 1].clone(), dec.B[N_CAL - 1].clone()
-    out = ROOT / f'paper/{"" if TASK == "t15" else TASK + "_"}selfcal_{method}{"_TEST" if TEST else ""}.csv'
+    out = ROOT / f'paper/{"" if TASK == "t15" else TASK + "_"}selfcal_{method}{TAG}{"_TEST" if TEST else ""}.csv'
     with out.open('w') as f:
         wr = csv.writer(f)
         wr.writerow(['session', 'idx', 'method', 'n_unlabeled', 'n_admitted', 'admitted_true_per', 'accepted',
-                     'gate_agree', 'gate_ent_before', 'gate_ent_after', 'per_frozen', 'per_before', 'per_after', 'seconds'])
-        for j, s in enumerate(ALL[N_CAL:], start=N_CAL):
+                     'gate_agree', 'gate_ent_before', 'gate_ent_after', 'per_frozen', 'per_before', 'per_after', 'seconds',
+                     'monitor_pred', 'asked'])
+        for j, s in enumerate(ALL[N_CAL:N_CAL + MAXS], start=N_CAL):
             val = [t for t in t15.load(s, 'val') if 'phonemes' in t]
             unl = t15.load(s, 'train')
             if not val or not unl:
@@ -141,8 +155,10 @@ if __name__ == '__main__':
             per_before = per(decode(dec, xv, W, b)[0], refs)
             half = np.arange(len(xu)) % 2 == 0          # A: used to update; B: held out for the label-free gate
             hyp, ent = decode(dec, xu, W, b)
-            if method in ('supervised', 'sup20'):                                  # reference arms: true labels
-                adm = np.flatnonzero(half)[:N_SUP_FEW if method == 'sup20' else None]; targets = [t['phonemes'] for t in unl]
+            pred = float(mon_a * ent.mean() + mon_b)                        # label-free monitor (current model)
+            asked = int(method == 'ask20' and pred > ASK_PER)
+            if method in ('supervised', 'sup20') or asked:                                  # reference arms: true labels
+                adm = np.flatnonzero(half)[:N_SUP_FEW if method in ('sup20', 'ask20') else None]; targets = [t['phonemes'] for t in unl]
             else:
                 ok = np.ones(len(xu), bool) if method == 'naive' else ent <= tau
                 if method == 'selflex':
@@ -155,7 +171,7 @@ if __name__ == '__main__':
             accepted, agree, e_before, e_after = 0, float('nan'), float('nan'), float('nan')
             if len(adm):
                 W2, b2 = update(dec, W, b, [xu[k] for k in adm], [targets[k] for k in adm], cfg)
-                if method in GATED:
+                if method in GATED and not asked:
                     hb = np.flatnonzero(~half)
                     h_new, e_new = decode(dec, [xu[k] for k in hb], W2, b2)
                     agree = 1 - per(h_new, [hyp[k] for k in hb])          # consistency with pre-update outputs
@@ -170,6 +186,6 @@ if __name__ == '__main__':
             per_after = per(decode(dec, xv, W, b)[0], refs)
             wr.writerow([s, j, method, len(unl), len(adm), round(adm_per, 4), accepted, round(agree, 4),
                          round(e_before, 4), round(e_after, 4), round(per_frozen, 4),
-                         round(per_before, 4), round(per_after, 4), round(time.time() - t0)]); f.flush()
+                         round(per_before, 4), round(per_after, 4), round(time.time() - t0), round(pred, 4), asked]); f.flush()
             print(j, s, f'frozen={per_frozen:.3f} before={per_before:.3f} after={per_after:.3f} admitted={len(adm)} '
-                        f'adm_PER={adm_per:.3f} accepted={accepted}', flush=True)
+                        f'adm_PER={adm_per:.3f} accepted={accepted} monitor={pred:.3f} asked={asked}', flush=True)
