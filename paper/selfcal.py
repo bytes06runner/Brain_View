@@ -12,9 +12,12 @@ For each deployment session j, in date order, using only information available a
      adapted model is more confident (lower mean emitted entropy) AND its outputs stay consistent with the
      pre-update model's admitted outputs (edit-distance agreement >= kappa). Otherwise roll back.
   5. Score frozen / pre-update / post-update models on session j's val split (labels used only for scoring).
-Reference arms: 'frozen' (no updates) and 'supervised' (same update with the session's true train labels).
+Reference arms: 'frozen' (no updates), 'supervised' (same update with the session's true train labels) and
+'sup20' (only 20 labelled sentences per session: a brief clinical recalibration). 'naive' admits every
+pseudo-label with no gate. 'selflex' additionally requires every decoded word to be a real pronunciation in the
+CMU dictionary (decoder-independent evidence; see lexcheck.py).
 
-Usage: python -I paper/selfcal.py <checkpoint_dir> <method: selfcal|supervised|naive> [device] [alpha]
+Usage: python -I paper/selfcal.py <checkpoint_dir> <method: selfcal|selflex|naive|supervised|sup20> [device] [alpha]
 Writes paper/selfcal_<method>.csv with one row per deployment session.
 """
 import copy, csv, sys, time
@@ -24,9 +27,11 @@ import torch, torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'paper'))
-import model_io, t15
+import model_io, t15, lexcheck
 
 N_CAL = 15
+N_SUP_FEW = 20
+GATED = ('selfcal', 'selflex')
 CFG = dict(alpha=0.10, lr_map=3e-4, lr_gru=1e-5, epochs=3, anchor=1.0, bs=16, kappa=0.85, update_gru=True)
 
 
@@ -113,6 +118,7 @@ if __name__ == '__main__':
         dec.sessions = dec.sessions[:2]; ALL = ALL[:N_CAL + 2]
     else:
         assert dec.sessions == ALL[:N_CAL], 'checkpoint must be the chronological (calibration-period) model'
+    prons = lexcheck.lexicon() if method == 'selflex' else None
     tau, coverage = calibrate_tau(dec, cfg['alpha'])
     print(f'tau={tau:.4f} (admits {coverage:.0%} of calibration-period val at PER<={cfg["alpha"]})', flush=True)
     W, b = dec.W[N_CAL - 1].clone(), dec.B[N_CAL - 1].clone()
@@ -120,7 +126,7 @@ if __name__ == '__main__':
     with out.open('w') as f:
         wr = csv.writer(f)
         wr.writerow(['session', 'idx', 'method', 'n_unlabeled', 'n_admitted', 'admitted_true_per', 'accepted',
-                     'per_frozen', 'per_before', 'per_after', 'seconds'])
+                     'gate_agree', 'gate_ent_before', 'gate_ent_after', 'per_frozen', 'per_before', 'per_after', 'seconds'])
         for j, s in enumerate(ALL[N_CAL:], start=N_CAL):
             val = [t for t in t15.load(s, 'val') if 'phonemes' in t]
             unl = t15.load(s, 'train')
@@ -133,22 +139,26 @@ if __name__ == '__main__':
             per_before = per(decode(dec, xv, W, b)[0], refs)
             half = np.arange(len(xu)) % 2 == 0          # A: used to update; B: held out for the label-free gate
             hyp, ent = decode(dec, xu, W, b)
-            if method == 'supervised':
-                adm = np.flatnonzero(half); targets = [t['phonemes'] for t in unl]      # reference arm: true labels
+            if method in ('supervised', 'sup20'):                                  # reference arms: true labels
+                adm = np.flatnonzero(half)[:N_SUP_FEW if method == 'sup20' else None]; targets = [t['phonemes'] for t in unl]
             else:
-                adm = np.flatnonzero(half & ((ent <= tau) if method == 'selfcal' else np.ones(len(xu), bool)))
+                ok = np.ones(len(xu), bool) if method == 'naive' else ent <= tau
+                if method == 'selflex':
+                    ok &= np.array([lexcheck.lex_rate(h, prons)[0] == 1.0 for h in hyp])
+                adm = np.flatnonzero(half & ok)
                 targets = hyp
             # evaluation-only bookkeeping: how wrong were the admitted pseudo-labels? (labels read for reporting)
             adm_per = per([targets[k] for k in adm], [unl[k]['phonemes'] for k in adm]) if len(adm) else float('nan')
             state = snapshot(dec)
-            accepted = 0
+            accepted, agree, e_before, e_after = 0, float('nan'), float('nan'), float('nan')
             if len(adm):
                 W2, b2 = update(dec, W, b, [xu[k] for k in adm], [targets[k] for k in adm], cfg)
-                if method == 'selfcal':
+                if method in GATED:
                     hb = np.flatnonzero(~half)
                     h_new, e_new = decode(dec, [xu[k] for k in hb], W2, b2)
                     agree = 1 - per(h_new, [hyp[k] for k in hb])          # consistency with pre-update outputs
-                    accepted = int(e_new.mean() < ent[hb].mean() and agree >= cfg['kappa'])
+                    e_before, e_after = float(ent[hb].mean()), float(e_new.mean())
+                    accepted = int(e_after < e_before and agree >= cfg['kappa'])
                 else:
                     accepted = 1
                 if accepted:
@@ -156,7 +166,8 @@ if __name__ == '__main__':
                 else:
                     dec.model.load_state_dict(state)               # roll back the GRU too
             per_after = per(decode(dec, xv, W, b)[0], refs)
-            wr.writerow([s, j, method, len(unl), len(adm), round(adm_per, 4), accepted, round(per_frozen, 4),
+            wr.writerow([s, j, method, len(unl), len(adm), round(adm_per, 4), accepted, round(agree, 4),
+                         round(e_before, 4), round(e_after, 4), round(per_frozen, 4),
                          round(per_before, 4), round(per_after, 4), round(time.time() - t0)]); f.flush()
             print(j, s, f'frozen={per_frozen:.3f} before={per_before:.3f} after={per_after:.3f} admitted={len(adm)} '
                         f'adm_PER={adm_per:.3f} accepted={accepted}', flush=True)

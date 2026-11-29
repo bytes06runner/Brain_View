@@ -18,7 +18,8 @@ import t15
 
 N_CAL = 15
 SEP = 40                                    # word-boundary class '|'
-CMU = ROOT / 'data/cmudict/cmudict.dict'    # cmusphinx/cmudict, BSD-2; sha256 81917843...3d22
+import os
+CMU = Path(os.environ.get('CMUDICT', ROOT / 'data/cmudict/cmudict.dict'))    # cmusphinx/cmudict, BSD-2; sha256 81917843...3d22
 CACHE = ROOT / 'data/t15_chrono/logits'
 
 
