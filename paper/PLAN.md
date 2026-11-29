@@ -27,9 +27,19 @@ Speech BCIs stay accurate only because the participant keeps reading prompted se
    - a rollback rule.
 3. **Mechanism.** What drifts, and how fast: day-map structure, the effect of the gap since last use, and signal ageing (E1, E3).
 
+## What the held-out data now says (29 Nov, NOTEBOOK E9–E13)
+
+- **The problem is big.** A decoder trained on days 0–65 and frozen goes from 10.8% to **57.5%** phoneme error over days 70–611. Error rises steadily with time (ρ = 0.91) and reaches about 70% after day 300.
+- **Confidence-gated self-training has no safety guarantee under drift.** A threshold that admits pseudo-labels at ≤10% error in calibration admits them at **41%** error in deployment. This is the hidden assumption behind CORP/ALIGN, and it fails.
+- **No per-sentence label-free signal rescues a badly drifted decoder.** We tested entropy, lexical validity (CMU dictionary) and emission rate. Above about 50% error, even an oracle's best 10% of sentences have 13% error.
+- **Design consequence.** Track drift continuously while error is low (days 70–100: 22%), with decoder-independent admission evidence and a rollback gate. A session-level monitor (entropy, calibration-fitted) flags 22 of 24 bad sessions with no false alarms. It can tell the clinician when a short supervised recalibration is unavoidable.
+- **Pitch.** *A BCI that knows when it can recalibrate itself and when it must ask.* It does label-free maintenance with bounded pseudo-label error, a do-no-harm gate, and an explicit request for a brief recalibration, which minimises patient calibration time subject to accuracy.
+
 ## Compute
 
-The base model trains on Google Colab (Tesla T4, fp16 mixed precision, about 10 h, checkpointed to Drive). Evaluation and analysis run on the Mac CPU/MPS. Adaptation experiments run on Colab.
+- **Training.** The base model trained on Colab (to batch 8,000) and then on Kaggle (T4, fp16; 6.2 h).
+- **Experiments.** Kaggle, 2 × T4, with the arms running concurrently. Kaggle is shared with the user's other projects, so jobs run one at a time.
+- **Analysis.** Mac CPU: decoding all 1,426 val sentences takes about 1 minute.
 
 ## Milestones
 
@@ -38,11 +48,11 @@ The base model trains on Google Colab (Tesla T4, fp16 mixed precision, about 10 
 | 1 | T15 verified; released decoder reproduced (PER 0.1019 vs 0.1010) | Done |
 | 2 | Drift measurements: day maps, stale-map cost, failed simple fixes | Done (E1–E8) |
 | 3 | Chronological protocol hash-locked | Done |
-| 4 | Chronological base model trained | **Running** on Colab |
-| 5 | Frozen deployment curve over 546 days (`chrono_eval.py`) | Script ready |
-| 6 | Label-free maintenance method, chained across 30 sessions, against frozen and supervised | Next |
+| 4 | Chronological base model trained | Done (val PER 0.107; sha ffb61f3b) |
+| 5 | Frozen deployment curve over 546 days (`chrono_eval.py`) | Done: 0.108 → 0.575; reproduced locally, sentence-for-sentence |
+| 6 | Label-free maintenance method, chained across 30 sessions, against frozen and supervised | Queued on Kaggle: arms naive, selfcal, selflex (exploratory, A1), supervised, sup20 |
 | 7 | Independent re-implementation of headline numbers | — |
-| 8 | Replication on T5 handwriting (FALCON H2, 26 days over 509, downloaded) | — |
+| 8 | Replication on T5 handwriting (FALCON H2, 26 days over 509, downloaded) | Protocol locked (`h2_protocol.md`); job built and smoke-tested; queued after T15 |
 | 9 | Paper draft, figures from code, viewer page | — |
 
 ## Risks
