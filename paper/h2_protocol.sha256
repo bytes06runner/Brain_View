@@ -8,3 +8,14 @@ d627d121423d9d1bdfc0cfc3ae2bdaff0a419424bc60cdef9a7f4615d6fd74c1  paper/chrono_e
 31e21203b61a39b5e1e8a6b8812a66e6362d46004d12f4a8ed31ccd40b676a73  paper/model_io.py
 4eb6d87b58a61c7fa8e703d247ead5c44272d9eaf48262f4f704d23094d205ed  paper/t15.py
 0d822e426c165b42aae50c370fadf6cbaf1c9a2a5683fa0cbf3f6ef47a5cdcd2  paper/colab/patch_trainer.py
+
+2026-11-29T03:59:22Z
+# H2-A1
+d01890fd659cb375add28a768087216fa7360e60b0391adee8198bd2cbd000e2  paper/h2_protocol.md
+714a42f7c43d355b3545ce31a9ca77c64786273eeb215efdee27bafd1e46ff9c  paper/model_io.py
+
+2026-11-29T04:02:25Z
+# H2-A2
+96833dd0392222d8f32875b51a626520d82e14085f678e8600ba5fdcd0175e19  paper/h2_protocol.md
+c1283acccd52ba3205377bc63d0ca408e7c8b0e8c0fd6ed72d6af44b5e24ba4e  paper/kaggle/h2_patch_dataset.py
+e10012bd703516f060261dd10590fa43a8cfe4a975648e891b88e55127ac80c9  paper/kaggle/build_h2.py

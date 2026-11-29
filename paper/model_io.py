@@ -39,10 +39,10 @@ class Decoder:
                             smooth_kernel_size=self.tf['smooth_kernel_size'], padding='valid')[0]
 
     def forward(self, xs, W, b):
-        """xs: list of smoothed (T,512) tensors -> padded log-probs (B,L,41), lengths."""
+        """xs: list of smoothed (T, n_features) tensors -> padded log-probs (B, L, n_classes), lengths."""
         md = self.model
         T = max(len(x) for x in xs)
-        X = torch.zeros(len(xs), T, 512)
+        X = torch.zeros(len(xs), T, xs[0].shape[1])
         for i, x in enumerate(xs):
             X[i, :len(x)] = x
         X = X.to(self.device)

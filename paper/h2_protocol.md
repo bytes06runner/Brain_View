@@ -51,3 +51,11 @@ This protocol was written on 29 Nov 2026, **before any H2 decoder was trained** 
    - (d) `naive` is reported as the unguarded comparison.
 
 Results are reported for every session, together with the worst session. The answer to each question is reported whether it comes out positive or negative.
+
+## Amendment H2-A1 (29 Nov 2026, before any H2 training)
+
+`model_io.Decoder.forward` hardcoded 512 input features (T15). It now uses the input's own width. T15 behaviour is unchanged. The updated hashes are appended to `h2_protocol.sha256` as a second block; the first block is kept.
+
+## Amendment H2-A2 (29 Nov 2026, before any H2 training)
+
+A local CPU smoke test (4 batches, nothing learned: CER 0.99) found that the official loader recognises only session folders named `t15.`/`t12.`. `kaggle/h2_patch_dataset.py` adds the `h2.` prefix (one line in `dataset.py`); no other behaviour changes. The smoke test also exercised capacity selection, frozen evaluation and `selflex`; the selection script's calibration CER equalled the trainer's own validation PER (0.9944).

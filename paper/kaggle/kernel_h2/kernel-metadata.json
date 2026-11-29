@@ -1,0 +1,13 @@
+{
+ "id": "srijeetbanerjee/h2-chrono-replication",
+ "title": "h2-chrono-replication",
+ "code_file": "h2_chrono.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}
