@@ -194,3 +194,26 @@ The decoder becomes confidently wrong. In-distribution calibration of pseudo-lab
 - `monitor.py` reproduces E13 exactly from `chrono_frozen.csv` (fit PER = 3.291·entropy − 0.175 on 14 calibration sessions; deployment ρ 0.84; 22/24 bad sessions caught, 0 false alarms; first alarm day 84). Signal: per-session mean of `mean_entropy_emit`, the same quantity selfcal thresholds. Disclosure: frame-averaged entropy (blanks included) is a much weaker monitor (ρ 0.49, 8/24 caught). The 0.2 alarm threshold is a round clinical number, not tuned.
 - `analyse_arms.py` summarises each arm: pooled deployment PER, gap recovered relative to supervised, sessions harmed by > 0.02 (the protocol margin), worst session, gate acceptances, admitted pseudo-label PER, PER by day band. It also checks that each arm's `per_frozen` column reproduces `chrono_frozen.csv`. Identity check (an arm equal to frozen, built in scratch space): pooled 0.5748, 0 harmed.
 - The T15 experiments job (v3, all five arms) started on Kaggle at 05:56 UTC.
+
+## 29 Nov 2026 · E14: the self-maintenance arms (T15, all 27 scored deployment sessions)
+
+Kaggle `t15-chrono-experiments` v3, 2×T4, all arms concurrent, 15 min. Results copied to `paper/results/t15_arms_v3/`. Scored with `analyse_arms.py`, which was committed before the results existed. Every arm's `per_frozen` column reproduces `chrono_frozen.csv` exactly (max diff 0.0).
+
+| Arm | Pooled deployment PER | Gap recovered | Sessions harmed (> +0.02) | Updates accepted | Admitted pseudo-label PER |
+|---|---|---|---|---|---|
+| frozen | 0.5748 | — | — | — | — |
+| naive | 0.5754 | −0.4% | 4 (worst +0.043) | 27/27 | 0.534 |
+| selfcal | 0.5701 | 2.7% | **2** (worst +0.034, t15.2023.12.10) | 14/27 | 0.515 |
+| selflex | 0.5738 | 0.6% | **0** (worst +0.017) | 8/27 | 0.485 |
+| sup20 | 0.4532 vs frozen 0.5178 on its 19 sessions | 37.8% | 0 | 19/19 | — |
+| supervised | **0.4037** | 100% (reference) | 0 | 27/27 | — |
+
+PER by day band (frozen → supervised): days 70–100 0.212 → 0.174; 100–200 0.525 → 0.322; 200–400 0.685 → 0.455; 400+ 0.712 → 0.606.
+
+**Verdict: the label-free method as configured does not work.** It recovers at most 2.7% of the gap. That is a negative result and is reported as such.
+- **Why it fails (1): the pseudo-labels are wrong.** Days 70–100: selfcal admits 54 sentences per session at true PER 0.158 and selflex 21 at 0.102. After day 100: selfcal admits 33 per session at 0.596, and selflex 5.5 at 0.576. As E10 predicted, after day 100 the admitted labels are mostly errors.
+- **Safety.** The do-no-harm gate partly works. selflex never harmed a session beyond the margin. selfcal breached it twice (+0.034 worst), so its gate is not sufficient on its own. naive harmed 4 sessions.
+- **Why it fails (2): the update budget is tiny.** Even with every true label, chained supervised updates leave PER at 0.40 overall and 0.61 after day 400. The update is 3 epochs of batch 16 at lr_map 3e-4 on half the session (median 149 train sentences, so about 75 used), which is roughly 15 Adam steps. On session 15 the supervised update left val PER unchanged at 3 decimals (0.181 → 0.181), while 20 labels moved it to 0.164. **The supervised reference is therefore weak**, and the label-free arms inherit the same weak update. A reviewer would reject this baseline.
+- **sup20 crashed** with CUDA out-of-memory after 19 sessions, because three arms shared GPU 0. It is reported on 19 sessions only.
+
+**Next (amendment A2, written before running):** tune the update recipe with supervised labels on deployment sessions 15–17 only. The protocol allows tuning there; those sessions then leave the headline. Then re-run every arm with the chosen recipe, one arm at a time per GPU.

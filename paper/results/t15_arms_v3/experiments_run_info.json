@@ -1,0 +1,39 @@
+{
+ "gpu": "Tesla T4\nTesla T4\n",
+ "files_verified": 127,
+ "checkpoint_dir": "/kaggle/input/notebooks/srijeetbanerjee/t15-chrono-resume-8001/out/run_from_8001/checkpoint",
+ "best_checkpoint_sha256": "ffb61f3bce16bb8c8e2311be999d7ea00dbc383e5a3abe919252aa6441659371",
+ "runs": [
+  {
+   "arm": "naive",
+   "device": "cuda:0",
+   "exit": 0,
+   "minutes": 13.394865330060323
+  },
+  {
+   "arm": "selfcal",
+   "device": "cuda:1",
+   "exit": 0,
+   "minutes": 13.39485986630122
+  },
+  {
+   "arm": "selflex",
+   "device": "cuda:0",
+   "exit": 0,
+   "minutes": 13.394852952162426
+  },
+  {
+   "arm": "supervised",
+   "device": "cuda:1",
+   "exit": 0,
+   "minutes": 13.394846844673157
+  },
+  {
+   "arm": "sup20",
+   "device": "cuda:0",
+   "exit": 1,
+   "minutes": 13.394780341784159
+  }
+ ],
+ "hours": 0.25424898637665644
+}
