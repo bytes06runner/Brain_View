@@ -122,11 +122,11 @@ The primary summary is the **share of the frozen→supervised gap recovered**, p
 | **Label-budget study** ([amendment A3](paper/chrono_amendments.md), preregistered and built): 5–40 labelled sentences every 1, 2 or 4 sessions | ⏳ waiting for Kaggle's weekly GPU quota |
 | Confirmatory replication on a second participant (T5 handwriting, FALCON H2, E16) | ✅ done: replicated |
 | Interactive Speech BCI viewer page | ✅ done |
-| Paper framing revised to the evidence: safety of self-training, label budget, recalibration trigger | in progress |
+| [Paper draft](paper/draft.md): safety of self-training under drift, label budget, recalibration trigger; Figures 1–2 | ✏️ first full draft; label-budget section pending |
 | Baselines and ablations reviewers expect; paper draft and figures | to do |
 | Public results page and clean code release | to do |
 
-Detailed records: [lab notebook](paper/NOTEBOOK.md) · [plan](paper/PLAN.md) · [literature landscape](paper/landscape.md) · [research report on paper directions](reports/Human%20iBCI%20paper%20directions.md).
+Detailed records: [paper draft](paper/draft.md) · [lab notebook](paper/NOTEBOOK.md) · [plan](paper/PLAN.md) · [literature landscape](paper/landscape.md) · [research report on paper directions](reports/Human%20iBCI%20paper%20directions.md).
 
 ---
 
