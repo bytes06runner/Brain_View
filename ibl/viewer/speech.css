@@ -1,0 +1,18 @@
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.plot{position:relative}
+#timeline{height:320px;cursor:crosshair}#conf{height:260px}#monitor{height:260px}
+.key label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.key input{margin:0;accent-color:#192b29}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #cdd6ce;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 4px 14px rgba(25,43,41,.12);display:none;min-width:170px;z-index:2}
+.tip b{display:block;margin-bottom:2px}.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.tip span{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #e4ebe5;white-space:nowrap}
+th{font-weight:600;color:#53675f;font-size:11px;letter-spacing:.3px}
+th:first-child,td:first-child{text-align:left}
+td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+tr.ref td{color:#53675f}
+.bad{color:#a4562a;font-weight:600}.good{color:#26745d;font-weight:600}
+@media(max-width:1100px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cards.four{grid-template-columns:1fr}#timeline{height:260px}}

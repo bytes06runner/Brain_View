@@ -2,7 +2,13 @@
 
 ## Latest update · 29 November 2026: human speech BCI paper (`paper/`)
 
-**Read first:** [plan](paper/PLAN.md), [lab notebook](paper/NOTEBOOK.md) (E0–E13), [T15 protocol](paper/chrono_protocol.md) with [amendments](paper/chrono_amendments.md), [H2 protocol](paper/h2_protocol.md), [prior art and patents](paper/landscape.md).
+**Newest (29 Nov, ~06:40 UTC).**
+- **E14, negative:** the label-free arms recovered ≤ 2.7% of the frozen→supervised gap. selflex never harmed a session; selfcal harmed 2 and naive 4. With 20 labels, 38% was recovered. Even the supervised reference was weak (about 15 Adam steps per session). Results: `paper/results/t15_arms_v3/`.
+- **Amendment A2** (hash-stamped in `paper/chrono_amendment_A2.sha256`): the update recipe is tuned on sessions 15–17 with supervised labels (18-config grid) and the headline is reported on 18–44. It also adds an exploratory `ask20` arm, and caps jobs at two per GPU. Kaggle `t15-chrono-experiments` v4 was pushed ~06:20 UTC; download it to `data/t15_chrono/exp_v4`, then run `SKIP=3 .venv/bin/python -I paper/analyse_arms.py data/t15_chrono/exp_v4/vn/paper`.
+- **Viewer:** `ibl/viewer/speech.html`, with data from `paper/speech_viewer_build.py <results_dir>`; preview screenshot taken with headless Chrome. The README leads with it.
+- **Git:** commits and pushes go to `brainview` (public). **No Claude co-author trailers**: history was rewritten to remove them, and the local backup is `backup/before-attribution-rewrite`.
+
+**Read first:** [plan](paper/PLAN.md), [lab notebook](paper/NOTEBOOK.md) (E0–E14), [T15 protocol](paper/chrono_protocol.md) with [amendments](paper/chrono_amendments.md), [H2 protocol](paper/h2_protocol.md), [prior art and patents](paper/landscape.md).
 
 **Question.** Can an intracortical speech BCI keep itself calibrated from the patient's everyday attempts, with a guarantee it does no harm, and ask for a short recalibration only when it must?
 

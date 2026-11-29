@@ -6,7 +6,36 @@ People with paralysis can now speak through an implant: electrode arrays in moto
 
 Everything here uses real, public recordings from people with implants. Results are preregistered, re-derived by independent code, and negative results are reported as plainly as positive ones.
 
-> **Status (29 Nov 2026): work in progress, no breakthrough claimed yet.** The cost of drift and the failure of confidence-based self-training are measured and verified. The self-maintenance method is being evaluated now, and a confirmatory replication on a second participant is locked and queued.
+> **Status (29 Nov 2026): work in progress, no breakthrough claimed yet.** The cost of drift and the failure of confidence-based self-training are measured and verified. The first full test of label-free self-maintenance was **negative**: it recovered at most 3% of the lost accuracy (E14). A re-run with a properly tuned update recipe is under way, and a confirmatory replication on a second participant is locked and queued.
+
+[![Speech BCI viewer](ibl/viewer/speech-preview.png)](ibl/viewer/speech.html)
+
+*The interactive viewer's Speech BCI page: every session over 611 days, each maintenance arm, the confidence failure and the "ask for help" monitor. It runs offline; see [Interactive viewer](#interactive-viewer).*
+
+## Interactive viewer
+
+The viewer needs only Python, and all its data is bundled:
+
+```bash
+git clone https://github.com/bytes06runner/Brain_View.git
+```
+
+```bash
+cd Brain_View
+```
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1 --directory ibl/viewer
+```
+
+Open <http://127.0.0.1:8765/speech.html>. The same site holds the earlier studies:
+
+| Speech BCI (human, T15) | Recording atlas (mouse, IBL) | Synapse explorer (mouse, MICrONS) | Decoder trust (human + monkey, FALCON) |
+|---|---|---|---|
+| [![Speech BCI](ibl/viewer/speech-preview.png)](ibl/viewer/speech.html) | [![Recording atlas](ibl/viewer/atlas-preview.png)](ibl/viewer/index.html) | [![Synapse explorer](ibl/viewer/cell-preview.png)](ibl/viewer/cell.html) | [![Decoder trust](ibl/viewer/trust-preview.png)](ibl/viewer/trust.html) |
+| 45 sessions over 611 days. Decoder decay, the maintenance arms, the confidence failure and the recalibration monitor. | Six mice, 4,716 sorted units on a rotatable Allen CCF brain. Replays measured spikes before each choice. | Two reconstructed visual-cortex neurons and the 11 synapses matched between them, from electron microscopy. | Preregistered test of whether a decoder can predict its own accuracy on later days. |
+
+## Figure 1
 
 ![Frozen decoder decay and confidence failure](paper/figures/fig1_drift.png)
 
@@ -16,6 +45,7 @@ Everything here uses real, public recordings from people with implants. Results 
 
 ## Contents
 
+- [Interactive viewer](#interactive-viewer)
 - [Findings so far](#findings-so-far)
 - [The method](#the-method)
 - [Progress and what is left](#progress-and-what-is-left)
@@ -41,6 +71,8 @@ Everything here uses real, public recordings from people with implants. Results 
 | E11 | Does "every decoded word is a real word" help? | Somewhat, early on. In sessions 15–20, all-lexical sentences have PER 0.135 vs 0.196 for confidence-admitted ones. After day 100 it stops helping. |
 | E12 | What kind of errors appear? | Mostly substitutions. Deletions grow from 2% to 33% of reference length. |
 | E13 | Can the system tell when it is in trouble? | **Yes, at session level.** A monitor fitted on early sessions only ([monitor.py](paper/monitor.py)) flags 22 of 24 bad deployment sessions (PER > 0.2) with **0 false alarms**. It underestimates how bad they are (0.36 vs 0.55), so it is a recalibration trigger, not an error meter. |
+
+| E14 | Does label-free self-maintenance recover the lost accuracy? | **Not as first configured.** Across 27 deployment sessions, frozen 0.575 → supervised 0.404. The label-free arms recovered **≤ 3%** of that gap (selfcal 2.7%, selflex 0.6%, naive −0.4%). The do-no-harm gate kept the lexicon variant from harming any session, but selfcal breached the 2-point margin twice and naive four times. With only 20 labels per session, 38% of the gap was recovered. The update recipe turned out to be far too weak (about 15 gradient steps per session), so a tuned re-run under [amendment A2](paper/chrono_amendments.md) is in progress. |
 
 **What this means.** No single label-free signal we tested can rescue a badly drifted decoder (even an oracle's best 10% of sentences are 13% wrong once PER passes about 0.5). A useful BCI must therefore **track drift continuously while error is still low** (about 22% in the first month) and **ask for a short recalibration** when its monitor fires.
 
@@ -76,8 +108,10 @@ The primary summary is the **share of the frozen→supervised gap recovered**, p
 |---|---|
 | T15 data verified, official decoder reproduced, chronological model trained on Kaggle | ✅ done |
 | Cost of drift, confidence failure, lexical and error analyses, session monitor (E9–E13) | ✅ done, independently verified |
-| Figure 1, scoring scripts written before the arm results exist | ✅ done |
-| **Self-maintenance arms on T15** (five arms, Kaggle 2×T4) | ⏳ running |
+| Figure 1; scoring scripts committed before the arm results existed | ✅ done |
+| Self-maintenance arms on T15, first run (E14) | ✅ done: **negative**, ≤ 3% recovered; update recipe too weak |
+| **Tuned re-run** (amendment A2: recipe chosen on sessions 15–17, headline on 18–44, plus the "ask when needed" arm) | ⏳ running on Kaggle |
+| Interactive Speech BCI viewer page | ✅ done |
 | **Confirmatory replication on a second participant** (T5 handwriting, FALCON H2), [protocol locked](paper/h2_protocol.md) before any H2 model existed | queued next |
 | Method revision based on results; recalibration-request policy as its own arm | to do |
 | Baselines and ablations reviewers expect; paper draft and figures | to do |
@@ -159,10 +193,13 @@ Per-sentence results are committed ([`chrono_frozen.csv`](paper/chrono_frozen.cs
 │   ├── analyse_arms.py        arm summary vs frozen and supervised
 │   ├── h2_convert.py          FALCON H2 → T15 format
 │   ├── fig_drift.py, figures/ paper figures
+│   ├── speech_viewer_build.py packages results for ibl/viewer/speech.html
+│   ├── results/               archived per-session results of each Kaggle run
 │   └── kaggle/, colab/        GPU job builders, logs and run info
 ├── reports/, research_notes/  literature research on human iBCI directions
 ├── trust/                     earlier study: decoder trust under drift (FALCON H1/M1)
-├── ibl/                       earlier study: mouse choice decoding; offline viewer
+├── ibl/viewer/                offline interactive viewer (speech BCI, atlas, synapses, trust)
+├── ibl/                       earlier study: mouse choice decoding
 ├── src/, pilot, runs/, research/, audit/   earlier Allen visual-cortex pilot
 └── requirements.lock
 ```
@@ -179,17 +216,7 @@ The project began with mouse and monkey data and moved to human speech BCIs once
 | Choice-decoder reliability | Mouse, IBL Brain-Wide Map, 6 mice, 4,716 units | The experimenter's block prior ranked decoder errors far better than decoder confidence (AUROC 0.808 vs 0.524). [Results](ibl/reliability/results.md) |
 | Decoder trust under drift | Human FALCON H1 and monkey M1, Utah arrays | The preregistered label-free trust score **failed** in the human (ρ = −0.015), but label-free re-normalisation was a large replicated win (R² 0.033 → 0.176 human, −1.81 → 0.42 monkey). [Results](trust/results.md) |
 
-The offline viewer (recording atlas, synapse explorer, decoder trust) needs only Python:
-
-```bash
-python3 -m http.server 8765 --bind 127.0.0.1 --directory ibl/viewer
-```
-
-Then open <http://127.0.0.1:8765/>, `/cell.html` or `/trust.html`.
-
-| Recording atlas (mouse, IBL) | Synapse explorer (mouse, MICrONS) | Decoder trust (human + monkey, FALCON) |
-|---|---|---|
-| ![Recording atlas](ibl/viewer/atlas-preview.png) | ![Synapse explorer](ibl/viewer/cell-preview.png) | ![Decoder trust](ibl/viewer/trust-preview.png) |
+They can be explored in the [interactive viewer](#interactive-viewer).
 
 Reproduction steps for these studies are in [trust/README.md](trust/README.md), [ibl/real/README.md](ibl/real/README.md) and [research/results.md](research/results.md).
 

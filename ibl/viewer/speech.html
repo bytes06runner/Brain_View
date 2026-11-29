@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vision Neuro · Speech BCI</title><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="trust.css"><link rel="stylesheet" href="speech.css">
+<header><div class="brand"><i>∿</i> Vision Neuro</div><nav><strong>Speech BCI</strong><a href="index.html">Recording atlas</a><a href="cell.html">Synapse explorer</a><a href="trust.html">Decoder trust</a><a href="analysis.html">Study evidence ↗</a></nav><small>T15 · Dryad CC0</small></header>
+<main>
+<section class="intro"><div><div class="eyebrow">HUMAN SPEECH MOTOR CORTEX · 4 UTAH ARRAYS · 611 DAYS</div><h1>A speech BCI that maintains itself</h1><p>A decoder trained on a participant's first 65 days, followed for the next 20 months. How fast does it decay, can it fix itself from everyday use, and can it tell when it must ask for a short recalibration? Real recordings; results preregistered and independently re-computed.</p></div></section>
+
+<section class="cards four" id="cards" aria-live="polite"></section>
+
+<section class="panel"><div class="phead"><div><small>EVERY SCORED SESSION</small><h2>Phoneme error over 20 months</h2></div><div class="key" id="armKey"></div></div>
+<div class="plot"><canvas id="timeline" tabindex="0" aria-label="Phoneme error rate per session against days since the first session, for the frozen decoder and each maintenance arm"></canvas><div class="tip" id="tip" role="status"></div></div>
+<p class="note" id="timelineNote"></p></section>
+
+<div class="two">
+<section class="panel"><div class="phead"><div><small>WHY SELF-TRAINING IS UNSAFE</small><h2>Confident sentences stop being correct</h2></div><div class="key"><span><i style="background:#2a78d6"></i>Calibration</span><span><i style="background:#eb6834"></i>Deployment</span></div></div>
+<canvas id="conf" aria-label="Phoneme error of confidence-admitted sentences per session against days, with the 10 percent target"></canvas><p class="note" id="confNote"></p></section>
+
+<section class="panel"><div class="phead"><div><small>KNOWING WHEN TO ASK</small><h2>Label-free session monitor</h2></div><div class="key"><span><i style="background:#2a78d6"></i>Calibration (fit)</span><span><i style="background:#eb6834"></i>Deployment</span></div></div>
+<canvas id="monitor" aria-label="Monitor-predicted error against true error per session, with the alarm threshold"></canvas><p class="note" id="monitorNote"></p></section>
+</div>
+
+<section class="panel"><div class="phead"><div><small>TABLE VIEW</small><h2>Maintenance arms compared</h2></div></div>
+<div class="tablewrap"><table id="armTable"></table></div><p class="note" id="tableNote"></p></section>
+
+<details class="study" open><summary>What was done and what it shows</summary><div id="method"></div></details>
+<footer><span id="prov"></span><span><a href="https://doi.org/10.5061/dryad.dncjsxm85">T15 data ↗</a> · <a href="https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text">Official decoder ↗</a> · <a href="https://github.com/bytes06runner/Brain_View/tree/main/paper">Code and notebook ↗</a></span></footer>
+<div id="error" role="status">Loading speech-data.js…</div>
+</main><script src="speech-data.js"></script><script src="speech.js"></script></html>

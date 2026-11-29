@@ -7,7 +7,7 @@ protocol's do-no-harm margin), the worst such session, gate acceptance and the t
 Also checks that every arm's per_frozen column reproduces the frozen file (same model, same sessions).
 Usage: .venv/bin/python -I paper/analyse_arms.py <dir> [frozen_csv] [prefix] [tag]
 Set SKIP=3 to drop the first three deployment sessions (amendment A2: they were used to tune the update recipe).
-Writes <dir>/arms_summary.csv.
+Writes <dir>/arms_summary[tag][_skipN].csv.
 """
 import csv, sys
 from collections import defaultdict
@@ -76,7 +76,7 @@ if summary:
         print(' | '.join(str(r[k]) for k in keys))
     band_frozen = {f'per_d{lo}_{hi}': round(pooled({s: frozen[s] for s in nref if lo <= day[s] < hi}), 4) for lo, hi in BANDS}
     print('frozen by band:', band_frozen)
-    with (D / 'arms_summary.csv').open('w') as f:
+    with (D / f"arms_summary{TAG}{f'_skip{SKIP}' if SKIP else ''}.csv").open('w') as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(summary)
 else:
     print('no arm results found in', D)
