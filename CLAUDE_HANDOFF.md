@@ -2,13 +2,19 @@
 
 ## Latest update · 29 November 2026: human speech BCI paper (`paper/`)
 
-**Newest (29 Nov, ~06:40 UTC).**
+**Newest (29 Nov, ~09:40 UTC).**
+- **E15 (A2 tuned recipe), T15 sessions 18–44:** frozen 0.615; supervised 0.300; sup20 0.459 (50% of the gap); selfcal −1.2%; selflex +0.2%; naive −13.5%, harming 22/24 sessions; ask20 44.6%, asking on 21/24 sessions (ran without its lexicon filter, a disclosed deviation now fixed). Results: `paper/results/t15_arms_v4_A2/`.
+- **E16 (H2 replication), done:** Q1 drift 21.5×, replicated. Q2 criterion met, but only 3/150 sentences admitted because the decoder abstains. Q3 gated arms are safe but useless. Secondary (A2 recipe): supervised 0.463 → 0.234; naive harms 9/11; one accepted bad pseudo-label in selfcal worsened 7/11. Results: `paper/results/h2_run1/`.
+- **Paper draft:** `paper/draft.md`, with Figures 1–2 (`fig_drift.py`, `fig_arms.py`).
+- **Blocked:** the label-budget job (amendment A3, built in `paper/kaggle/kernel_experiments`, arms `supervised` + `bud{5,10,20,40}_every{1,2,4}`, A2 recipe fixed). Kaggle answered "Maximum weekly GPU quota of 30.00 hours reached". Push with `data/kaggle-cli/bin/kaggle kernels push -p paper/kaggle/kernel_experiments --accelerator NvidiaTeslaT4` when the quota resets, then `SKIP=3 .venv/bin/python -I paper/analyse_arms.py <dir>`. Check: bud20_every1 should reproduce sup20, 0.459.
+
+**Earlier (29 Nov, ~06:40 UTC).**
 - **E14, negative:** the label-free arms recovered ≤ 2.7% of the frozen→supervised gap. selflex never harmed a session; selfcal harmed 2 and naive 4. With 20 labels, 38% was recovered. Even the supervised reference was weak (about 15 Adam steps per session). Results: `paper/results/t15_arms_v3/`.
 - **Amendment A2** (hash-stamped in `paper/chrono_amendment_A2.sha256`): the update recipe is tuned on sessions 15–17 with supervised labels (18-config grid) and the headline is reported on 18–44. It also adds an exploratory `ask20` arm, and caps jobs at two per GPU. Kaggle `t15-chrono-experiments` v4 was pushed ~06:20 UTC; download it to `data/t15_chrono/exp_v4`, then run `SKIP=3 .venv/bin/python -I paper/analyse_arms.py data/t15_chrono/exp_v4/vn/paper`.
 - **Viewer:** `ibl/viewer/speech.html`, with data from `paper/speech_viewer_build.py <results_dir>`; preview screenshot taken with headless Chrome. The README leads with it.
 - **Git:** commits and pushes go to `brainview` (public). **No Claude co-author trailers**: history was rewritten to remove them, and the local backup is `backup/before-attribution-rewrite`.
 
-**Read first:** [plan](paper/PLAN.md), [lab notebook](paper/NOTEBOOK.md) (E0–E14), [T15 protocol](paper/chrono_protocol.md) with [amendments](paper/chrono_amendments.md), [H2 protocol](paper/h2_protocol.md), [prior art and patents](paper/landscape.md).
+**Read first:** [plan](paper/PLAN.md), [lab notebook](paper/NOTEBOOK.md) (E0–E16), [T15 protocol](paper/chrono_protocol.md) with [amendments](paper/chrono_amendments.md), [H2 protocol](paper/h2_protocol.md), [prior art and patents](paper/landscape.md).
 
 **Question.** Can an intracortical speech BCI keep itself calibrated from the patient's everyday attempts, with a guarantee it does no harm, and ask for a short recalibration only when it must?
 
