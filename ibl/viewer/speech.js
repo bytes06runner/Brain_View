@@ -12,9 +12,9 @@
     ['sup20', '20 labels per session', '#eb6834'],
     ['selfcal', 'Self-calibration (label-free)', '#1baf7a'],
     ['selflex', 'Self-calibration + lexicon', '#eda100'],
-    ['ask20', 'Self-calibration, asks when needed', '#e87ba4'],
+    ['ask20', 'Self-calibration, asks when the monitor fires', '#e87ba4'],
   ].filter(([k]) => k === 'frozen' || S.arms[k]);
-  const shown = new Set(['frozen', 'supervised', 'selfcal', 'selflex', 'ask20']);
+  const shown = new Set(['frozen', 'supervised', 'sup20', 'selflex']);
   const dep = S.sessions.filter(x => x.period === 'deployment'), cal = S.sessions.filter(x => x.period === 'calibration');
   const calEnd = Math.max(...cal.map(x => x.day)), D1 = Math.ceil((S.meta.last_day + 10) / 50) * 50;
   const day = Object.fromEntries(S.sessions.map(x => [x.session, x.day]));
@@ -42,16 +42,17 @@
   function dot(g, x, y, r, fill) { g.beginPath(); g.arc(x, y, r + 1.5, 0, 7); g.fillStyle = '#f7f9f6'; g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = fill; g.fill(); }
 
   function cards() {
-    const best = ['selfcal', 'selflex', 'ask20'].filter(k => sum[k]).map(k => sum[k]).sort((a, b) => b.gap_recovered - a.gap_recovered)[0];
+    const best = ['selfcal', 'selflex'].filter(k => sum[k]).map(k => sum[k]).sort((a, b) => b.gap_recovered - a.gap_recovered)[0];
+    const s20 = sum.sup20, nv = sum.naive;
     $('cards').innerHTML = `
       <div class="card neg"><small>COST OF NO RECALIBRATION</small><b>${pct(H.per_cal)} → ${pct(H.per_dep)}</b>
         <p>Phoneme error, first 65 days vs the following ${S.meta.last_day - calEnd} days, frozen decoder. Confirmed sentence-by-sentence by independent code.</p></div>
       <div class="card neg"><small>CONFIDENCE UNDER DRIFT</small><b>${pct(H.adm_cal)} → ${pct(H.adm_dep)}</b>
         <p>Error of sentences a confidence filter admits, tuned for ≤ ${Math.round(S.meta.alpha * 100)}% on early days. The decoder becomes confidently wrong.</p></div>
-      <div class="card pos"><small>KNOWING WHEN TO ASK</small><b>${H.alarm_hits} / ${H.alarm_bad}</b>
-        <p>Bad sessions (error > 20%) flagged by a label-free monitor fitted on early days only, with ${H.alarm_false} false alarms.</p></div>
-      <div class="card ${best && best.gap_recovered > 0.25 ? 'pos' : 'neg'}"><small>SELF-MAINTENANCE (LABEL-FREE)</small><b>${best ? Math.round(100 * best.gap_recovered) + '%' : '—'}</b>
-        <p>${best ? `Best share of the frozen→supervised gap recovered without labels (${best.arm}, ${best.sessions} sessions). ${best.gap_recovered < 0.1 ? 'So far a negative result.' : ''}` : 'Results pending.'}</p></div>`;
+      <div class="card ${best && best.gap_recovered > 0.25 ? 'pos' : 'neg'}"><small>SELF-MAINTENANCE WITHOUT LABELS</small><b>${best ? Math.round(100 * best.gap_recovered) + '%' : '—'}</b>
+        <p>${best ? `Best share of the lost accuracy recovered from everyday use alone (${best.arm}, ${best.sessions} sessions).${nv ? ` Unguarded self-training made ${nv.harmed} of ${nv.sessions} sessions worse.` : ''}` : 'Results pending.'}</p></div>
+      <div class="card ${s20 && +s20.gap_recovered > 0.25 ? 'pos' : 'mid'}"><small>20 LABELLED SENTENCES PER SESSION</small><b>${s20 ? Math.round(100 * s20.gap_recovered) + '%' : '—'}</b>
+        <p>${s20 ? `Share of the lost accuracy recovered by a short recalibration (${pct(+s20.per_frozen)} → ${pct(+s20.per_arm)}). The monitor flagged ${H.alarm_hits} of ${H.alarm_bad} bad sessions with ${H.alarm_false} false alarms.` : ''}</p></div>`;
   }
 
   function keys() {
@@ -76,7 +77,7 @@
     geo = { X, Y, m, w, h };
     const sp = sum.supervised, sc = sum.selfcal;
     $('timelineNote').textContent = `Each point is one session's held-out sentences (${S.meta.n_sentences} in all); arms are chained day after day from the frozen decoder. ` +
-      (sp && sc ? `Over ${sp.sessions} deployment sessions: frozen ${pct(+sp.per_frozen)}, supervised ${pct(+sp.per_arm)}, label-free self-calibration ${pct(+sc.per_arm)}. ` : '') +
+      (sp && sc ? `Headline over ${sp.sessions} deployment sessions${S.meta.summary_file && S.meta.summary_file.includes('skip3') ? ' (18–44; 15–17 tuned the update recipe)' : ''}: frozen ${pct(+sp.per_frozen)}, all labels ${pct(+sp.per_arm)}, 20 labels ${sum.sup20 ? pct(+sum.sup20.per_arm) : '—'}, label-free ${pct(+sc.per_arm)}. ` : '') +
       'Hover for values; tick boxes to compare arms.';
   }
   function hover(ev) {
@@ -127,7 +128,7 @@
         <td class="${+r.harmed ? 'bad' : ''}">${r.harmed}</td><td>${r.accepted}</td><td>${r.asked ?? '—'}</td><td>${r.admitted_pl_per !== '' && +r.admitted_pl_per > 0 ? pct(+r.admitted_pl_per) : '—'}</td></tr>`;
     }).join('');
     $('armTable').innerHTML = `<thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
-    $('tableNote').textContent = `Error is pooled over each arm's scored deployment sessions (frozen → arm). Gap recovered is the share of the frozen→supervised difference. Harmed = sessions worse than frozen by more than 2 points. Results: ${S.meta.results}.`;
+    $('tableNote').textContent = `Error is pooled over each arm's scored deployment sessions (frozen → arm). Gap recovered is the share of the frozen→supervised difference. Harmed = sessions worse than frozen by more than 2 points. ask20 ran without its lexicon filter (a disclosed deviation). Results: ${S.meta.results}/${S.meta.summary_file}.`;
   }
 
   $('method').innerHTML = `

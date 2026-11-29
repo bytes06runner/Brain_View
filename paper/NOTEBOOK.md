@@ -217,3 +217,40 @@ PER by day band (frozen → supervised): days 70–100 0.212 → 0.174; 100–20
 - **sup20 crashed** with CUDA out-of-memory after 19 sessions, because three arms shared GPU 0. It is reported on 19 sessions only.
 
 **Next (amendment A2, written before running):** tune the update recipe with supervised labels on deployment sessions 15–17 only. The protocol allows tuning there; those sessions then leave the headline. Then re-run every arm with the chosen recipe, one arm at a time per GPU.
+
+## 29 Nov 2026 · E15: amendment A2 re-run (tuned update recipe; headline on sessions 18–44)
+
+Kaggle `t15-chrono-experiments` v4: 56 min on 2×T4, every job exit 0. Results in `paper/results/t15_arms_v4_A2/` (`arms_summary_skip3.csv` is the headline; `arms_summary.csv` covers all 27 sessions).
+
+**Tuning (supervised labels, sessions 15–17 only; mean session PER).** Best: lr_map 1e-3, 10 epochs, lr_gru 1e-5, at 0.1694. It tied with 30 epochs (different per-session values, same sum 0.5082), and the tie went to fewer epochs as A2 specifies. The A1 recipe scored 0.1766; the worst grid point was 0.2471 (lr_map 3e-3, lr_gru 1e-4).
+
+**Headline, sessions 18–44 (24 sessions).** Every arm's `per_frozen` matches `chrono_frozen.csv` exactly.
+
+| Arm | PER (frozen 0.615) | Gap recovered | Harmed (> +0.02) | Updates kept | Sessions that asked for labels |
+|---|---|---|---|---|---|
+| naive | 0.658 | **−13.5%** | **22 / 24** | 24 | — |
+| selfcal | 0.619 | −1.2% | 1 | 2 | — |
+| selflex | 0.614 | +0.2% | 2 | 0 | — |
+| ask20 (deviation, see below) | 0.475 | 44.6% | 1 | 23 | 21 / 24 |
+| sup20 | 0.459 | 49.6% | 1 | 24 | 24 / 24 |
+| supervised | **0.300** | 100% | 0 | 24 | all |
+
+By day band, supervised vs frozen: 0.091 vs 0.191 (days < 100), 0.218 vs 0.525, 0.308 vs 0.685, 0.460 vs 0.712.
+
+**Findings.**
+1. **The supervised ceiling is now strong.** 0.615 → 0.300, versus 0.428 with the A1 recipe on the same sessions. The E14 baseline criticism no longer applies.
+2. **Label-free self-maintenance still recovers nothing** (−1.2% to +0.2%). This is now a firm negative under a strong recipe.
+3. **Unguarded self-training is harmful.** With the stronger recipe, naive harmed 22 of 24 sessions (worst +0.094). The gates prevented almost all of this harm, mainly by rejecting updates: selflex kept 0 updates in 18–44 and selfcal kept 2.
+4. **The label-free gate is not a harm detector.** Session 16 (t15.2023.10.22): selflex admitted 23 pseudo-labels with true PER only 0.071, and the gate accepted the update (entropy fell, agreement 0.91). Val PER still rose from 0.157 to 0.202. That accepted update is also why selflex "harms" 2 later sessions despite keeping no update in 18–44: the chain carried it forward. Self-training lowers output entropy by construction, so "entropy fell" cannot tell help from harm. One session is an example, not a rate.
+5. **Labelled tracking builds on itself.** The supervised model carried from day j−1 beats frozen on day j in 24 of 26 transitions (mean −0.184). sup20 does so in 22 of 26 (−0.086). Label-free selfcal is worse than frozen in 14 of 26 transitions. (Checked and dropped: an early impression that labelled updates hurt the next day. It held only for sessions 15→16 and 16→17.)
+6. **Asking for help is cheap but almost always needed here.** The monitor fired on 21 of 24 sessions, so ask20 saved only 3 sessions of labels for 5 points less gap recovery than sup20. Drift on this data is too fast, and sessions too far apart, for "ask rarely" to pay off.
+
+**Deviation (ask20).** A2 describes ask20 as selflex plus asking. In `selfcal.py` the lexicon filter tested `method == 'selflex'` only, so ask20 ran as **selfcal plus asking**: it admitted 49 on session 15, like selfcal, not 22 like selflex. It is reported as run and fixed in the code for future runs. Because it asked on 21 of 24 sessions, the label-free part touched only 3 sessions.
+
+**Where this leaves the paper.** The honest claims are now:
+- a decoder never recalibrated decays 5.7× over 20 months;
+- confidence and self-training are unsafe under that drift: naive self-training harms nearly every session, and entropy-based acceptance cannot tell help from harm;
+- safe gating avoids harm only by refusing to update;
+- a few labelled sentences per session recover about half the gap, and labels build on each other.
+
+The open, valuable question is the **label budget**: how few labelled sentences, how rarely, keep a speech BCI usable. That is the next experiment, and H2 is the second-participant check.

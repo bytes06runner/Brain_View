@@ -161,7 +161,7 @@ if __name__ == '__main__':
                 adm = np.flatnonzero(half)[:N_SUP_FEW if method in ('sup20', 'ask20') else None]; targets = [t['phonemes'] for t in unl]
             else:
                 ok = np.ones(len(xu), bool) if method == 'naive' else ent <= tau
-                if method == 'selflex':
+                if method in ('selflex', 'ask20'):        # (fixed after E15: ask20 ran without this filter)
                     ok &= np.array([lexcheck.lex_rate(h, prons)[0] == 1.0 for h in hyp])
                 adm = np.flatnonzero(half & ok)
                 targets = hyp

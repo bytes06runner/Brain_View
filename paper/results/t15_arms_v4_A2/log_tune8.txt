@@ -1,0 +1,4 @@
+tau=0.1383 (admits 94% of calibration-period val at PER<=0.1); cfg={'alpha': 0.1, 'lr_map': 0.001, 'lr_gru': 1e-05, 'epochs': 10, 'anchor': 1.0, 'bs': 16, 'kappa': 0.85, 'update_gru': True}
+15 t15.2023.10.20 frozen=0.181 before=0.181 after=0.178 admitted=49 adm_PER=0.000 accepted=1 monitor=0.099 asked=0
+16 t15.2023.10.22 frozen=0.157 before=0.185 after=0.128 admitted=67 adm_PER=0.000 accepted=1 monitor=0.137 asked=0
+17 t15.2023.11.03 frozen=0.265 before=0.292 after=0.202 admitted=75 adm_PER=0.000 accepted=1 monitor=0.114 asked=0

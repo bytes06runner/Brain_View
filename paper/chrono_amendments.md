@@ -29,3 +29,5 @@
 **Engineering.** Jobs now run at most two per GPU, after sup20 ran out of memory in E14.
 
 **Before any result.** This amendment and the code (`selfcal.py`, `kaggle/build_experiments.py`) are hashed below before the job is pushed.
+
+**A2 deviation, found after the results (E15).** `ask20` was specified as selflex plus asking. In the code the lexicon filter tested `method == 'selflex'` only, so ask20 ran as **selfcal plus asking**. It is reported as run. The code is fixed for future runs. ask20 asked on 21 of 24 headline sessions, so the label-free part affected only 3 of them.

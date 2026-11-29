@@ -1,13 +1,12 @@
 # Brain View · Vision Neuro
 
-**A speech brain–computer interface that keeps itself working, and knows when to ask for help.**
+**Can a speech brain–computer interface keep itself working, and know when to ask for help?**
 
 People with paralysis can now speak through an implant: electrode arrays in motor cortex record attempted speech, and a neural network turns it into text. But brain signals drift from day to day, so decoders lose accuracy unless the user regularly reads out labelled sentences to recalibrate them. Vision Neuro studies how a decoder can **maintain itself from everyday use alone, never make things worse, and detect when it can no longer fix itself and must request a short recalibration.**
 
 Everything here uses real, public recordings from people with implants. Results are preregistered, re-derived by independent code, and negative results are reported as plainly as positive ones.
 
-> **Status (29 Nov 2026): work in progress, no breakthrough claimed yet.** The cost of drift and the failure of confidence-based self-training are measured and verified. The first full test of label-free self-maintenance was **negative**: it recovered at most 3% of the lost accuracy (E14). A re-run with a properly tuned update recipe is under way, and a confirmatory replication on a second participant is locked and queued.
-
+> **Status (29 Nov 2026): work in progress, no breakthrough claimed.** Over 20 months a never-recalibrated decoder goes from 10.8% to 57.5% phoneme error. With a properly tuned update recipe, labelled recalibration brings the later sessions from 61.5% to 30.0%, and **20 labelled sentences per session recover about half of the loss**. **Label-free self-maintenance recovered nothing** (E14, E15). Unguarded self-training made 22 of 24 sessions worse, and our safety gates avoided harm only by refusing to update. The current focus is the **label budget** (how few labelled sentences, how rarely) and a confirmatory replication on a second participant.
 [![Speech BCI viewer](ibl/viewer/speech-preview.png)](ibl/viewer/speech.html)
 
 *The interactive viewer's Speech BCI page: every session over 611 days, each maintenance arm, the confidence failure and the "ask for help" monitor. It runs offline; see [Interactive viewer](#interactive-viewer).*
@@ -74,6 +73,8 @@ Open <http://127.0.0.1:8765/speech.html>. The same site holds the earlier studie
 
 | E14 | Does label-free self-maintenance recover the lost accuracy? | **Not as first configured.** Across 27 deployment sessions, frozen 0.575 → supervised 0.404. The label-free arms recovered **≤ 3%** of that gap (selfcal 2.7%, selflex 0.6%, naive −0.4%). The do-no-harm gate kept the lexicon variant from harming any session, but selfcal breached the 2-point margin twice and naive four times. With only 20 labels per session, 38% of the gap was recovered. The update recipe turned out to be far too weak (about 15 gradient steps per session), so a tuned re-run under [amendment A2](paper/chrono_amendments.md) is in progress. |
 
+| E15 | Does it work with a properly tuned update? (amendment A2: recipe chosen on sessions 15–17, headline on 18–44) | **No.** Labelled updates now work well: frozen 0.615 → supervised **0.300**, and 20 labels per session → **0.459** (50% of the gap). Without labels: selfcal −1.2%, selflex +0.2%. Unguarded self-training (naive) made **22 of 24** sessions worse. A label-free "do-no-harm" gate is not a harm detector, because self-training lowers output entropy whether or not it helps. The "ask when the monitor fires" arm asked on 21 of 24 sessions: drift here is too fast for asking rarely to pay off. |
+
 **What this means.** No single label-free signal we tested can rescue a badly drifted decoder (even an oracle's best 10% of sentences are 13% wrong once PER passes about 0.5). A useful BCI must therefore **track drift continuously while error is still low** (about 22% in the first month) and **ask for a short recalibration** when its monitor fires.
 
 ---
@@ -87,7 +88,7 @@ On each new day the decoder sees only the user's unlabelled attempts, and does t
 3. **Do-no-harm gate.** On the held-out half, it accepts the update only if entropy drops *and* the new outputs agree with the old ones (≥ 85%). Otherwise it **rolls back**.
 4. **Recalibration request** (in progress). A session-level monitor decides when self-maintenance is no longer safe and a few labelled sentences are needed.
 
-Arms compared over the 30 deployment sessions, chained day after day:
+Arms compared over the deployment sessions, chained day after day:
 
 | Arm | What it uses |
 |---|---|
@@ -96,6 +97,7 @@ Arms compared over the 30 deployment sessions, chained day after day:
 | selfcal | risk-controlled pseudo-labels + do-no-harm gate |
 | selflex | selfcal + every decoded word must be in the CMU dictionary (exploratory on T15, [amendment A1](paper/chrono_amendments.md)) |
 | sup20 | 20 true labelled sentences per session (realistic short recalibration) |
+| ask20 | selfcal, but uses 20 labels when the session monitor fires (exploratory; ran without its lexicon filter, a disclosed deviation) |
 | supervised | all labelled sentences of the session (upper reference) |
 
 The primary summary is the **share of the frozen→supervised gap recovered**, plus every session and the worst one. Any session where a method is worse than frozen by more than 0.02 is reported.
@@ -110,10 +112,11 @@ The primary summary is the **share of the frozen→supervised gap recovered**, p
 | Cost of drift, confidence failure, lexical and error analyses, session monitor (E9–E13) | ✅ done, independently verified |
 | Figure 1; scoring scripts committed before the arm results existed | ✅ done |
 | Self-maintenance arms on T15, first run (E14) | ✅ done: **negative**, ≤ 3% recovered; update recipe too weak |
-| **Tuned re-run** (amendment A2: recipe chosen on sessions 15–17, headline on 18–44, plus the "ask when needed" arm) | ⏳ running on Kaggle |
+| Tuned re-run under amendment A2 (E15) | ✅ done: labelled updates strong, label-free still ≈ 0% |
+| **Label-budget study:** how few labelled sentences, and how rarely, keep the decoder usable | next |
+| **Confirmatory replication on a second participant** (T5 handwriting, FALCON H2) | ⏳ launching on Kaggle |
 | Interactive Speech BCI viewer page | ✅ done |
-| **Confirmatory replication on a second participant** (T5 handwriting, FALCON H2), [protocol locked](paper/h2_protocol.md) before any H2 model existed | queued next |
-| Method revision based on results; recalibration-request policy as its own arm | to do |
+| Paper framing revised to the evidence: safety of self-training, label budget, recalibration trigger | in progress |
 | Baselines and ablations reviewers expect; paper draft and figures | to do |
 | Public results page and clean code release | to do |
 

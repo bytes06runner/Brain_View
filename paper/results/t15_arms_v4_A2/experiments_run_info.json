@@ -1,0 +1,150 @@
+{
+ "gpu": "Tesla T4\nTesla T4\n",
+ "files_verified": 127,
+ "checkpoint_dir": "/kaggle/input/notebooks/srijeetbanerjee/t15-chrono-resume-8001/out/run_from_8001/checkpoint",
+ "best_checkpoint_sha256": "ffb61f3bce16bb8c8e2311be999d7ea00dbc383e5a3abe919252aa6441659371",
+ "tune_exit": {
+  "tune0": 0,
+  "tune1": 0,
+  "tune3": 0,
+  "tune2": 0,
+  "tune6": 0,
+  "tune7": 0,
+  "tune8": 0,
+  "tune9": 0,
+  "tune5": 0,
+  "tune4": 0,
+  "tune12": 0,
+  "tune13": 0,
+  "tune14": 0,
+  "tune15": 0,
+  "tune10": 0,
+  "tune11": 0,
+  "tune16": 0,
+  "tune17": 0
+ },
+ "tune": [
+  {
+   "mean_per": 0.1694,
+   "lr_map": 0.001,
+   "epochs": 10,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.1694,
+   "lr_map": 0.001,
+   "epochs": 30,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.1729333333333333,
+   "lr_map": 0.0003,
+   "epochs": 30,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.17663333333333334,
+   "lr_map": 0.0003,
+   "epochs": 3,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.18303333333333335,
+   "lr_map": 0.0003,
+   "epochs": 30,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.18530000000000002,
+   "lr_map": 0.0003,
+   "epochs": 10,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.18566666666666665,
+   "lr_map": 0.0003,
+   "epochs": 10,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.18676666666666666,
+   "lr_map": 0.001,
+   "epochs": 3,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.1930333333333333,
+   "lr_map": 0.001,
+   "epochs": 30,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.20086666666666667,
+   "lr_map": 0.001,
+   "epochs": 10,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.20166666666666666,
+   "lr_map": 0.0003,
+   "epochs": 3,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.20379999999999998,
+   "lr_map": 0.003,
+   "epochs": 30,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.21046666666666666,
+   "lr_map": 0.001,
+   "epochs": 3,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.21243333333333334,
+   "lr_map": 0.003,
+   "epochs": 10,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.21836666666666668,
+   "lr_map": 0.003,
+   "epochs": 3,
+   "lr_gru": 1e-05
+  },
+  {
+   "mean_per": 0.22463333333333335,
+   "lr_map": 0.003,
+   "epochs": 30,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.2368,
+   "lr_map": 0.003,
+   "epochs": 10,
+   "lr_gru": 0.0001
+  },
+  {
+   "mean_per": 0.24710000000000001,
+   "lr_map": 0.003,
+   "epochs": 3,
+   "lr_gru": 0.0001
+  }
+ ],
+ "cfg": {
+  "lr_map": 0.001,
+  "epochs": 10,
+  "lr_gru": 1e-05
+ },
+ "arms_exit": {
+  "selflex": 0,
+  "ask20": 0,
+  "selfcal": 0,
+  "sup20": 0,
+  "naive": 0,
+  "supervised": 0
+ },
+ "hours": 0.9406892642709944
+}
