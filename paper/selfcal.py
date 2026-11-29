@@ -29,7 +29,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'paper'))
 import model_io, t15, lexcheck
 
-N_CAL = 15
+import os
+TASK = os.environ.get('TASK', 't15')
+N_CAL = int(os.environ.get('N_CAL', 15))
 N_SUP_FEW = 20
 GATED = ('selfcal', 'selflex')
 CFG = dict(alpha=0.10, lr_map=3e-4, lr_gru=1e-5, epochs=3, anchor=1.0, bs=16, kappa=0.85, update_gru=True)
@@ -122,7 +124,7 @@ if __name__ == '__main__':
     tau, coverage = calibrate_tau(dec, cfg['alpha'])
     print(f'tau={tau:.4f} (admits {coverage:.0%} of calibration-period val at PER<={cfg["alpha"]})', flush=True)
     W, b = dec.W[N_CAL - 1].clone(), dec.B[N_CAL - 1].clone()
-    out = ROOT / f'paper/selfcal_{method}{"_TEST" if TEST else ""}.csv'
+    out = ROOT / f'paper/{"" if TASK == "t15" else TASK + "_"}selfcal_{method}{"_TEST" if TEST else ""}.csv'
     with out.open('w') as f:
         wr = csv.writer(f)
         wr.writerow(['session', 'idx', 'method', 'n_unlabeled', 'n_admitted', 'admitted_true_per', 'accepted',

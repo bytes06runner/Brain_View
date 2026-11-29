@@ -10,20 +10,30 @@ Caches logits in data/t15_chrono/logits/ (git-ignored); writes paper/lexcheck.cs
 """
 import csv, sys
 from pathlib import Path
+import os
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'paper'))
 import t15
 
+TASK = os.environ.get('TASK', 't15')       # 't15': phoneme ids, words are pronunciations; 'h2': character ids
 N_CAL = 15
-SEP = 40                                    # word-boundary class '|'
-import os
+SEP = 40                                    # T15 word-boundary class '|'
+H2_CHARS = ['BLANK'] + list("abcdefghijklmnopqrstuvwxyz") + ['>', '~', ',', '?', "'"]   # as in h2_convert.py
+H2_SEP = {27, 28}                           # '>' space and '~' period end a word; ',' and '?' are stripped
 CMU = Path(os.environ.get('CMUDICT', ROOT / 'data/cmudict/cmudict.dict'))    # cmusphinx/cmudict @0f8072f8, BSD-2; sha256 81917843...3d22
 CACHE = ROOT / 'data/t15_chrono/logits'
 
 
 def lexicon():
+    if TASK == 'h2':                         # handwriting: the set of spelled CMU words
+        return {line.split()[0].split('(')[0].lower(): 1 for line in CMU.read_text(encoding='latin-1').splitlines()
+                if line and not line.startswith(';;;')}
+    return _prons()
+
+
+def _prons():
     """Set of pronunciations (tuples of T15 phoneme ids, stress removed) and the word for each."""
     idx = {p: i for i, p in enumerate(t15.PHONEMES)}
     prons = {}
@@ -40,6 +50,17 @@ def lexicon():
 
 
 def words(seq):
+    if TASK == 'h2':
+        out, cur = [], ''
+        for k in list(seq) + [27]:
+            k = int(k)
+            if k in H2_SEP:
+                if cur:
+                    out.append(cur)
+                cur = ''
+            elif H2_CHARS[k] not in (',', '?'):
+                cur += H2_CHARS[k]
+        return out
     out, cur = [], []
     for k in list(seq) + [SEP]:
         if k == SEP:
