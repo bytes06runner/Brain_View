@@ -40,6 +40,10 @@ Open <http://127.0.0.1:8765/speech.html>. The same site holds the earlier studie
 
 *Figure 1. A decoder trained on the first 65 days and never updated, applied to the next 20 months (participant T15). **a:** phoneme error rises from 10.8% to 57.5%. **b:** a confidence threshold set on early days to admit sentences with ≤10% error admits sentences with 41% error later on, so the decoder becomes confidently wrong. Regenerate with `paper/fig_drift.py`.*
 
+![Maintenance arms on both participants](paper/figures/fig2_arms.png)
+
+*Figure 2. Maintenance arms chained through deployment on two participants, with the update recipe tuned on T15 sessions 15–17 and applied unchanged to H2. Labelled recalibration (blue, orange) keeps error far below the frozen decoder (gray). Label-free arms do not: the gated arm (green) tracks frozen, and unguarded self-training (yellow) is worse than frozen on most sessions. In panel b the gated arm kept no update, so it lies exactly on top of frozen. H2 has no 20-label arm because each session holds only about 7 labelled sentences. Regenerate with `paper/fig_arms.py`.*
+
 ---
 
 ## Contents
