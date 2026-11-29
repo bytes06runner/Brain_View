@@ -72,7 +72,11 @@ def update(dec, W, b, xs, targets, cfg):
             p.requires_grad_(True)
         groups.append(dict(params=gru, lr=cfg['lr_gru']))
     opt = torch.optim.Adam(groups)
-    dec.model.train(False)                     # deterministic (no dropout) updates
+    # cuDNN can only backpropagate through an RNN in training mode; keep updates deterministic by zeroing the GRU's
+    # inter-layer dropout for the duration (our forward() never applies the day-layer dropout module).
+    gru_dropout = dec.model.gru.dropout
+    dec.model.gru.dropout = 0.0
+    dec.model.train(True)
     idx = [k for k in range(len(xs)) if len(targets[k]) > 0]
     rng = np.random.default_rng(0)
     for _ in range(cfg['epochs']):
@@ -90,6 +94,8 @@ def update(dec, W, b, xs, targets, cfg):
             opt.step(); opt.zero_grad()
     for p in dec.model.parameters():
         p.requires_grad_(False)
+    dec.model.gru.dropout = gru_dropout
+    dec.model.train(False)
     return W.detach().cpu(), b.detach().cpu()
 
 

@@ -2,7 +2,8 @@
 
 Inputs: the training job's output (kernel source) and the T15 data mirror. Runs, in order:
   chrono_eval.py (frozen decoder over sessions 15-44), then selfcal.py arms: naive, selfcal, supervised.
-Usage: python build_experiments.py <training_kernel_slug>
+Usage: python build_experiments.py <training_kernel_slug> [comma-separated arms: frozen,naive,selfcal,supervised]
+Arms run concurrently, spread over the visible GPUs; each writes log_<arm>.txt as it goes.
 """
 import base64, json, sys
 from pathlib import Path
@@ -10,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
 train_kernel = sys.argv[1]
+ARMS = sys.argv[2].split(',') if len(sys.argv) > 2 else ['frozen', 'naive', 'selfcal', 'supervised']
 FILES = ['t15.py', 'model_io.py', 'chrono_eval.py', 'selfcal.py']
 blobs = {f: base64.b64encode((PAPER / f).read_bytes()).decode() for f in FILES}
 MANIFEST = (PAPER / 't15_hdf5.sha256').read_text().strip()
@@ -50,22 +52,29 @@ subprocess.run(f"git clone -q https://github.com/Neuroprosthetics-Lab/nejm-brain
 os.makedirs("/kaggle/working/vn/paper", exist_ok=True)
 for name, b in BLOBS.items():
     open(f"/kaggle/working/vn/paper/{name}", "wb").write(base64.b64decode(b))
-env = dict(os.environ, T15_DATA=os.path.dirname(root), NEJM_REPO="/kaggle/temp/repo")
-runs = [["chrono_eval.py", ck, "cuda"], ["selfcal.py", ck, "naive", "cuda"],
-        ["selfcal.py", ck, "selfcal", "cuda"], ["selfcal.py", ck, "supervised", "cuda"]]
+env = dict(os.environ, T15_DATA=os.path.dirname(root), NEJM_REPO="/kaggle/temp/repo", OMP_NUM_THREADS="1")
+torch_gpus = len([g for g in info["gpu"].splitlines() if g.strip()])
+ARMS = __ARMS__
+devs = ["cuda:%d" % (i % max(1, torch_gpus)) for i in range(len(ARMS))]
+procs = []
+for arm, dev in zip(ARMS, devs):
+    r = ["chrono_eval.py", ck, dev] if arm == "frozen" else ["selfcal.py", ck, arm, dev]
+    log = open(f"/kaggle/working/vn/paper/log_{arm}.txt", "w")
+    p = subprocess.Popen([sys.executable, "-I", "-W", "ignore", f"/kaggle/working/vn/paper/{r[0]}"] + r[1:], env=env,
+                         stdout=log, stderr=subprocess.STDOUT, text=True)
+    procs.append((arm, dev, p, time.time()))
+    print("started", arm, "on", dev, flush=True)
 info["runs"] = []
-for r in runs:
-    t = time.time()
-    p = subprocess.run([sys.executable, "-I", "-W", "ignore", f"/kaggle/working/vn/paper/{r[0]}"] + r[1:], env=env, capture_output=True, text=True)
-    print(" ".join(r[:1] + r[2:]), "exit", p.returncode, f"{(time.time()-t)/60:.1f} min", flush=True)
-    print(p.stdout[-6000:], flush=True)
-    if p.returncode: print(p.stderr[-4000:], flush=True)
-    info["runs"].append(dict(cmd=r[0], args=r[2:], exit=p.returncode, minutes=(time.time() - t) / 60))
+for arm, dev, p, t in procs:
+    p.wait()
+    print(arm, dev, "exit", p.returncode, f"{(time.time()-t)/60:.1f} min", flush=True)
+    print(open(f"/kaggle/working/vn/paper/log_{arm}.txt").read()[-6000:], flush=True)
+    info["runs"].append(dict(arm=arm, device=dev, exit=p.returncode, minutes=(time.time() - t) / 60))
 info["hours"] = (time.time() - t0) / 3600
 json.dump(info, open("/kaggle/working/vn/paper/experiments_run_info.json", "w"), indent=1)
 print(json.dumps(info, indent=1))
 '''
-script = script.replace('__BLOBS__', json.dumps(blobs)).replace('__MANIFEST__', MANIFEST)
+script = script.replace('__ARMS__', json.dumps(ARMS)).replace('__BLOBS__', json.dumps(blobs)).replace('__MANIFEST__', MANIFEST)
 out = HERE / 'kernel_experiments'
 out.mkdir(exist_ok=True)
 (out / 't15_experiments.py').write_text(script)

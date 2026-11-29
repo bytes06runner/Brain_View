@@ -135,3 +135,50 @@ The Kaggle resume job finished 21:17 UTC 28 Nov: exit 0, 6.17 h, no time-guard s
 | final | 0.1075 |
 
 For comparison, the released all-session model has val PER 0.101 across all 45 sessions. The full log is in `paper/kaggle/train_resume8001.log`. The deployment experiments job (`t15-chrono-experiments`) was launched automatically at 21:27 UTC.
+
+## 2026-11-29 — deployment period, frozen decoder (first genuinely held-out result)
+
+**E9 · Frozen chronological decoder over 20 months.** Kaggle job `t15-chrono-experiments` v2 used checkpoint `run_from_8001/checkpoint/best_checkpoint`, SHA-256 ffb61f3b…9371. All 127 HDF5 files were verified. The model was trained on sessions 0–14 only (days 0–65). It decodes every later session with session 14's day map and no labels (`chrono_frozen.csv`, 1,426 sentences).
+
+| Period | Sessions | PER |
+|---|---|---|
+| Calibration (own maps) | 1–14 | 0.108 |
+| Deployment, days 70–100 | 15–20 | 0.222 |
+| Deployment, days 107–140 | 21–26 | 0.534 |
+| Deployment, days 198–308 | 27–35 | 0.653 |
+| Deployment, days 343–611 | 36–44 | 0.712 |
+| Deployment, all | 15–44 | **0.575** (5.3× calibration) |
+
+- Session PER rises with days since calibration (Spearman 0.91, p = 6e-11).
+- The jump between day 100 (0.29) and day 107 (0.53) happens across a one-week gap.
+- **Independent reproduction:** the same checkpoint run locally on CPU (`lexcheck.py`) gives identical edit counts on all 1,426 sentences.
+
+**E10 · Confidence-based risk control breaks under drift.** tau is set from calibration-period val so that admitted sentences have PER ≤ 0.10. That admits 94% of calibration val at PER 0.099. On deployment it admits 32% at PER **0.410**. By period:
+
+| Days | Admitted | Admitted PER | All PER |
+|---|---|---|---|
+| 66–100 | 84% | 0.184 | 0.212 |
+| 100–150 | 35% | 0.433 | 0.518 |
+| 150–400 | 19% | 0.664 | 0.678 |
+| 400–700 | 14% | 0.691 | 0.712 |
+
+The decoder becomes confidently wrong. In-distribution calibration of pseudo-label risk (the implicit assumption of confidence-gated self-training such as CORP/ALIGN) gives no guarantee after drift. This repeats, on a speech decoder, the FALCON trust-study lesson.
+
+**E11 · Lexical validity (CMU dictionary, decoder-independent).** `lexcheck.py` uses `data/cmudict/cmudict.dict` (cmusphinx, BSD-2, sha256 81917843…3d22). 99.8% of reference words are in the dictionary, so the inventory maps cleanly.
+- Sentence-level Spearman with PER: calibration −0.77, deployment only −0.28.
+- In sessions 15–20, all-words-valid sentences (24%) have PER 0.135, against 0.196 for entropy-admitted ones.
+- After day 100, all-valid sentences are as wrong as the rest (0.66–0.70). Drifted outputs are often strings of real but wrong words.
+- At matched deployment coverage, admitted PER is no better than entropy:
+
+| Coverage | Entropy | Lexical | Oracle |
+|---|---|---|---|
+| 10% | 0.28 | 0.42 | 0.13 |
+| 30% | 0.40 | 0.48 | 0.31 |
+
+**E12 · Error composition.** Substitutions dominate. Deletions grow with time: del/ref 0.02 in calibration, 0.33 after day 343; hyp/ref length 1.00 → 0.68. Speaking rate varies too much across trials for a length prior (Spearman of emitted-rate with PER −0.26).
+
+**Implication.** No per-sentence label-free signal we tested (entropy, max-prob, lexicality, emission rate) finds reliable pseudo-labels once PER exceeds about 0.5; even an oracle's best 10% sits at PER 0.13. Drift must be **tracked while error is still low** (sessions 15–20 are at 0.22), not repaired after the fact. The sequential self-calibration arms test exactly this.
+
+**E13 · Session-level monitor.** Fitting session PER ~ session mean entropy on the 14 calibration sessions only and predicting deployment sessions: Spearman 0.84. A "PER > 0.2" alarm catches 22 of 24 bad sessions with 0 false alarms. It underestimates magnitude (predicted mean 0.36 vs true 0.55), so it is a recalibration trigger, not an error estimate.
+
+**Self-calibration arms crashed.** cuDNN refuses RNN backward in eval mode, and the local smoke test ran on CPU, so it missed this. Fix: `update()` runs in train mode with the GRU's inter-layer dropout set to 0 for the update, then restores it. Checked: eval and train(dropout = 0) outputs are identical (max |Δ| = 0.0). The job builder now runs arms concurrently across the two T4s, with per-arm logs. Re-push waited for a free Kaggle GPU slot (both slots were busy with the user's other projects).
