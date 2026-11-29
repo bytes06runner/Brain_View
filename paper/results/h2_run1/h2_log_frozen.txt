@@ -1,0 +1,28 @@
+0 h2.2022.05.18 day   0 own 0.0193
+1 h2.2022.05.23 day   5 own 0.0037
+2 h2.2022.05.25 day   7 own 0.0243
+3 h2.2022.06.01 day  14 own 0.0084
+4 h2.2022.06.03 day  16 own 0.018
+5 h2.2022.06.06 day  19 own 0.033
+6 h2.2022.06.08 day  21 own 0.0298
+7 h2.2022.06.13 day  26 own 0.0192
+8 h2.2022.06.15 day  28 own 0.0272
+9 h2.2022.06.22 day  35 own 0.0145
+10 h2.2022.09.01 day 106 frozen 0.3016
+11 h2.2022.09.29 day 134 frozen 0.3352
+12 h2.2022.10.06 day 141 frozen 0.4683
+13 h2.2022.10.18 day 153 frozen 0.4835
+14 h2.2022.10.25 day 160 frozen 0.5699
+15 h2.2022.10.27 day 162 frozen 0.587
+16 h2.2022.11.01 day 167 frozen 0.5441
+17 h2.2022.11.03 day 169 frozen 0.5226
+18 h2.2022.12.08 day 204 frozen 0.4443
+19 h2.2022.12.15 day 211 frozen 0.3522
+20 h2.2023.02.28 day 286 frozen 0.4572
+21 h2.2023.04.17 day 334 frozen 0.6322
+22 h2.2023.05.31 day 378 frozen 0.6791
+23 h2.2023.06.28 day 406 frozen 0.7328
+24 h2.2023.08.16 day 455 frozen 0.7156
+25 h2.2023.10.09 day 509 frozen 0.513
+calibration PER 0.0215 sentences 99
+deployment PER 0.4785 sentences 165

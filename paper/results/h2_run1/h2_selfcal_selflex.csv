@@ -1,0 +1,12 @@
+session,idx,method,n_unlabeled,n_admitted,admitted_true_per,accepted,gate_agree,gate_ent_before,gate_ent_after,per_frozen,per_before,per_after,seconds,monitor_pred,asked
+h2.2022.09.01,10,selflex,15,0,nan,0,nan,nan,nan,0.3016,0.3016,0.3016,3,0.0979,0
+h2.2022.09.29,11,selflex,12,0,nan,0,nan,nan,nan,0.3352,0.3352,0.3352,2,0.1275,0
+h2.2022.10.06,12,selflex,12,0,nan,0,nan,nan,nan,0.4683,0.4683,0.4683,3,0.1763,0
+h2.2022.10.18,13,selflex,12,0,nan,0,nan,nan,nan,0.4835,0.4835,0.4835,3,0.16,0
+h2.2022.10.25,14,selflex,12,0,nan,0,nan,nan,nan,0.5699,0.5699,0.5699,2,0.1958,0
+h2.2022.10.27,15,selflex,12,0,nan,0,nan,nan,nan,0.587,0.587,0.587,2,0.1943,0
+h2.2022.11.01,16,selflex,12,0,nan,0,nan,nan,nan,0.5441,0.5441,0.5441,2,0.1628,0
+h2.2022.11.03,17,selflex,12,0,nan,0,nan,nan,nan,0.5226,0.5226,0.5226,3,0.1677,0
+h2.2022.12.08,18,selflex,12,0,nan,0,nan,nan,nan,0.4443,0.4443,0.4443,3,0.1596,0
+h2.2022.12.15,19,selflex,6,0,nan,0,nan,nan,nan,0.3522,0.3522,0.3522,2,0.1715,0
+h2.2023.02.28,20,selflex,12,0,nan,0,nan,nan,nan,0.4572,0.4572,0.4572,3,0.136,0

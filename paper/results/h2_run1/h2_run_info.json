@@ -1,0 +1,229 @@
+{
+ "gpu": "Tesla T4\nTesla T4\n",
+ "assets_verified": 47,
+ "sessions": [
+  [
+   "h2.2022.05.18",
+   "calibration",
+   24,
+   8
+  ],
+  [
+   "h2.2022.05.23",
+   "calibration",
+   39,
+   11
+  ],
+  [
+   "h2.2022.05.25",
+   "calibration",
+   29,
+   9
+  ],
+  [
+   "h2.2022.06.01",
+   "calibration",
+   39,
+   11
+  ],
+  [
+   "h2.2022.06.03",
+   "calibration",
+   39,
+   11
+  ],
+  [
+   "h2.2022.06.06",
+   "calibration",
+   38,
+   11
+  ],
+  [
+   "h2.2022.06.08",
+   "calibration",
+   20,
+   7
+  ],
+  [
+   "h2.2022.06.13",
+   "calibration",
+   39,
+   11
+  ],
+  [
+   "h2.2022.06.15",
+   "calibration",
+   29,
+   9
+  ],
+  [
+   "h2.2022.06.22",
+   "calibration",
+   39,
+   11
+  ],
+  [
+   "h2.2022.09.01",
+   "deployment",
+   15,
+   17
+  ],
+  [
+   "h2.2022.09.29",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2022.10.06",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2022.10.18",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2022.10.25",
+   "deployment",
+   12,
+   13
+  ],
+  [
+   "h2.2022.10.27",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2022.11.01",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2022.11.03",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2022.12.08",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2022.12.15",
+   "deployment",
+   6,
+   8
+  ],
+  [
+   "h2.2023.02.28",
+   "deployment",
+   12,
+   14
+  ],
+  [
+   "h2.2023.04.17",
+   "deployment",
+   0,
+   3
+  ],
+  [
+   "h2.2023.05.31",
+   "deployment",
+   0,
+   3
+  ],
+  [
+   "h2.2023.06.28",
+   "deployment",
+   0,
+   3
+  ],
+  [
+   "h2.2023.08.16",
+   "deployment",
+   0,
+   3
+  ],
+  [
+   "h2.2023.10.09",
+   "deployment",
+   0,
+   3
+  ]
+ ],
+ "amp_dtype": "fp16",
+ "batches": 10000,
+ "commit": "980a5b7e96392210edf976d76bdb5d15d2e0e62b",
+ "torch": "2.11.0+cu130",
+ "train": {
+  "u768x5": {
+   "exit": 0,
+   "guard": false
+  },
+  "u512x3": {
+   "exit": 0,
+   "guard": false
+  }
+ },
+ "calibration_val_cer": {
+  "u768x5": 0.021538461538461538,
+  "u512x3": 0.02205128205128205
+ },
+ "selected": "u768x5",
+ "arms": [
+  {
+   "arm": "frozen",
+   "exit": 0,
+   "minutes": 0.500076973438263
+  },
+  {
+   "arm": "selfcal",
+   "exit": 0,
+   "minutes": 0.8334626078605651
+  },
+  {
+   "arm": "selflex",
+   "exit": 0,
+   "minutes": 0.8334323644638062
+  },
+  {
+   "arm": "naive",
+   "exit": 0,
+   "minutes": 1.1668644348780315
+  },
+  {
+   "arm": "selfcal_A2",
+   "exit": 0,
+   "minutes": 0.8334077676137288
+  },
+  {
+   "arm": "supervised",
+   "exit": 0,
+   "minutes": 1.3335031628608705
+  },
+  {
+   "arm": "selflex_A2",
+   "exit": 0,
+   "minutes": 0.8333774169286092
+  },
+  {
+   "arm": "naive_A2",
+   "exit": 0,
+   "minutes": 1.83348175684611
+  },
+  {
+   "arm": "supervised_A2",
+   "exit": 0,
+   "minutes": 1.5000459869702658
+  }
+ ],
+ "hours": 1.6804273557662963
+}

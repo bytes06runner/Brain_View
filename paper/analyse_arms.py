@@ -24,12 +24,13 @@ ARMS += sorted({p.stem[len(PREFIX) + 8:-len(TAG) or None] for p in D.glob(f'{PRE
                key=lambda a: tuple(int(v) for v in a[3:].split('_every')))       # label-budget arms (A3)
 import os
 SKIP = int(os.environ.get('SKIP', 0))
+N_CAL = int(os.environ.get('N_CAL', 15))       # 10 for H2
 HARM = 0.02
 BANDS = [(0, 100), (100, 200), (200, 400), (400, 10_000)]
 
 edits, nref, day = defaultdict(int), defaultdict(int), {}
 for r in csv.DictReader(open(FROZEN)):
-    if r['period'] == 'deployment' and int(r['idx']) >= 15 + SKIP:
+    if r['period'] == 'deployment' and int(r['idx']) >= N_CAL + SKIP:
         edits[r['session']] += int(r['edits']); nref[r['session']] += int(r['n_ref']); day[r['session']] = int(r['day'])
 frozen = {s: edits[s] / nref[s] for s in nref}
 
@@ -76,7 +77,8 @@ if summary:
     print(' | '.join(keys))
     for r in summary:
         print(' | '.join(str(r[k]) for k in keys))
-    band_frozen = {f'per_d{lo}_{hi}': round(pooled({s: frozen[s] for s in nref if lo <= day[s] < hi}), 4) for lo, hi in BANDS}
+    band_frozen = {f'per_d{lo}_{hi}': round(pooled({s: frozen[s] for s in nref if lo <= day[s] < hi}), 4)
+                   for lo, hi in BANDS if any(lo <= day[s] < hi for s in nref)}
     print('frozen by band:', band_frozen)
     with (D / f"arms_summary{TAG}{f'_skip{SKIP}' if SKIP else ''}.csv").open('w') as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(summary)

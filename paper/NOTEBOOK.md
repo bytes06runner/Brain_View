@@ -254,3 +254,47 @@ By day band, supervised vs frozen: 0.091 vs 0.191 (days < 100), 0.218 vs 0.525, 
 - a few labelled sentences per session recover about half the gap, and labels build on each other.
 
 The open, valuable question is the **label budget**: how few labelled sentences, how rarely, keep a speech BCI usable. That is the next experiment, and H2 is the second-participant check.
+
+## 29 Nov 2026 · E16: H2 confirmatory replication (participant T5, handwriting)
+
+Kaggle `h2-chrono-replication` v1: 1.7 h on 2×T4, every step exit 0. All 47 DANDI assets SHA-verified. Results in `paper/results/h2_run1/` (per-sentence and per-session statistics only; FALCON H2 is CC-BY-4.0). The model checkpoints stay local (`data/h2_run1/out`).
+
+**Base model.** Capacity was chosen on calibration val CER only, before any deployment session was decoded: 5×768 at 0.0215 vs 3×512 at 0.0221, so the official capacity was selected. Training took 92 min and reached best val PER 0.0208.
+
+**Q1 · Drift cost: REPLICATED.** Calibration val CER 0.0215 (99 sentences). Deployment (sessions 10–20, days 106–286) 0.4629 (150 sentences): **21.5×**, against a 1.5× criterion. Late sessions (21–25, days 334–509, 15 sentences, frozen only): 0.656, 30.5×. Day vs session CER Spearman 0.59.
+
+**Q2 · Confidence breaks under drift: REPLICATED by the letter, but weakly and through a different mechanism.** tau = 0.1426 admits 100% of calibration val at CER 0.0215. On deployment it admits only **3 of 150** sentences (2%), at CER **0.171**, which is above 0.10 as the criterion requires. But n = 3. Unlike T15, the H2 decoder's entropy rose with drift: session mean entropy went from 0.20 to 0.50, against tau 0.14. So confidence-gating mostly **abstained** instead of admitting confidently wrong sentences. On T15 the decoder stayed confident while wrong. Both outcomes make label-free pseudo-labelling useless, in different ways.
+
+**Q3 · Safe self-calibration (locked recipe).**
+
+| Arm | Pooled CER (frozen 0.4629) | Gap recovered | Harmed (> +0.02) | Updates kept |
+|---|---|---|---|---|
+| naive | 0.4676 | −5.0% | 3 | 11 |
+| selfcal | 0.4624 | 0.5% | 0 | 1 |
+| selflex | 0.4629 | 0.0% | 0 | 0 |
+| supervised | 0.3690 | 100% | 0 | 11 |
+
+- (a) Lower pooled CER than frozen: **selfcal yes, by 0.0005 (negligible); selflex no (identical).**
+- (b) Do-no-harm: **both pass** (0 sessions harmed).
+- (c) Gap recovered: selfcal 0.5%, selflex 0%.
+- (d) naive: −5%, 3 sessions harmed.
+- **Verdict: safe but useless replicates.** The gated arms do no harm only because they almost never update.
+
+**Secondary (H2-A3): T15-A2 recipe applied unchanged.**
+
+| Arm | Pooled CER | Gap recovered | Harmed | Updates kept |
+|---|---|---|---|---|
+| naive | 0.5442 | **−35.5%** | **9 / 11** | 11 |
+| selfcal | 0.4862 | **−10.2%** | **7 / 11** | 2 |
+| selflex | 0.4629 | 0.0% | 0 | 0 |
+| supervised | **0.2335** | 100% | 0 | 11 |
+
+- **The labelled update replicates strongly:** CER halves, 0.463 → 0.234.
+- **Unguarded self-training harms most sessions**, as on T15 (9 of 11 here, 22 of 24 on T15).
+- **The label-free gate fails as a harm detector, replicated.** On the first deployment session, selfcal admitted a *single* pseudo-label with true CER 0.355. The gate accepted it (entropy 0.187 → 0.175, agreement 0.90). That one update raised session-10 CER from 0.302 to 0.332, then carried forward and worsened 7 of 11 sessions. The lexicon check (selflex) admitted nothing, so it stayed safe by abstaining.
+
+**What now holds across two participants, two tasks and two labs:**
+1. A never-recalibrated decoder degrades severely: 5.7× on T15, 21.5× on H2.
+2. Labelled recalibration works and builds on itself.
+3. Label-free self-training is unsafe under real drift. Unguarded, it harms most sessions. Gated by confidence and an entropy-or-agreement check, it either helps by ≈ 0 or is fooled by a single confidently wrong label that then propagates.
+4. **Entropy-based acceptance cannot certify an update**, because self-training lowers entropy by construction.

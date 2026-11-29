@@ -1,0 +1,5 @@
+arm,sessions,frozen_check_maxdiff,per_frozen,per_arm,gap_recovered,harmed,worst_session,worst_delta,accepted,asked,admitted_pl_per,per_d0_100,per_d100_200,per_d200_400,per_d400_10000
+naive,11,0.0,0.4629,0.5442,-0.355,9,h2.2022.12.15,0.2059,11,0,0.5286,,0.5297,0.5896,
+selfcal,11,0.0,0.4629,0.4862,-0.102,7,h2.2022.12.15,0.0531,2,0,0.492,,0.493,0.4649,
+selflex,11,0.0,0.4629,0.4629,-0.0,0,h2.2022.12.15,0.0,0,0,,,0.4729,0.4312,
+supervised,11,0.0,0.4629,0.2335,nan,0,h2.2022.09.01,-0.1233,11,0,0.0,,0.2512,0.1779,

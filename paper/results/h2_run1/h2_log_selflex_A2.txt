@@ -1,0 +1,12 @@
+tau=0.1426 (admits 100% of calibration-period val at PER<=0.1); cfg={'alpha': 0.1, 'lr_map': 0.001, 'lr_gru': 1e-05, 'epochs': 10, 'anchor': 1.0, 'bs': 16, 'kappa': 0.85, 'update_gru': True}
+10 h2.2022.09.01 frozen=0.302 before=0.302 after=0.302 admitted=0 adm_PER=nan accepted=0 monitor=0.098 asked=0
+11 h2.2022.09.29 frozen=0.335 before=0.335 after=0.335 admitted=0 adm_PER=nan accepted=0 monitor=0.127 asked=0
+12 h2.2022.10.06 frozen=0.468 before=0.468 after=0.468 admitted=0 adm_PER=nan accepted=0 monitor=0.176 asked=0
+13 h2.2022.10.18 frozen=0.483 before=0.483 after=0.483 admitted=0 adm_PER=nan accepted=0 monitor=0.160 asked=0
+14 h2.2022.10.25 frozen=0.570 before=0.570 after=0.570 admitted=0 adm_PER=nan accepted=0 monitor=0.196 asked=0
+15 h2.2022.10.27 frozen=0.587 before=0.587 after=0.587 admitted=0 adm_PER=nan accepted=0 monitor=0.194 asked=0
+16 h2.2022.11.01 frozen=0.544 before=0.544 after=0.544 admitted=0 adm_PER=nan accepted=0 monitor=0.163 asked=0
+17 h2.2022.11.03 frozen=0.523 before=0.523 after=0.523 admitted=0 adm_PER=nan accepted=0 monitor=0.168 asked=0
+18 h2.2022.12.08 frozen=0.444 before=0.444 after=0.444 admitted=0 adm_PER=nan accepted=0 monitor=0.160 asked=0
+19 h2.2022.12.15 frozen=0.352 before=0.352 after=0.352 admitted=0 adm_PER=nan accepted=0 monitor=0.172 asked=0
+20 h2.2023.02.28 frozen=0.457 before=0.457 after=0.457 admitted=0 adm_PER=nan accepted=0 monitor=0.136 asked=0
