@@ -6,7 +6,7 @@ People with paralysis can now speak through an implant: electrode arrays in moto
 
 Everything here uses real, public recordings from people with implants. Results are preregistered, re-derived by independent code, and negative results are reported as plainly as positive ones.
 
-> **Status (29 Nov 2026): work in progress, no breakthrough claimed.** Over 20 months a never-recalibrated decoder goes from 10.8% to 57.5% phoneme error. With a properly tuned update recipe, labelled recalibration brings the later sessions from 61.5% to 30.0%, and **20 labelled sentences per session recover about half of the loss**. **Label-free self-maintenance recovered nothing** (E14, E15). Unguarded self-training made 22 of 24 sessions worse, and our safety gates avoided harm only by refusing to update. The current focus is the **label budget** (how few labelled sentences, how rarely) and a confirmatory replication on a second participant.
+> **Status (29 Nov 2026): work in progress, no breakthrough claimed.** Over 20 months a never-recalibrated decoder goes from 10.8% to 57.5% phoneme error. With a properly tuned update recipe, labelled recalibration brings the later sessions from 61.5% to 30.0%, and **20 labelled sentences per session recover about half of the loss**. **Label-free self-maintenance recovered nothing** (E14, E15). Unguarded self-training made 22 of 24 sessions worse, and our safety gates avoided harm only by refusing to update. **A preregistered replication on a second participant (T5, handwriting) confirmed the pattern**: 21.5× drift, labelled recalibration halves the error, label-free self-calibration does nothing, and unguarded self-training does harm. The current focus is the **label budget**: how few labelled sentences, how rarely.
 [![Speech BCI viewer](ibl/viewer/speech-preview.png)](ibl/viewer/speech.html)
 
 *The interactive viewer's Speech BCI page: every session over 611 days, each maintenance arm, the confidence failure and the "ask for help" monitor. It runs offline; see [Interactive viewer](#interactive-viewer).*
@@ -75,6 +75,8 @@ Open <http://127.0.0.1:8765/speech.html>. The same site holds the earlier studie
 
 | E15 | Does it work with a properly tuned update? (amendment A2: recipe chosen on sessions 15–17, headline on 18–44) | **No.** Labelled updates now work well: frozen 0.615 → supervised **0.300**, and 20 labels per session → **0.459** (50% of the gap). Without labels: selfcal −1.2%, selflex +0.2%. Unguarded self-training (naive) made **22 of 24** sessions worse. A label-free "do-no-harm" gate is not a harm detector, because self-training lowers output entropy whether or not it helps. The "ask when the monitor fires" arm asked on 21 of 24 sessions: drift here is too fast for asking rarely to pay off. |
 
+| E16 | **Does it replicate on a second participant?** FALCON H2: participant T5, handwriting, different lab setup. [Protocol](paper/h2_protocol.md) locked before any H2 model existed. | **Yes.** Q1 drift: CER 0.022 → 0.463 (**21.5×**). Q2 confidence: criterion met (admitted CER 0.17 > 0.10), but on only 3 of 150 sentences, because this decoder became *less* confident and mostly abstained. Q3 gated self-calibration: no harm, but ≈ 0% of the gap recovered. With the T15-tuned recipe: supervised 0.463 → **0.234**; naive harmed **9 of 11** sessions; one accepted wrong pseudo-label in selfcal worsened 7 of 11 later sessions. [Notebook E16](paper/NOTEBOOK.md) |
+
 **What this means.** No single label-free signal we tested can rescue a badly drifted decoder (even an oracle's best 10% of sentences are 13% wrong once PER passes about 0.5). A useful BCI must therefore **track drift continuously while error is still low** (about 22% in the first month) and **ask for a short recalibration** when its monitor fires.
 
 ---
@@ -113,8 +115,8 @@ The primary summary is the **share of the frozen→supervised gap recovered**, p
 | Figure 1; scoring scripts committed before the arm results existed | ✅ done |
 | Self-maintenance arms on T15, first run (E14) | ✅ done: **negative**, ≤ 3% recovered; update recipe too weak |
 | Tuned re-run under amendment A2 (E15) | ✅ done: labelled updates strong, label-free still ≈ 0% |
-| **Label-budget study:** how few labelled sentences, and how rarely, keep the decoder usable | next |
-| **Confirmatory replication on a second participant** (T5 handwriting, FALCON H2) | ⏳ launching on Kaggle |
+| **Label-budget study** ([amendment A3](paper/chrono_amendments.md), preregistered and built): 5–40 labelled sentences every 1, 2 or 4 sessions | ⏳ waiting for Kaggle's weekly GPU quota |
+| Confirmatory replication on a second participant (T5 handwriting, FALCON H2, E16) | ✅ done: replicated |
 | Interactive Speech BCI viewer page | ✅ done |
 | Paper framing revised to the evidence: safety of self-training, label budget, recalibration trigger | in progress |
 | Baselines and ablations reviewers expect; paper draft and figures | to do |
@@ -242,7 +244,7 @@ Raw recordings are downloaded on demand into `data/` (git-ignored) and are not r
 
 ## Limitations
 
-- **One speech participant so far.** The replication on a second participant uses a different task (handwriting), so it tests generality of the method, not speech specifically.
+- **Two participants, one speech.** The replication participant performed handwriting, not speech, so it tests generality across tasks, not speech specifically. H2 deployment sessions are small (about 14 sentences each).
 - Scoring uses greedy phoneme decoding without a language model. Word error with a language model, as used clinically, is not yet reported.
 - The deployment data are the released sessions, recorded with periodic clinical recalibration. They show how signals drift, but they are not a closed-loop test of a self-maintaining BCI.
 - `selflex` was designed after looking at later-day labels on T15, so on T15 it is exploratory; its confirmatory test is H2.
