@@ -133,21 +133,31 @@ info["selected"] = best
 ck = f"{OUT}/{best}/checkpoint"
 print("calibration val CER", cer, "-> selected", best, flush=True)
 
-# 5. deployment: frozen evaluation and the self-calibration arms, concurrently
-ARMS = ["frozen", "naive", "selfcal", "selflex", "supervised"]
-runs = []
-for i, arm in enumerate(ARMS):
-    dev = f"cuda:{i % max(1, ngpu)}"
-    r = ["chrono_eval.py", ck, dev] if arm == "frozen" else ["selfcal.py", ck, arm, dev]
-    log = open(f"{P}/h2_log_{arm}.txt", "w")
-    runs.append((arm, subprocess.Popen([sys.executable, "-I", "-W", "ignore", f"{P}/{r[0]}"] + r[1:], env=env, stdout=log,
-                                       stderr=subprocess.STDOUT), time.time()))
-info["arms"] = []
-for arm, p, t in runs:
-    p.wait()
-    print(arm, "exit", p.returncode, f"{(time.time()-t)/60:.1f} min", flush=True)
-    print(open(f"{P}/h2_log_{arm}.txt").read()[-5000:], flush=True)
-    info["arms"].append(dict(arm=arm, exit=p.returncode, minutes=(time.time() - t) / 60))
+# 5. deployment. Primary (locked protocol): frozen + arms with selfcal.py's built-in recipe. Secondary (amendment H2-A3,
+#    declared before any H2 training): the same arms with the T15 amendment-A2 recipe applied unchanged (no H2 tuning).
+A2_RECIPE = {"lr_map": 1e-3, "epochs": 10, "lr_gru": 1e-5}
+JOBS = [("frozen", ["chrono_eval.py", ck], {})]
+JOBS += [(arm, ["selfcal.py", ck, arm], {}) for arm in ["naive", "selfcal", "selflex", "supervised"]]
+JOBS += [(arm + "_A2", ["selfcal.py", ck, arm], {"SELFCAL_CFG": json.dumps(A2_RECIPE), "SELFCAL_TAG": "_A2recipe"})
+         for arm in ["naive", "selfcal", "selflex", "supervised"]]
+PER_GPU = 2
+pending, running, info["arms"] = list(JOBS), {}, []
+while pending or running:
+    for slot in range(max(1, ngpu) * PER_GPU):
+        if slot not in running and pending:
+            name, r, extra = pending.pop(0)
+            dev = f"cuda:{slot % max(1, ngpu)}"
+            log = open(f"{P}/h2_log_{name}.txt", "w")
+            running[slot] = (name, subprocess.Popen([sys.executable, "-I", "-W", "ignore", f"{P}/{r[0]}"] + r[1:] + [dev],
+                             env=dict(env, **extra), stdout=log, stderr=subprocess.STDOUT), time.time())
+            print("started", name, "on", dev, flush=True)
+    time.sleep(10)
+    for slot, (name, p, t) in list(running.items()):
+        if p.poll() is not None:
+            del running[slot]
+            print(name, "exit", p.returncode, f"{(time.time()-t)/60:.1f} min", flush=True)
+            print(open(f"{P}/h2_log_{name}.txt").read()[-4000:], flush=True)
+            info["arms"].append(dict(arm=name, exit=p.returncode, minutes=(time.time() - t) / 60))
 for n in CAPACITIES:                               # keep only what later analysis needs
     for f in glob.glob(f"{OUT}/{n}/checkpoint/*"):
         if os.path.basename(f) not in ("best_checkpoint", "args.yaml"): os.remove(f)

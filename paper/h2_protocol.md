@@ -59,3 +59,13 @@ Results are reported for every session, together with the worst session. The ans
 ## Amendment H2-A2 (29 Nov 2026, before any H2 training)
 
 A local CPU smoke test (4 batches, nothing learned: CER 0.99) found that the official loader recognises only session folders named `t15.`/`t12.`. `kaggle/h2_patch_dataset.py` adds the `h2.` prefix (one line in `dataset.py`); no other behaviour changes. The smoke test also exercised capacity selection, frozen evaluation and `selflex`; the selection script's calibration CER equalled the trainer's own validation PER (0.9944).
+
+## Amendment H2-A3 (29 Nov 2026, before any H2 training)
+
+**Context.** On T15, the locked self-calibration recipe (lr_map 3e-4, 3 epochs) turned out to be a weak update: even supervised recalibration was limited by it (E14). T15 amendment A2 chose a stronger recipe on T15 sessions 15–17 only (lr_map 1e-3, 10 epochs, lr_gru 1e-5); E15 gives the T15 results. No H2 model or H2 result exists yet.
+
+**Primary analysis unchanged.** The confirmatory questions are answered with the locked recipe, exactly as above.
+
+**Added secondary analysis.** naive, selfcal, selflex and supervised are also run with the T15-A2 recipe **applied unchanged**, with no H2 tuning (`SELFCAL_CFG`, output tag `_A2recipe`). It is reported as secondary. It asks whether the T15 conclusions hold on a second participant: labelled updates work, label-free arms do not, unguarded self-training harms.
+
+**Engineering.** Deployment jobs now run at most two per GPU. That is an out-of-memory guard and changes no result. `selfcal.py` gained only additive options (`SELFCAL_CFG`, `SELFCAL_MAXSESS`, `SELFCAL_TAG`, the `ask20` arm, and a monitor column); its default recipe and the primary arms are unchanged. A local CPU smoke test on H2-format data exercised the secondary path (selflex and supervised, with the update step run).
